@@ -1,0 +1,6 @@
+@KaasLamaBackend_HostAddress = http://localhost:5020
+
+GET {{KaasLamaBackend_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
