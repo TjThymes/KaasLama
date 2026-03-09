@@ -1,0 +1,19 @@
+# Unity
+KaasLama Frontend/Library/
+KaasLama Frontend/Temp/
+KaasLama Frontend/Logs/
+KaasLama Frontend/obj/
+KaasLama Frontend/UserSettings/
+
+# Visual Studio
+.vs/
+*.csproj.user
+*.suo
+
+# Builds
+Build/
+Builds/
+
+# OS
+.DS_Store
+Thumbs.db
