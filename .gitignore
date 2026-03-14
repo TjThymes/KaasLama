@@ -1,9 +1,9 @@
 # Unity
-KaasLama Frontend/Library/
-KaasLama Frontend/Temp/
-KaasLama Frontend/Logs/
-KaasLama Frontend/obj/
-KaasLama Frontend/UserSettings/
+KaasLamaFrontend/Library/
+KaasLamaFrontend/Temp/
+KaasLamaFrontend/Logs/
+KaasLamaFrontend/obj/
+KaasLamaFrontend/UserSettings/
 
 # Visual Studio
 .vs/
