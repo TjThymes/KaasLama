@@ -5,6 +5,13 @@ KaasLamaFrontend/Logs/
 KaasLamaFrontend/obj/
 KaasLamaFrontend/UserSettings/
 
+# Unity
+KaasLamaBackend/Library/
+KaasLamaBackend/Temp/
+KaasLamaBackend/Logs/
+KaasLamaBackend/obj/
+KaasLamaBackend/UserSettings/
+
 # Visual Studio
 .vs/
 *.csproj.user
