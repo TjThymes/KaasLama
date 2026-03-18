@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("KaasLamaBackend")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+f7d62682ef1d4038f4e89f48be785f30b7610e31")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+a04c275debfe3d8d49e10a90295ad3a3b0f0591d")]
 [assembly: System.Reflection.AssemblyProductAttribute("KaasLamaBackend")]
 [assembly: System.Reflection.AssemblyTitleAttribute("KaasLamaBackend")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
