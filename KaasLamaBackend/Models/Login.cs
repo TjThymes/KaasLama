@@ -5,7 +5,7 @@ namespace KaasLamaBackend.Models
     public class Login
     {
         [Key]
-        public Guid UserId { get; set; }
+        public Guid User_ID { get; set; }
         [Required]
         public string Username { get; set; }
         [Required]
