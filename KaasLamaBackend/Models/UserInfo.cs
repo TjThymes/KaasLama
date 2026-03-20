@@ -1,8 +1,9 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
+using Microsoft.AspNetCore.Identity;
 namespace KaasLamaBackend.Models
 {
-    public class Login
+    public class UserInfo : IdentityUser
     {
         [Key]
         public Guid User_ID { get; set; }
