@@ -1,3 +1,4 @@
+
 # Unity
 KaasLamaFrontend/Library/
 KaasLamaFrontend/Temp/
@@ -11,6 +12,7 @@ KaasLamaBackend/Temp/
 KaasLamaBackend/Logs/
 KaasLamaBackend/obj/
 KaasLamaBackend/UserSettings/
+KaasLamaBackend/obj/Release/net8.0
 
 # Visual Studio
 .vs/
