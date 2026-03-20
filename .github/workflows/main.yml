@@ -3,7 +3,7 @@
 on:
   push:
     branches:
-      - master  # 🚨 Pas aan als je een andere branch gebruikt
+      - backend  #  Pas aan als je een andere branch gebruikt
 
 jobs:
   build-and-deploy:
