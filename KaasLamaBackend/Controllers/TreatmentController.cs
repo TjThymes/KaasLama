@@ -6,7 +6,9 @@ namespace KaasLamaBackend.Controllers
     [ApiController]
     public class TreatmentController : ControllerBase
     {
-        [HttpPost("{CreateTreatment}", Name = "CreateTreatment")]
+        //
+
+        [HttpPost("{CreateTreatment}", Name = "CreateChildTreatment")]
         public async Task<ActionResult> CreateTreatment()
         {
             return Ok();
@@ -17,5 +19,9 @@ namespace KaasLamaBackend.Controllers
         {
             return Ok();
         }
+
+        //
+
+
     }
 }
