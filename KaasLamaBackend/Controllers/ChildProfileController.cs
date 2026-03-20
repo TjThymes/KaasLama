@@ -2,7 +2,7 @@
 
 namespace KaasLamaBackend.Controllers
 {
-    [ApiController]
+    //[ApiController]
     public class ChildProfileController : ControllerBase
     {
         [HttpPost("{CreateCP}" , Name = "CreateChildProfile")]

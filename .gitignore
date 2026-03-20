@@ -13,11 +13,15 @@ KaasLamaBackend/Logs/
 KaasLamaBackend/obj/
 KaasLamaBackend/UserSettings/
 KaasLamaBackend/obj/Release/net8.0
+KaasLamaBackend/obj/Debug/net8.0
 
 # Visual Studio
 .vs/
 *.csproj.user
 *.suo
+**/bin/
+**/obj/
+**/bin/
 
 # Builds
 Build/

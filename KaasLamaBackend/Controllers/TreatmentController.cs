@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 namespace KaasLamaBackend.Controllers
 {
     [ApiController]
+    [Route("Treatment")]
     public class TreatmentController : ControllerBase
     {
         //

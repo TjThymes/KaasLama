@@ -1,9 +1,34 @@
+using KaasLamaBackend.Data;
+using KaasLamaBackend.Models;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
+// Connection string for the database, Stored in secrets
+var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
+#region Database & Identity Configuration
 
+builder.Services.AddDbContext<ApplicationDbContext>(options =>
+    options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+
+builder.Services.AddIdentity<UserInfo, IdentityRole>()
+    .AddEntityFrameworkStores<ApplicationDbContext>()
+    .AddDefaultTokenProviders();
+
+#endregion
+
+// ------------------------------------------------//
+
+#region Services and Repositories Configuration
+#endregion
+
+
+// -----------------------------------------------//
+
+#region App Pipeline Configuration
 builder.Services.AddControllers();
-// Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
@@ -19,7 +44,10 @@ if (app.Environment.IsDevelopment())
 app.UseHttpsRedirection();
 
 app.UseAuthorization();
+app.UseAuthentication();
 
 app.MapControllers();
-
+// check connectionstring and Run App
+//Console.WriteLine(builder.Configuration.GetConnectionString("DefaultConnection"));
 app.Run();
+#endregion
