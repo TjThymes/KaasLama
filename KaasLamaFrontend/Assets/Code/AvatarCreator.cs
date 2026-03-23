@@ -4,11 +4,10 @@ using UnityEngine;
 
 public class AvatarCreator : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     [SerializeField] TMP_Text HatText, BodyText;
     [SerializeField] AvatarSpriteManager SprManager;
-    [SerializeField] int currentHat = 0, currentBody = 0;
-
+    [SerializeField] int currentHat = 0, currentBody = 0; //[Serialize field] is voor debug
+    private int totalHat = 5, totalBody = 5;
     
 
     public void Update()
@@ -32,13 +31,13 @@ public class AvatarCreator : MonoBehaviour
             case 3: BodyText.text = "TODO"; break;
             case 4: BodyText.text = "TODO"; break;
             case 5: BodyText.text = "TODO"; break;
-
+            default: break;
         }
         SprManager.SetAvatar(currentHat, currentBody);
     }
     public void NextHat()
     {
-        if (currentHat == 5)
+        if (currentHat == totalHat)
         {
             currentHat = 0;
         }
@@ -52,7 +51,7 @@ public class AvatarCreator : MonoBehaviour
     {
         if (currentHat == 0)
         {
-            currentHat = 5;
+            currentHat = totalHat;
         }
         else
         {
@@ -61,7 +60,7 @@ public class AvatarCreator : MonoBehaviour
     }
     public void NextBody()
     {
-        if (currentBody == 5)
+        if (currentBody == totalBody)
         {
             currentBody = 0; 
         }
@@ -74,7 +73,7 @@ public class AvatarCreator : MonoBehaviour
     {
         if (currentBody == 0)
         {
-            currentBody = 5;
+            currentBody = totalBody;
         }
         else
         {
