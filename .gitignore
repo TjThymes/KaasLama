@@ -22,6 +22,7 @@ KaasLamaBackend/obj/Debug/net8.0
 **/bin/
 **/obj/
 **/bin/
+**/Migrations/
 
 # Builds
 Build/
