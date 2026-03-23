@@ -19,8 +19,8 @@ public class AvatarCreator : MonoBehaviour
             case 1: HatText.text = "Hoge hoed"; break;
             case 2: HatText.text = "Pet"; break;
             case 3: HatText.text = "Bouwhelm"; break;
-            case 4: HatText.text = "TODO"; break;
-            case 5: HatText.text = "TODO"; break;
+            case 4: HatText.text = "Muts"; break;
+            case 5: HatText.text = "Fedora"; break;
             default: break;
         }
         //show body name

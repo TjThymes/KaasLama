@@ -11,7 +11,7 @@ public class AvatarSpriteManager : MonoBehaviour
     [SerializeField] Sprite H2B0, H2B1, H2B2, H2B3, H2B4, H2B5; //cap
     [SerializeField] Sprite H3B0, H3B1, H3B2, H3B3, H3B4, H3B5; //hardhat
     [SerializeField] Sprite H4B0, H4B1, H4B2, H4B3, H4B4, H4B5; //Beanie
-    [SerializeField] Sprite H5B0, H5B1, H5B2, H5B3, H5B4, H5B5; //TODO
+    [SerializeField] Sprite H5B0, H5B1, H5B2, H5B3, H5B4, H5B5; //fedora
     public void SetAvatar(int hat, int body)
     {
         GameObject[] gameObjects = GameObject.FindGameObjectsWithTag("Avatar");
