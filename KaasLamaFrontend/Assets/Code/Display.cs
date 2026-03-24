@@ -21,7 +21,7 @@ public class Display : MonoBehaviour
     }
     public void ToMainMenu()
     {
-        Title.text = "[TODO]";
+        Title.text = "Ademina";
         Unload();
         MainMenu.SetActive(true);
     }
