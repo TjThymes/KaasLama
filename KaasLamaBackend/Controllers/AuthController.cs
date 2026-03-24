@@ -1,25 +1,39 @@
-﻿using Microsoft.AspNetCore.Authentication.JwtBearer;
+﻿using KaasLamaBackend.Data.Data_Transfer_Object;
+using KaasLamaBackend.Interfaces;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.IdentityModel.Tokens.Jwt;
+using System.Runtime.CompilerServices;
 
 namespace KaasLamaBackend.Controllers
 {
     [ApiController]
     [Route("AuthController")]
     [Authorize(AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme)]
-    public class AuthController : ControllerBase
+    public class AuthController : ControllerBase  
     {
-        [HttpPost("{CreateAccount}" , Name = "AccountCreationRequest")]
-        public async Task<ActionResult> CreateAccount()
+        private readonly IAuthRepo _authRepo;
+
+
+        [HttpPost("{RegisterAccount}" , Name = "AccountCreationRequest")]
+        public async Task<ActionResult> RegisterAccount(RegisterRequestDto request)
         {
-            return Ok();
+            var registerRequest = await _authRepo.RegisterAsync(request);
+            if (registerRequest == null)
+                return BadRequest("Account Not Registered");
+
+            return Ok(registerRequest);
         }
 
         [HttpGet("{LoginAccount}" , Name = "AccountLogin")]
-        public async Task<ActionResult> LoginAccount()
+        public async Task<ActionResult> LoginAccount(LoginRequestDto request)
         {
-            return Ok(); //Return JWT Token
+            var logRequest = await _authRepo.LoginAsync(request);
+            if (logRequest == null)
+                return BadRequest("User Login Failed");
+
+            return Ok(logRequest);
         }
 
     }
