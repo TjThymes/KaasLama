@@ -9,6 +9,11 @@ namespace KaasLamaBackend.Controllers
     {
         private readonly IUserInfo _userInfo ;
 
+        public UserInfoController(IUserInfo userInfo)
+        {
+            _userInfo = userInfo;
+        }
+
         [HttpGet(Name = "GetUserInfo")]
         public async Task<ActionResult> GetUserInfo(string userId)
         {

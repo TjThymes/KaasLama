@@ -15,6 +15,11 @@ namespace KaasLamaBackend.Controllers
     {
         private readonly IAuthRepo _authRepo;
 
+        public AuthController(IAuthRepo authRepo)
+        {
+            _authRepo = authRepo;
+        }
+
 
         [HttpPost("{RegisterAccount}" , Name = "AccountCreationRequest")]
         public async Task<ActionResult> RegisterAccount(RegisterRequestDto request)

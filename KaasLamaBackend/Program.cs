@@ -1,5 +1,7 @@
 using KaasLamaBackend.Data;
+using KaasLamaBackend.Interfaces;
 using KaasLamaBackend.Models;
+using KaasLamaBackend.Repos;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
@@ -8,6 +10,7 @@ using Microsoft.IdentityModel.Tokens;
 using System.Text;
 
 var builder = WebApplication.CreateBuilder(args);
+
 
 // Add services to the container.
 // Connection string for the database, Stored in secrets
@@ -50,6 +53,8 @@ builder.Services
 
 
 // -----------------------------------------------//
+builder.Services.AddScoped<IAuthRepo, AuthRepository>();
+builder.Services.AddScoped<IUserInfo, UserInfoRepository>();
 
 #region App Pipeline Configuration
 builder.Services.AddControllers();
