@@ -20,6 +20,12 @@ namespace KaasLamaBackend.Data.Data_Transfer_Object
         public Guid CareProviderId { get; set; }
 
         [Required]
+        public int AvatarHead { get; set; }
+
+        [Required]
+        public int AvatarBody { get; set; }
+
+        [Required]
         public Guid ChildTreatmentId { get; set; }
 
         [Required]
