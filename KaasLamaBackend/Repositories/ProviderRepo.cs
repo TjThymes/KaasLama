@@ -1,10 +1,11 @@
 ﻿using KaasLamaBackend.Data;
+using KaasLamaBackend.Interfaces;
 using KaasLamaBackend.Models;
 using Microsoft.EntityFrameworkCore;
 
 namespace KaasLamaBackend.Repositories
 {
-    public class ProviderRepo
+    public class ProviderRepo : IProviderRepo
     {
         private readonly ApplicationDbContext _context;
         public ProviderRepo(ApplicationDbContext context)

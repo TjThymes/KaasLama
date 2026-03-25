@@ -6,6 +6,7 @@ namespace KaasLamaBackend.Controllers
     [Route("Provider")]
     public class ProviderController : Controller
     {
+        private readonly ProviderRepo
         [HttpGet("ProviderRequest")]
         public async Task<ActionResult> GetProvider()
         {
