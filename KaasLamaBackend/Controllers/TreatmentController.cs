@@ -1,31 +1,58 @@
-﻿using Microsoft.AspNetCore.Authentication.JwtBearer;
+﻿using System.Security.Claims;
+using KaasLamaBackend.Interfaces;
 using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
 namespace KaasLamaBackend.Controllers
 {
     [ApiController]
-    [Route("Treatment")]
-    [Authorize(AuthenticationSchemes =JwtBearerDefaults.AuthenticationScheme)]
+    [Route("api/[controller]")]
+    [Authorize]
     public class TreatmentController : ControllerBase
     {
-        //
+        private readonly ITreatmentRepository _treatmentRepository;
 
-        [HttpPost("{CreateTreatment}", Name = "CreateChildTreatment")]
-        public async Task<ActionResult> CreateTreatment()
+        public TreatmentController(ITreatmentRepository treatmentRepository)
         {
-            return Ok();
+            _treatmentRepository = treatmentRepository;
         }
 
-        [HttpGet(Name = "GetTreatmentInfo")]
-        public async Task<ActionResult> GetTreatment()
+        [HttpGet("progress")]
+        public async Task<IActionResult> GetUserTreatmentProgress()
         {
-            return Ok();
+            var userIdClaim = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+            if (string.IsNullOrEmpty(userIdClaim))
+                return Unauthorized("User ID not found in token.");
+
+            if(!Guid.TryParse(userIdClaim, out var userId))
+                return Unauthorized("Invalid User ID format.");
+
+            var progressList = await _treatmentRepository.GetUserTreatmentProgressAsync(userId);
+
+            return Ok(progressList);
         }
 
-        //
+        [HttpGet("step/{treatmentStepId:guid}")]
+        public async Task<IActionResult> GetTreatmentStep(Guid treatmentStepId)
+        {
+            var treatmentStep = await _treatmentRepository.GetTreatmentStepAsync(treatmentStepId);
 
+            if (treatmentStep == null)
+                return NotFound("Treatment step not found.");
 
+            return Ok(treatmentStep);
+        }
+
+        [HttpPut("complete/{treatmentProgressId:guid}")]
+        public async Task<IActionResult> SetTreatmentCompleted(Guid treatmentProgressId, [FromBody] bool state)
+        {
+            var updated = await _treatmentRepository.SetTreatmentCompletedAsync(treatmentProgressId, state);
+
+            if (!updated)
+                return NotFound("Treatment progress not found.");
+
+            return Ok(new { message = "Treatment progress updated successfully." });
+        }
     }
 }

@@ -1,0 +1,11 @@
+﻿using KaasLamaBackend.Data.Data_Transfer_Object;
+using KaasLamaBackend.Models;
+namespace KaasLamaBackend.Interfaces
+{
+    public interface ITreatmentRepository
+    {
+        Task<List<TreatmentProgressDto>> GetUserTreatmentProgressAsync(Guid userid);
+        Task<TreatmentSteps> GetTreatmentStepAsync(Guid treatmentStepId);
+        Task<bool> SetTreatmentCompletedAsync(Guid treatmentProgressId, bool state);
+    }
+}
