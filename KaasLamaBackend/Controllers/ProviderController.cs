@@ -1,4 +1,6 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using KaasLamaBackend.Interfaces;
+using KaasLamaBackend.Models;
+using Microsoft.AspNetCore.Mvc;
 
 namespace KaasLamaBackend.Controllers
 {
@@ -6,16 +8,34 @@ namespace KaasLamaBackend.Controllers
     [Route("Provider")]
     public class ProviderController : Controller
     {
-        private readonly ProviderRepo
-        [HttpGet("ProviderRequest")]
-        public async Task<ActionResult> GetProvider()
+        private readonly IProviderRepo _providerRepo;
+        public ProviderController(IProviderRepo providerRepo)
         {
-
-            return Ok();
+            _providerRepo = providerRepo;
         }
-        [HttpPost("AddProvider")]
-        public async Task<ActionResult> AddProvider()
+
+        [HttpGet("{providerId}", Name = "ProviderRequestByID")]
+        public async Task<ActionResult> GetProvider(Guid providerId)
         {
+            var request = await _providerRepo.RequestProviderAsync(providerId);
+            if (request == null)
+                return NotFound();
+            return Ok(request);
+        }
+
+        [HttpGet("ListProviders", Name = "GetProvidersList")]
+        public async Task<ActionResult> GetProvidersList()
+        {
+            var request = await _providerRepo.GetCareProvidersAsync();
+            if (request == null)
+                return NotFound();
+            return Ok(request);
+        }
+
+        [HttpPost(Name = "AddProvider")]
+        public async Task<ActionResult> AddProvider(CareProvider provider)
+        {
+            var request = await _providerRepo.CreateProviderAsync(provider);
             return Ok();
         }
     }

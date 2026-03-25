@@ -25,10 +25,13 @@ namespace KaasLamaBackend.Repositories
         }
 
 
-        public async Task<CareProvider> RequestProviderAsync(CareProvider provider)
+        public async Task<CareProvider> RequestProviderAsync(Guid provider)
         {
+            var providerQ = await _context.CareProviders.SingleOrDefaultAsync(p => p.CareProvider_ID == provider);
+            if (providerQ == null)
+                return null;
 
-            return provider;
+            return providerQ;
         }
     }
 }
