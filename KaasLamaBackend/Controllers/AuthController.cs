@@ -10,7 +10,7 @@ namespace KaasLamaBackend.Controllers
 {
     [ApiController]
     [Route("Auth")]
-    [Authorize(AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme)]
+    //[Authorize(AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme)]
     public class AuthController : ControllerBase  
     {
         private readonly IAuthRepo _authRepo;
@@ -21,7 +21,7 @@ namespace KaasLamaBackend.Controllers
         }
 
 
-        [HttpPost("{RegisterAccount}" , Name = "AccountCreationRequest")]
+        [HttpPost("RegisterAccount", Name = "AccountCreationRequest")]
         public async Task<ActionResult> RegisterAccount(RegisterRequestDto request)
         {
             var registerRequest = await _authRepo.RegisterAsync(request);
@@ -31,8 +31,8 @@ namespace KaasLamaBackend.Controllers
             return Ok(registerRequest);
         }
 
-        [HttpGet("{LoginAccount}" , Name = "AccountLogin")]
-        public async Task<ActionResult> LoginAccount(LoginRequestDto request)
+        [HttpPost("LoginAccount", Name = "AccountLogin")]
+        public async Task<ActionResult<LoginRequestDto>>LoginAccount(LoginRequestDto request)
         {
             var logRequest = await _authRepo.LoginAsync(request);
             if (logRequest == null)

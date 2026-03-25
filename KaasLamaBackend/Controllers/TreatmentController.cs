@@ -6,7 +6,7 @@ using Microsoft.AspNetCore.Mvc;
 namespace KaasLamaBackend.Controllers
 {
     [ApiController]
-    [Route("api/[controller]")]
+    [Route("/Treatment")]
     [Authorize]
     public class TreatmentController : ControllerBase
     {

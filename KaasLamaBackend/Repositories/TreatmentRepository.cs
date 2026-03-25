@@ -53,7 +53,7 @@ namespace KaasLamaBackend.Repos
             progress.IsCompleted = state;
             await _context.SaveChangesAsync();
 
-            return true
+            return true;
         }
         #endregion
     }
