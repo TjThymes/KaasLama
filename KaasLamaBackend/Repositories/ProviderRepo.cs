@@ -17,6 +17,13 @@ namespace KaasLamaBackend.Repositories
             await _context.SaveChangesAsync();
             return provider;
         }
+
+        public async Task<List<CareProvider>> GetCareProvidersAsync()
+        {
+            return await _context.CareProviders.ToListAsync();
+        }
+
+
         public async Task<CareProvider> RequestProviderAsync(CareProvider provider)
         {
 

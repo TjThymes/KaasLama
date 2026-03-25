@@ -56,18 +56,19 @@ namespace KaasLamaBackend.Repos
                     UserName = request.Username,
                     Age = request.ChildAge,
                     TreatmentDate = request.StartDate,
-                    AvatarHead = 0,
-                    AvatarBody = 0,
+                    AvatarHead = request.AvatarHead,
+                    AvatarBody = request.AvatarBody,
                     CareProvider_ID = request.CareProviderId
                 };
+            
 
                 var result = await _userManager.CreateAsync(user, request.Password);
 
                 if (!result.Succeeded)
                     return null;
+                    //var treatment = await _context.ChildTreatments
 
-
-                var token = _authenticationServices.GenerateJwtToken(user);
+            var token = _authenticationServices.GenerateJwtToken(user);
 
                 return new AuthResponseDto
                 {
