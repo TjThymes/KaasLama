@@ -4,7 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 namespace KaasLamaBackend.Controllers
 {
     [ApiController]
-    [Route("UserInfoController")]
+    [Route("UserInfo")]
     public class UserInfoController : Controller
     {
         private readonly IUserInfo _userInfo ;

@@ -9,7 +9,7 @@ using System.Runtime.CompilerServices;
 namespace KaasLamaBackend.Controllers
 {
     [ApiController]
-    [Route("AuthController")]
+    [Route("Auth")]
     [Authorize(AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme)]
     public class AuthController : ControllerBase  
     {

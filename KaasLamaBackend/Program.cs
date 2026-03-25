@@ -2,6 +2,7 @@ using KaasLamaBackend.Data;
 using KaasLamaBackend.Interfaces;
 using KaasLamaBackend.Models;
 using KaasLamaBackend.Repos;
+using KaasLamaBackend.Services;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
@@ -55,6 +56,7 @@ builder.Services
 // -----------------------------------------------//
 builder.Services.AddScoped<IAuthRepo, AuthRepository>();
 builder.Services.AddScoped<IUserInfo, UserInfoRepository>();
+builder.Services.AddScoped<AuthenticationServices>();
 
 #region App Pipeline Configuration
 builder.Services.AddControllers();

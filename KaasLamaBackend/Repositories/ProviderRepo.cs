@@ -1,6 +1,26 @@
-﻿namespace KaasLamaBackend.Repositories
+﻿using KaasLamaBackend.Data;
+using KaasLamaBackend.Models;
+using Microsoft.EntityFrameworkCore;
+
+namespace KaasLamaBackend.Repositories
 {
     public class ProviderRepo
     {
+        private readonly ApplicationDbContext _context;
+        public ProviderRepo(ApplicationDbContext context)
+        {
+            _context = context;
+        }
+        public async Task<CareProvider> CreateProviderAsync(CareProvider provider)
+        {
+            await _context.CareProviders.AddAsync(provider);
+            await _context.SaveChangesAsync();
+            return provider;
+        }
+        public async Task<CareProvider> RequestProviderAsync(CareProvider provider)
+        {
+
+            return provider;
+        }
     }
 }
