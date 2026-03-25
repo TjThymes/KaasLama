@@ -14,6 +14,7 @@ namespace KaasLamaBackend.Repositories
         }
         public async Task<CareProvider> CreateProviderAsync(CareProvider provider)
         {
+            provider.CareProvider_ID = Guid.NewGuid();
             await _context.CareProviders.AddAsync(provider);
             await _context.SaveChangesAsync();
             return provider;
