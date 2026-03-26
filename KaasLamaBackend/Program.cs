@@ -17,6 +17,9 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 // Connection string for the database, Stored in secrets
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
+var jwtKey = builder.Configuration["Jwt:Key"];
+var jwtIssuer = builder.Configuration["Jwt:Issuer"];
+var jwtAudience = builder.Configuration["Jwt:Audience"];
 #region Database & Identity Configuration
 
 builder.Services.AddDbContext<ApplicationDbContext>(options =>

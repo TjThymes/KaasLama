@@ -34,6 +34,7 @@ namespace KaasLamaBackend.Repos
                 .ToListAsync();
         }
         #endregion
+
         #region Get Last Treatment Step
         public async Task<TreatmentSteps?> GetTreatmentStepAsync(Guid treatmentStepId)
         {
@@ -41,6 +42,7 @@ namespace KaasLamaBackend.Repos
                 .FirstOrDefaultAsync(ts => ts.TreatmentSteps_ID == treatmentStepId);
         }
         #endregion
+
         #region Update UserTreatment Progress
         public async Task<bool> SetTreatmentCompletedAsync(Guid treatmentProgressId, bool state)
         {
@@ -56,6 +58,7 @@ namespace KaasLamaBackend.Repos
             return true;
         }
         #endregion
+
         #region Create a child treatment
 
         public async Task<ChildTreatment> CreateTreatmentAsync(ChildTreatment treatment)
