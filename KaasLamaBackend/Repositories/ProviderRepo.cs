@@ -34,5 +34,12 @@ namespace KaasLamaBackend.Repositories
 
             return providerQ;
         }
+        public async Task<CareProvider?> GetCareProviderWithChildTreatmentsAsync(Guid careProviderId)
+        {
+            return await _context.CareProviders
+                .Include(cp => cp.ChildTreatments)
+                .ThenInclude(ct => ct.TreatmentSteps)
+                .FirstOrDefaultAsync(cp => cp.CareProvider_ID == careProviderId);
+        }
     }
 }

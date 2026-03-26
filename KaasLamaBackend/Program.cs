@@ -90,6 +90,6 @@ app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();
-//Console.WriteLine(builder.Configuration.GetConnectionString("DefaultConnection"));
+Console.WriteLine(builder.Configuration.GetConnectionString("DefaultConnection"));
 app.Run();
 #endregion

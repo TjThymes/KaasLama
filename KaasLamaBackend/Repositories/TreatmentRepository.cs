@@ -70,6 +70,80 @@ namespace KaasLamaBackend.Repos
         }
 
         #endregion
+
+        #region Get all Steps in childtreatment
+        public async Task<IEnumerable<TreatmentSteps>> GetAllStepsByChildTreatmentIdAsync(Guid childTreatmentId)
+        {
+            return await _context.treatmentSteps
+                .Where(ts => ts.ChildTreatment_ID == childTreatmentId)
+                .OrderBy(ts => ts.StepNumber)
+                .ToListAsync();
+        }
+        #endregion
+
+        #region Create Treatment Step
+        public async Task<TreatmentSteps> CreateTreatmentStepAsync(TreatmentSteps treatmentStep)
+        {
+            treatmentStep.TreatmentSteps_ID = Guid.NewGuid();
+
+            await _context.treatmentSteps.AddAsync(treatmentStep);
+            await _context.SaveChangesAsync();
+
+            return treatmentStep;
+        }
+        #endregion
+
+        #region Remove Treatment Step
+        public async Task<TreatmentSteps?> DeleteTreatmentStepAsync(Guid id)
+        {
+            var existingStep = await _context.treatmentSteps
+                .FirstOrDefaultAsync(ts => ts.TreatmentSteps_ID == id);
+
+            if (existingStep == null)
+            {
+                return null;
+            }
+
+            _context.treatmentSteps.Remove(existingStep);
+            await _context.SaveChangesAsync();
+
+            return existingStep;
+        }
+        #endregion
+
+        #region Last Completed Step by userid
+        public async Task<List<TreatmentProgress>> GetLastCompletedStepsByUserAsync(Guid userId)
+        {
+            var completedProgress = await _context.treatmentProgresses
+                .Where(tp => tp.User_ID == userId && tp.IsCompleted)
+                .ToListAsync();
+
+            var treatmentStepIds = completedProgress
+                .Select(tp => tp.TreatmentSteps_ID)
+                .ToList();
+
+            var treatmentSteps = await _context.treatmentSteps
+                .Where(ts => treatmentStepIds.Contains(ts.TreatmentSteps_ID))
+                .ToListAsync();
+
+            var lastCompletedSteps = completedProgress
+                .Join(
+                    treatmentSteps,
+                    progress => progress.TreatmentSteps_ID,
+                    step => step.TreatmentSteps_ID,
+                    (progress, step) => new { progress, step }
+                )
+                .GroupBy(x => x.step.ChildTreatment_ID)
+                .Select(g => g
+                    .OrderByDescending(x => x.step.StepNumber)
+                    .First()
+                    .progress)
+                .ToList();
+
+            return lastCompletedSteps;
+        }
+        #endregion
+
     }
 }
          

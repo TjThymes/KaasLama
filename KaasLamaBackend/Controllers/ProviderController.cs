@@ -38,5 +38,16 @@ namespace KaasLamaBackend.Controllers
             var request = await _providerRepo.CreateProviderAsync(provider);
             return Ok();
         }
+
+        [HttpGet("{careProviderId}")]
+        public async Task<ActionResult<CareProvider>> GetCareProviderWithChildTreatments(Guid careProviderId)
+        {
+            var provider = await _providerRepo.GetCareProviderWithChildTreatmentsAsync(careProviderId);
+
+            if (provider == null)
+                return NotFound();
+
+            return Ok(provider);
+        }
     }
 }

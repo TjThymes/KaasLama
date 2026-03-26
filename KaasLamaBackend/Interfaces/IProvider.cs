@@ -7,5 +7,6 @@ namespace KaasLamaBackend.Interfaces
         public Task<CareProvider> CreateProviderAsync(CareProvider provider);
         public Task<CareProvider> RequestProviderAsync(Guid provider);
         public Task<List<CareProvider>> GetCareProvidersAsync();
+        Task<CareProvider?> GetCareProviderWithChildTreatmentsAsync(Guid careProviderId);
     }
 }

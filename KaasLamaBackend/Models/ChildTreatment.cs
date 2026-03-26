@@ -9,8 +9,14 @@ namespace KaasLamaBackend.Models
         [Key]
         public Guid ChildTreatment_ID { get; set; }
         [Required]
-        public string ChildTreatmentName { get; set; }
-        [ForeignKey("CareProviderID")]
+        public string ChildTreatmentName { get; set; } = string.Empty;
+
+        [ForeignKey(nameof(CareProvider))]
         public Guid CareProvider_ID { get; set; }
+
+        public CareProvider? CareProvider { get; set; }
+
+        public ICollection<TreatmentSteps> TreatmentSteps { get; set; } = new List<TreatmentSteps>();
     }
 }
+    

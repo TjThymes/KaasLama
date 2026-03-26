@@ -62,5 +62,12 @@ namespace KaasLamaBackend.Controllers
             await _treatmentRepository.CreateTreatmentAsync(treatment);
             return Ok();
         }
+
+        [HttpGet("childtreatment/{childTreatmentId}/steps")]
+        public async Task<ActionResult<IEnumerable<TreatmentSteps>>> GetStepsByChildTreatmentId(Guid childTreatmentId)
+        {
+            var steps = await _treatmentRepository.GetAllStepsByChildTreatmentIdAsync(childTreatmentId);
+            return Ok(steps);
+        }
     }
 }
