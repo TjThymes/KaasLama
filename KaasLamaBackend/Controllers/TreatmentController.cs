@@ -3,7 +3,8 @@ using KaasLamaBackend.Interfaces;
 using KaasLamaBackend.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Authentication.JwtBearer;    
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Http.HttpResults;
 
 namespace KaasLamaBackend.Controllers
 {
@@ -27,7 +28,7 @@ namespace KaasLamaBackend.Controllers
             if (string.IsNullOrEmpty(userIdClaim))
                 return Unauthorized("User ID not found in token.");
 
-            if(!Guid.TryParse(userIdClaim, out var userId))
+            if (!Guid.TryParse(userIdClaim, out var userId))
                 return Unauthorized("Invalid User ID format.");
 
             var progressList = await _treatmentRepository.GetUserTreatmentProgressAsync(userId);
@@ -63,11 +64,33 @@ namespace KaasLamaBackend.Controllers
             return Ok();
         }
 
-        [HttpGet("childtreatment/{childTreatmentId}/steps")]
+        [HttpGet("childtreatment/{childTreatmentId}/steps", Name = "GetTreatmentStepsByChildTreatmentId")]
         public async Task<ActionResult<IEnumerable<TreatmentSteps>>> GetStepsByChildTreatmentId(Guid childTreatmentId)
         {
             var steps = await _treatmentRepository.GetAllStepsByChildTreatmentIdAsync(childTreatmentId);
             return Ok(steps);
+        }
+        [HttpPost("CreateTreatmentStep", Name = "CreateTreatmentStep")]
+        public async Task<ActionResult<TreatmentSteps>> CreateTreatmentStep(TreatmentSteps treatmentSteps)
+        {
+            await _treatmentRepository.CreateTreatmentStepAsync(treatmentSteps);
+            return Ok();
+        }
+        [HttpDelete("TreatmentStep", Name = "DeleteTreatmentStepById")]
+        public async Task<ActionResult> DeleteTreatmentStep(Guid stepId)
+        {
+            var deleted = await _treatmentRepository.DeleteTreatmentStepAsync(stepId);
+            if (deleted == null)
+                return NotFound($"{stepId} has matching ID's");
+            return Ok();
+        }
+        [HttpGet("GetLastTreatmentStepCompleted/{userId}")]
+        public async Task<ActionResult> GetLastCompletedStepByUserId(Guid userId)
+        {
+            var lastStep = await _treatmentRepository.GetLastCompletedStepsByUserAsync(userId);
+            if (lastStep == null)
+                return NotFound();
+            return Ok(lastStep);
         }
     }
 }
