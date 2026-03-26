@@ -55,7 +55,7 @@ namespace KaasLamaBackend.Controllers
 
             return Ok(new { message = "Treatment progress updated successfully." });
         }
-        [HttpPost("CreateStep", Name = "CreateTreatment")]
+        [HttpPost("CreateTreatment", Name = "CreateChildTreatment")]
         public async Task<ActionResult> CreateTreatment(ChildTreatment treatment)
         {
             await _treatmentRepository.CreateTreatmentAsync(treatment);
