@@ -10,7 +10,7 @@ namespace KaasLamaBackend.Controllers
 {
     [ApiController]
     [Route("Auth")]
-    //[Authorize(AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme)]
+
     public class AuthController : ControllerBase  
     {
         private readonly IAuthRepo _authRepo;

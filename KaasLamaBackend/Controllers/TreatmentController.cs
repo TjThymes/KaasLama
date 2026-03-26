@@ -3,12 +3,13 @@ using KaasLamaBackend.Interfaces;
 using KaasLamaBackend.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Authentication.JwtBearer;    
 
 namespace KaasLamaBackend.Controllers
 {
     [ApiController]
     [Route("/Treatment")]
-    //[Authorize]
+    [Authorize(AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme)]
     public class TreatmentController : ControllerBase
     {
         private readonly ITreatmentRepository _treatmentRepository;
