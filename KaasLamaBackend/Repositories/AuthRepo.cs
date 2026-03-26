@@ -23,6 +23,7 @@ namespace KaasLamaBackend.Repos
             _authenticationServices = authenticationServices;
             _context = context;
         }
+        #region Login Logic
 
         public async Task<AuthResponseDto?> LoginAsync(LoginRequestDto request)
         {
@@ -43,7 +44,8 @@ namespace KaasLamaBackend.Repos
                 Token = token
             };
         }
-
+        #endregion
+        #region Register Logic
         public async Task<AuthResponseDto?> RegisterAsync(RegisterRequestDto request)
         {
             var usernameExists = await _userManager.Users.AnyAsync(u => u.UserName == request.Username);
@@ -77,5 +79,6 @@ namespace KaasLamaBackend.Repos
                 Token = token
             };
         }
+        #endregion
     }
 }
