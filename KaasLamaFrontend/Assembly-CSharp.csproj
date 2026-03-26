@@ -52,7 +52,8 @@
     <Compile Include="Assets\Code\TitleBar.cs" />
     <Compile Include="Assets\Code\AvatarCreator.cs" />
     <Compile Include="Assets\Code\AvatarSpriteManager.cs" />
-    <Compile Include="Assets\ProgressBar\ProgressBar.cs" />
+    <Compile Include="Assets\Progress\ProgressBar.cs" />
+    <Compile Include="Assets\Progress\ParentControlProgress.cs" />
     <Compile Include="Assets\Code\Hover.cs" />
     <Compile Include="Assets\Code\TriggerAnimation.cs" />
     <Compile Include="Assets\Code\Display.cs" />
