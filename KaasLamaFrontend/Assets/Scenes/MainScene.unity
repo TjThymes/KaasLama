@@ -211,13 +211,13 @@ MonoBehaviour:
   m_MultiSelect: 0
   m_Options:
     m_Options:
-    - m_Text: zorgverlener 1
+    - m_Text: Behandeling 1
       m_Image: {fileID: 0}
       m_Color: {r: 1, g: 1, b: 1, a: 1}
-    - m_Text: zorgverlener 2
+    - m_Text: Behandeling 2
       m_Image: {fileID: 0}
       m_Color: {r: 1, g: 1, b: 1, a: 1}
-    - m_Text: zorgverlener 3
+    - m_Text: Behandeling 3
       m_Image: {fileID: 0}
       m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_OnValueChanged:
@@ -409,7 +409,7 @@ GameObject:
   m_Component:
   - component: {fileID: 39698251}
   m_Layer: 5
-  m_Name: Zorgverlenerkueze
+  m_Name: Zorgverlenerkeuze
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1171,9 +1171,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Afsluiten
-
-'
+  m_text: Terug
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 5b78166cd9c69984c8b03aad978d96a5, type: 2}
   m_sharedMaterial: {fileID: -554498341245568315, guid: 5b78166cd9c69984c8b03aad978d96a5, type: 2}
@@ -1692,7 +1690,7 @@ GameObject:
   - component: {fileID: 312373908}
   - component: {fileID: 312373907}
   m_Layer: 5
-  m_Name: RegisterButton
+  m_Name: ConfirmButton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2984,7 +2982,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &566552316
 RectTransform:
   m_ObjectHideFlags: 0
@@ -5730,12 +5728,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e4b134295ba529347a09c7b42d6d7f8f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  Title: {fileID: 1590529028}
   MainMenu: {fileID: 1660638251}
-  AppInfo: {fileID: 0}
+  AppInfo: {fileID: 1550507352}
   Login: {fileID: 1281687058}
   Register: {fileID: 691942249}
   RegisterChild: {fileID: 1503266175}
-  Account: {fileID: 0}
+  Account: {fileID: 1895778565}
   ParentControl: {fileID: 566552315}
   AvatarCreation: {fileID: 952528892}
 --- !u!1 &812495252
@@ -10007,7 +10006,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: zorgverlener 1
+  m_text: Behandeling 1
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 5b78166cd9c69984c8b03aad978d96a5, type: 2}
   m_sharedMaterial: {fileID: -554498341245568315, guid: 5b78166cd9c69984c8b03aad978d96a5, type: 2}
@@ -12245,7 +12244,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Registreren
+  m_text: Klaar
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 5b78166cd9c69984c8b03aad978d96a5, type: 2}
   m_sharedMaterial: {fileID: -554498341245568315, guid: 5b78166cd9c69984c8b03aad978d96a5, type: 2}

@@ -3,14 +3,14 @@ using TMPro;
 using System.Text.RegularExpressions;
 public class Display : MonoBehaviour
 {
-    TMP_Text Title;
+    [SerializeField] TMP_Text Title;
 
     [SerializeField] GameObject MainMenu, AppInfo, Login, Register, RegisterChild, Account, ParentControl, AvatarCreation;
 
     public void Unload()
     {
         MainMenu.SetActive(false);
-        AppInfo.SetActive(false);
+        //AppInfo.SetActive(false);
         Login.SetActive(false);
         Register.SetActive(false);
         RegisterChild.SetActive(false);
@@ -25,14 +25,14 @@ public class Display : MonoBehaviour
         Unload();
         MainMenu.SetActive(true);
     }
-    public void ShowAppInfo()
-    {
-        AppInfo.SetActive(true);
-    }
-    public void HideAppInfo()
-    {
-        AppInfo.SetActive(false);
-    }
+    //public void ShowAppInfo()
+    //{
+    //    AppInfo.SetActive(true);
+    //}
+    //public void HideAppInfo()
+    //{
+    //    AppInfo.SetActive(false);
+    //}
     public void ToLogin()
     {
         Title.text = "Inloggen";
