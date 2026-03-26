@@ -56,6 +56,17 @@ namespace KaasLamaBackend.Repos
             return true;
         }
         #endregion
+        #region Create a child treatment
+
+        public async Task<ChildTreatment> CreateTreatmentAsync(ChildTreatment treatment)
+        {
+            treatment.ChildTreatment_ID = Guid.NewGuid();
+            await _context.ChildTreatments.AddAsync(treatment);
+            await _context.SaveChangesAsync();
+            return treatment;
+        }
+
+        #endregion
     }
 }
          

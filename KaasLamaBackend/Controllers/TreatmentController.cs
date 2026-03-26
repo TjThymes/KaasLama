@@ -1,5 +1,6 @@
 ﻿using System.Security.Claims;
 using KaasLamaBackend.Interfaces;
+using KaasLamaBackend.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -7,7 +8,7 @@ namespace KaasLamaBackend.Controllers
 {
     [ApiController]
     [Route("/Treatment")]
-    [Authorize]
+    //[Authorize]
     public class TreatmentController : ControllerBase
     {
         private readonly ITreatmentRepository _treatmentRepository;
@@ -53,6 +54,12 @@ namespace KaasLamaBackend.Controllers
                 return NotFound("Treatment progress not found.");
 
             return Ok(new { message = "Treatment progress updated successfully." });
+        }
+        [HttpPost("CreateStep", Name = "CreateTreatment")]
+        public async Task<ActionResult> CreateTreatment(ChildTreatment treatment)
+        {
+            await _treatmentRepository.CreateTreatmentAsync(treatment);
+            return Ok();
         }
     }
 }
