@@ -5,7 +5,7 @@ public class Display : MonoBehaviour
 {
     [SerializeField] TMP_Text Title;
 
-    [SerializeField] GameObject MainMenu, AppInfo, Login, Register, RegisterChild, Account, ParentControl, AvatarCreation;
+    [SerializeField] GameObject MainMenu, AppInfo, Login, Register, RegisterChild, Account, ParentControl, AvatarCreation, MiniGame;
 
     public void Unload()
     {
@@ -17,6 +17,8 @@ public class Display : MonoBehaviour
         Account.SetActive(false);
         ParentControl.SetActive(false);
         AvatarCreation.SetActive(false);
+        MiniGame.SetActive(false);
+        MiniGame.GetComponent<MiniganeManager>().SetGameState(GameState.NotInGame);
 
     }
     public void ToMainMenu()
@@ -68,5 +70,13 @@ public class Display : MonoBehaviour
         Title.text = "Avatar aanmaken";
         Unload();
         AvatarCreation.SetActive(true);
+    }
+
+    public void ToMiniGame()
+    {
+        Title.text = "Minigame";
+        Unload();
+        MiniGame.SetActive(true);
+        MiniGame.GetComponent<MiniganeManager>().SetGameState(GameState.InBlowingGame);
     }
 }

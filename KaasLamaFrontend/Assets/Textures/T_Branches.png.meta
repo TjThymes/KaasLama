@@ -1,0 +1,475 @@
+fileFormatVersion: 2
+guid: b91e65dde9b061443a637a51f8178ce4
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -1948439927465984244
+    second: T_Branches_0
+  - first:
+      213: 3769017912029757841
+    second: T_Branches_1
+  - first:
+      213: 4064432091875435510
+    second: T_Branches_2
+  - first:
+      213: 5469571435189864638
+    second: T_Branches_3
+  - first:
+      213: 2320864019696651055
+    second: T_Branches_4
+  - first:
+      213: 116384730560844244
+    second: T_Branches_5
+  - first:
+      213: 6894591914995064983
+    second: T_Branches_6
+  - first:
+      213: 5181062202635470306
+    second: T_Branches_7
+  - first:
+      213: -3024046835151627917
+    second: T_Branches_8
+  - first:
+      213: -5464914411536028621
+    second: T_Branches_9
+  - first:
+      213: -1892305414917048621
+    second: T_Branches_10
+  - first:
+      213: -4269778629580704117
+    second: T_Branches_11
+  - first:
+      213: -2774750684860864429
+    second: T_Branches_12
+  - first:
+      213: 1221082091230360689
+    second: T_Branches_13
+  - first:
+      213: 2241584132178319130
+    second: T_Branches_14
+  - first:
+      213: 6321666712968774086
+    second: T_Branches_15
+  - first:
+      213: -4713230947570446325
+    second: T_Branches_16
+  - first:
+      213: -836964084599919467
+    second: T_Branches_17
+  - first:
+      213: 4238994436647210734
+    second: T_Branches_18
+  - first:
+      213: -5921373880802849437
+    second: T_Branches_19
+  - first:
+      213: 1446816620078236932
+    second: T_Branches_20
+  - first:
+      213: 1707672093665342678
+    second: T_Branches_21
+  - first:
+      213: -5557438283292226858
+    second: T_Branches_22
+  - first:
+      213: 3348953927158969835
+    second: T_Branches_23
+  - first:
+      213: 7563655394629682382
+    second: T_Branches_24
+  - first:
+      213: -1451823277887367938
+    second: T_Branches_25
+  - first:
+      213: 2938973290815750091
+    second: T_Branches_26
+  - first:
+      213: 275232225422444186
+    second: T_Branches_27
+  - first:
+      213: -3900964752796715505
+    second: T_Branches_28
+  - first:
+      213: -5619201993953544966
+    second: T_Branches_29
+  - first:
+      213: -8371433043963434166
+    second: T_Branches_30
+  - first:
+      213: 5053012148354762872
+    second: T_Branches_31
+  - first:
+      213: 3606816086956602159
+    second: T_Branches_32
+  - first:
+      213: 6549437202921045871
+    second: T_Branches_33
+  - first:
+      213: 871581770890702221
+    second: T_Branches_34
+  - first:
+      213: 8093957160042920020
+    second: T_Branches_35
+  - first:
+      213: 8634966560383657150
+    second: T_Branches_36
+  - first:
+      213: 1633245932493280943
+    second: T_Branches_37
+  - first:
+      213: -7449033143599089252
+    second: T_Branches_38
+  - first:
+      213: -6601315325220793845
+    second: T_Branches_39
+  - first:
+      213: -2010725866523852583
+    second: T_Branches_40
+  - first:
+      213: 97132745703079321
+    second: T_Branches_41
+  - first:
+      213: 7332282009293099359
+    second: T_Branches_42
+  - first:
+      213: 7753332654841449980
+    second: T_Branches_43
+  - first:
+      213: -3322624954002724736
+    second: T_Branches_44
+  - first:
+      213: -3903595424155733243
+    second: T_Branches_45
+  - first:
+      213: 1101337564682305213
+    second: T_Branches_46
+  - first:
+      213: 5506056813831664689
+    second: T_Branches_47
+  - first:
+      213: -8383364269873005473
+    second: T_Branches_48
+  - first:
+      213: 7117424766099007789
+    second: T_Branches_49
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: T_Branches_2
+      rect:
+        serializedVersion: 2
+        x: 715
+        y: 768
+        width: 748
+        height: 433
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f3eee90473c76830800000000000000
+      internalID: 4064432091875435510
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_Branches_7
+      rect:
+        serializedVersion: 2
+        x: 87
+        y: 786
+        width: 553
+        height: 404
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e54a437f94d6e740800000000000000
+      internalID: 5181062202635470306
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_Branches_11
+      rect:
+        serializedVersion: 2
+        x: 1595
+        y: 719
+        width: 702
+        height: 496
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b86b94a65f2beb4c0800000000000000
+      internalID: -4269778629580704117
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_Branches_32
+      rect:
+        serializedVersion: 2
+        x: 94
+        y: 241
+        width: 579
+        height: 323
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2376311f1cfd0230800000000000000
+      internalID: 3606816086956602159
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_Branches_37
+      rect:
+        serializedVersion: 2
+        x: 767
+        y: 200
+        width: 644
+        height: 412
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa61d15b5847aa610800000000000000
+      internalID: 1633245932493280943
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_Branches_38
+      rect:
+        serializedVersion: 2
+        x: 1510
+        y: 168
+        width: 793
+        height: 473
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c993aa392d7bf9890800000000000000
+      internalID: -7449033143599089252
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 6151bd7f2d4d8b441996ca8ecdb2e7b0
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      T_Branches_0: -1948439927465984244
+      T_Branches_1: 3769017912029757841
+      T_Branches_10: -1892305414917048621
+      T_Branches_11: -4269778629580704117
+      T_Branches_12: -2774750684860864429
+      T_Branches_13: 1221082091230360689
+      T_Branches_14: 2241584132178319130
+      T_Branches_15: 6321666712968774086
+      T_Branches_16: -4713230947570446325
+      T_Branches_17: -836964084599919467
+      T_Branches_18: 4238994436647210734
+      T_Branches_19: -5921373880802849437
+      T_Branches_2: 4064432091875435510
+      T_Branches_20: 1446816620078236932
+      T_Branches_21: 1707672093665342678
+      T_Branches_22: -5557438283292226858
+      T_Branches_23: 3348953927158969835
+      T_Branches_24: 7563655394629682382
+      T_Branches_25: -1451823277887367938
+      T_Branches_26: 2938973290815750091
+      T_Branches_27: 275232225422444186
+      T_Branches_28: -3900964752796715505
+      T_Branches_29: -5619201993953544966
+      T_Branches_3: 5469571435189864638
+      T_Branches_30: -8371433043963434166
+      T_Branches_31: 5053012148354762872
+      T_Branches_32: 3606816086956602159
+      T_Branches_33: 6549437202921045871
+      T_Branches_34: 871581770890702221
+      T_Branches_35: 8093957160042920020
+      T_Branches_36: 8634966560383657150
+      T_Branches_37: 1633245932493280943
+      T_Branches_38: -7449033143599089252
+      T_Branches_39: -6601315325220793845
+      T_Branches_4: 2320864019696651055
+      T_Branches_40: -2010725866523852583
+      T_Branches_41: 97132745703079321
+      T_Branches_42: 7332282009293099359
+      T_Branches_43: 7753332654841449980
+      T_Branches_44: -3322624954002724736
+      T_Branches_45: -3903595424155733243
+      T_Branches_46: 1101337564682305213
+      T_Branches_47: 5506056813831664689
+      T_Branches_48: -8383364269873005473
+      T_Branches_49: 7117424766099007789
+      T_Branches_5: 116384730560844244
+      T_Branches_6: 6894591914995064983
+      T_Branches_7: 5181062202635470306
+      T_Branches_8: -3024046835151627917
+      T_Branches_9: -5464914411536028621
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,0 +1,741 @@
+fileFormatVersion: 2
+guid: 5da02811a8ef1c245b97b4f922c28722
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 1560297712991965044
+    second: T_SwipeGraphic_0
+  - first:
+      213: 4171576719111998156
+    second: T_SwipeGraphic_1
+  - first:
+      213: 5800685710261750478
+    second: T_SwipeGraphic_2
+  - first:
+      213: 7369188576430955168
+    second: T_SwipeGraphic_3
+  - first:
+      213: 1416533687785471625
+    second: T_SwipeGraphic_4
+  - first:
+      213: -4106807158352193743
+    second: T_SwipeGraphic_5
+  - first:
+      213: 2714045041333680746
+    second: T_SwipeGraphic_6
+  - first:
+      213: -4594075414502895277
+    second: T_SwipeGraphic_7
+  - first:
+      213: -4057163894615803931
+    second: T_SwipeGraphic_8
+  - first:
+      213: -5091459218653923509
+    second: T_SwipeGraphic_9
+  - first:
+      213: -8206116310952771385
+    second: T_SwipeGraphic_10
+  - first:
+      213: -6569196900767717804
+    second: T_SwipeGraphic_11
+  - first:
+      213: -8710066453508342459
+    second: T_SwipeGraphic_12
+  - first:
+      213: -5817957086266051077
+    second: T_SwipeGraphic_13
+  - first:
+      213: 3228472929924810333
+    second: T_SwipeGraphic_14
+  - first:
+      213: 4310602448065973275
+    second: T_SwipeGraphic_15
+  - first:
+      213: 2158445711795126534
+    second: T_SwipeGraphic_16
+  - first:
+      213: -2488460736747359214
+    second: T_SwipeGraphic_17
+  - first:
+      213: -3148049096561088810
+    second: T_SwipeGraphic_18
+  - first:
+      213: 8235924399555955341
+    second: T_SwipeGraphic_19
+  - first:
+      213: -881464186309732504
+    second: T_SwipeGraphic_20
+  - first:
+      213: 420392552289419449
+    second: T_SwipeGraphic_21
+  - first:
+      213: -8814959120757544733
+    second: T_SwipeGraphic_22
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: T_SwipeGraphic_0
+      rect:
+        serializedVersion: 2
+        x: 18
+        y: 142
+        width: 137
+        height: 228
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 47f8dbec08a47a510800000000000000
+      internalID: 1560297712991965044
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_SwipeGraphic_1
+      rect:
+        serializedVersion: 2
+        x: 113
+        y: 179
+        width: 93
+        height: 155
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ccac5ff8cea64e930800000000000000
+      internalID: 4171576719111998156
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_SwipeGraphic_2
+      rect:
+        serializedVersion: 2
+        x: 187
+        y: 239
+        width: 36
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eca06dd8bec208050800000000000000
+      internalID: 5800685710261750478
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_SwipeGraphic_3
+      rect:
+        serializedVersion: 2
+        x: 237
+        y: 239
+        width: 36
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0aa980577fd944660800000000000000
+      internalID: 7369188576430955168
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_SwipeGraphic_4
+      rect:
+        serializedVersion: 2
+        x: 281
+        y: 239
+        width: 36
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98eb3d842e988a310800000000000000
+      internalID: 1416533687785471625
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_SwipeGraphic_5
+      rect:
+        serializedVersion: 2
+        x: 325
+        y: 239
+        width: 36
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 137d265f5a0b107c0800000000000000
+      internalID: -4106807158352193743
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_SwipeGraphic_6
+      rect:
+        serializedVersion: 2
+        x: 371
+        y: 246
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6aba11e5993aa520800000000000000
+      internalID: 2714045041333680746
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_SwipeGraphic_7
+      rect:
+        serializedVersion: 2
+        x: 402
+        y: 246
+        width: 24
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 351133f30c09e30c0800000000000000
+      internalID: -4594075414502895277
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_SwipeGraphic_8
+      rect:
+        serializedVersion: 2
+        x: 430
+        y: 246
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e772e10fee02b7c0800000000000000
+      internalID: -4057163894615803931
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_SwipeGraphic_9
+      rect:
+        serializedVersion: 2
+        x: 457
+        y: 246
+        width: 24
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b47bebbf0d08759b0800000000000000
+      internalID: -5091459218653923509
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_SwipeGraphic_10
+      rect:
+        serializedVersion: 2
+        x: 486
+        y: 246
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c00f1c61b40e1e80800000000000000
+      internalID: -8206116310952771385
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_SwipeGraphic_11
+      rect:
+        serializedVersion: 2
+        x: 513
+        y: 246
+        width: 24
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 456a42e493685d4a0800000000000000
+      internalID: -6569196900767717804
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_SwipeGraphic_12
+      rect:
+        serializedVersion: 2
+        x: 542
+        y: 246
+        width: 24
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54db69c55b0af1780800000000000000
+      internalID: -8710066453508342459
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_SwipeGraphic_13
+      rect:
+        serializedVersion: 2
+        x: 570
+        y: 246
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf535aadad6724fa0800000000000000
+      internalID: -5817957086266051077
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_SwipeGraphic_14
+      rect:
+        serializedVersion: 2
+        x: 601
+        y: 246
+        width: 24
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d56022b4607ddcc20800000000000000
+      internalID: 3228472929924810333
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_SwipeGraphic_15
+      rect:
+        serializedVersion: 2
+        x: 629
+        y: 246
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1cc6e4861652db30800000000000000
+      internalID: 4310602448065973275
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_SwipeGraphic_16
+      rect:
+        serializedVersion: 2
+        x: 656
+        y: 246
+        width: 24
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 601838e50f654fd10800000000000000
+      internalID: 2158445711795126534
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_SwipeGraphic_17
+      rect:
+        serializedVersion: 2
+        x: 688
+        y: 240
+        width: 34
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 214baa4f426377dd0800000000000000
+      internalID: -2488460736747359214
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_SwipeGraphic_18
+      rect:
+        serializedVersion: 2
+        x: 730
+        y: 240
+        width: 34
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d6acf79602ef44d0800000000000000
+      internalID: -3148049096561088810
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_SwipeGraphic_19
+      rect:
+        serializedVersion: 2
+        x: 771
+        y: 240
+        width: 35
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8a41880b91eb4270800000000000000
+      internalID: 8235924399555955341
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_SwipeGraphic_20
+      rect:
+        serializedVersion: 2
+        x: 819
+        y: 240
+        width: 34
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86797c42ef864c3f0800000000000000
+      internalID: -881464186309732504
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_SwipeGraphic_21
+      rect:
+        serializedVersion: 2
+        x: 835
+        y: 184
+        width: 88
+        height: 146
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b04e698cc885d500800000000000000
+      internalID: 420392552289419449
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_SwipeGraphic_22
+      rect:
+        serializedVersion: 2
+        x: 883
+        y: 149
+        width: 130
+        height: 215
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e828a12269faa580800000000000000
+      internalID: -8814959120757544733
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      T_SwipeGraphic_0: 1560297712991965044
+      T_SwipeGraphic_1: 4171576719111998156
+      T_SwipeGraphic_10: -8206116310952771385
+      T_SwipeGraphic_11: -6569196900767717804
+      T_SwipeGraphic_12: -8710066453508342459
+      T_SwipeGraphic_13: -5817957086266051077
+      T_SwipeGraphic_14: 3228472929924810333
+      T_SwipeGraphic_15: 4310602448065973275
+      T_SwipeGraphic_16: 2158445711795126534
+      T_SwipeGraphic_17: -2488460736747359214
+      T_SwipeGraphic_18: -3148049096561088810
+      T_SwipeGraphic_19: 8235924399555955341
+      T_SwipeGraphic_2: 5800685710261750478
+      T_SwipeGraphic_20: -881464186309732504
+      T_SwipeGraphic_21: 420392552289419449
+      T_SwipeGraphic_22: -8814959120757544733
+      T_SwipeGraphic_3: 7369188576430955168
+      T_SwipeGraphic_4: 1416533687785471625
+      T_SwipeGraphic_5: -4106807158352193743
+      T_SwipeGraphic_6: 2714045041333680746
+      T_SwipeGraphic_7: -4594075414502895277
+      T_SwipeGraphic_8: -4057163894615803931
+      T_SwipeGraphic_9: -5091459218653923509
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
