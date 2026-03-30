@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace APIClient.Models
+namespace Assets.Code.APIClient.Models
 {
     public class TreatmentProgressDto
     {

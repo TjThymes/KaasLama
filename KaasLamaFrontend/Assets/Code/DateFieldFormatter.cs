@@ -114,15 +114,32 @@ public class DateFieldFormatter : MonoBehaviour
         return count;
     }
 
-    // Optional: safe parsing
-    public bool TryGetDate(out DateTime date)
+    // Optional: safe parsing - returns a DateOnly instead of DateTime
+    public bool TryGetDate(out DateOnly date)
     {
-        return DateTime.TryParseExact(
+        date = default;
+
+        if (DateTime.TryParseExact(
             inputField.text,
             "dd/MM/yyyy",
             System.Globalization.CultureInfo.InvariantCulture,
             System.Globalization.DateTimeStyles.None,
-            out date
-        );
+            out DateTime dt
+        ))
+        {
+            date = new DateOnly(dt);
+            return true;
+        }
+
+        return false;
+    }
+    public DateOnly GetDate()
+    {
+        {
+            if (TryGetDate(out DateOnly date))
+                return date;
+
+            throw new FormatException($"Input '{inputField.text}' is not a valid date in dd/MM/yyyy format.");
+        }
     }
 }

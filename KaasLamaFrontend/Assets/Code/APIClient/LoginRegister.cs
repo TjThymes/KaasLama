@@ -19,13 +19,14 @@ public class LoginRegister : MonoBehaviour
     [SerializeField] WebClient client;
     [SerializeField] Display display;
     [SerializeField] UserData UserData;
+    [SerializeField] DateFieldFormatter DateField;
 
 
     public async void Login()
     {
         LoginRequestDto LR = new()
         {
-            Username = LoginUsername.text,
+            Email = LoginUsername.text,
             Password = LoginPassword.text
         };
         IWebRequestReponse response = await client.SendWebRequest("Post", "Auth/LoginAccount", JsonConvert.SerializeObject(LR, JsonHelper.CamelCaseSettings));
@@ -48,7 +49,7 @@ public class LoginRegister : MonoBehaviour
     {
         RegisterRequestDto RR = new()
         {
-            Username = RegisterUsernameField.text,
+            Email = RegisterUsernameField.text,
             Password = RegisterPasswordField.text,
             ChildName = ChildNameField.text,
             ChildAge = Convert.ToInt32(ChildAgeField.text),
@@ -56,7 +57,7 @@ public class LoginRegister : MonoBehaviour
             AvatarHead = avatarCreator.currentHat,
             AvatarBody = avatarCreator.currentBody,
             ChildTreatmentId = Guid.Empty,
-            StartDate = new DateOnly()
+            StartDate = DateField.GetDate()
         };
         IWebRequestReponse response = await client.SendWebRequest("Post", "Auth/RegisterAccount", JsonConvert.SerializeObject(RR, JsonHelper.CamelCaseSettings));
         switch (response)

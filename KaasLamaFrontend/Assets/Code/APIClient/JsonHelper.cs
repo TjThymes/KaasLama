@@ -9,4 +9,10 @@ public static class JsonHelper
     {
         ContractResolver = new CamelCasePropertyNamesContractResolver(),
     };
+
+    public static string ExtractToken(string data)
+    {
+        Token token = JsonConvert.DeserializeObject<Token>(data);
+        return token.accessToken;
+    }
 }
