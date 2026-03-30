@@ -24,7 +24,7 @@ namespace KaasLamaBackend.Repos
             return new UserInfoDto
             {
                 UserId = user.Id,
-                Username = user.UserName ?? string.Empty,
+                Email = user.Email ?? string.Empty,
                 Age = user.Age,
                 AvatarHead = user.AvatarHead,
                 AvatarBody = user.AvatarBody,

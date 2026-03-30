@@ -5,6 +5,7 @@ using KaasLamaBackend.Models;
 using KaasLamaBackend.Services;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using System.Diagnostics;
 
 namespace KaasLamaBackend.Repos
 {
@@ -27,7 +28,7 @@ namespace KaasLamaBackend.Repos
 
         public async Task<AuthResponseDto?> LoginAsync(LoginRequestDto request)
         {
-            var user = await _userManager.FindByNameAsync(request.Username);
+            var user = await _userManager.FindByNameAsync(request.Email);
             if (user == null)
                 return null;
 
@@ -40,7 +41,7 @@ namespace KaasLamaBackend.Repos
             return new AuthResponseDto
             {
                 UserId = user.Id,
-                Username = user.UserName ?? string.Empty,
+                Email = user.Email?? string.Empty,
                 Token = token
             };
         }
@@ -48,14 +49,16 @@ namespace KaasLamaBackend.Repos
         #region Register Logic
         public async Task<AuthResponseDto?> RegisterAsync(RegisterRequestDto request)
         {
-            var usernameExists = await _userManager.Users.AnyAsync(u => u.UserName == request.Username);
-            if (usernameExists)
+            var EmailInUse= await _userManager.FindByEmailAsync(request.Email);
+            if  (EmailInUse != null)
                 return null;
 
             var user = new UserInfo
             {
-                UserName = request.Username,
+                UserName = request.Email,
+                Email = request.Email,
                 Age = request.ChildAge,
+                ChildName = request.ChildName,
                 TreatmentDate = request.StartDate,
                 AvatarHead = request.AvatarHead,
                 AvatarBody = request.AvatarBody,
@@ -75,7 +78,7 @@ namespace KaasLamaBackend.Repos
             return new AuthResponseDto
             {
                 UserId = user.Id,
-                Username = user.UserName ?? string.Empty,
+                Email = user.Email ?? string.Empty,
                 Token = token
             };
         }

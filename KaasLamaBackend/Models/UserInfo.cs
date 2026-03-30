@@ -27,6 +27,7 @@ namespace KaasLamaBackend.Models
     
         {
         public DateOnly TreatmentDate { get; set; }
+        public string ChildName { get; set; }
         public int Age { get; set; }
         public int AvatarHead { get; set; }
         public int AvatarBody { get; set; }
@@ -35,7 +36,8 @@ namespace KaasLamaBackend.Models
         public Guid CareProvider_ID { get; set; }
 
         public CareProvider? CareProvider { get; set; }
-    }
+        }
+
     }
 
 
