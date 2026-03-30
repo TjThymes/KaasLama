@@ -36,7 +36,13 @@ namespace KaasLamaBackend.Models
         public Guid CareProvider_ID { get; set; }
 
         public CareProvider? CareProvider { get; set; }
-        }
+
+        [Required]
+        public Guid ChildTreatmentId { get; set; }
+
+        [ForeignKey(nameof(ChildTreatmentId))]
+        public ChildTreatment? ChildTreatment { get; set; }
+    }
 
     }
 

@@ -10,7 +10,6 @@ namespace KaasLamaBackend.Controllers
 {
     [ApiController]
     [Route("/Treatment")]
-    [Authorize(AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme)]
     public class TreatmentController : ControllerBase
     {
         private readonly ITreatmentRepository _treatmentRepository;

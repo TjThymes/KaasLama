@@ -31,6 +31,15 @@ namespace KaasLamaBackend.Data
                 .WithMany(ct => ct.TreatmentSteps)
                 .HasForeignKey(ts => ts.ChildTreatment_ID)
                 .OnDelete(DeleteBehavior.Cascade);
+            // Configure the relationship between UserInfo and ChildTreatment
+            // This assumes that each UserInfo has one ChildTreatment and each ChildTreatment can be associated with multiple UserInfo records (if needed, adjust the relationship as per your requirements)
+            // If it's a one-to-one relationship, you can use HasOne with WithOne and specify the foreign key
+            // On delete behavior is set to Restrict to prevent cascading deletes, adjust as necessary
+            modelBuilder.Entity<UserInfo>()
+                .HasOne(u => u.ChildTreatment)
+                .WithMany()
+                .HasForeignKey(u => u.ChildTreatmentId)
+                .OnDelete(DeleteBehavior.Restrict);
         }
     }
-}
+    }

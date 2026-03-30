@@ -62,7 +62,8 @@ namespace KaasLamaBackend.Repos
                 TreatmentDate = request.StartDate,
                 AvatarHead = request.AvatarHead,
                 AvatarBody = request.AvatarBody,
-                CareProvider_ID = request.CareProviderId
+                CareProvider_ID = request.CareProviderId,
+                ChildTreatmentId = request.ChildTreatmentId
             };
 
             var result = await _userManager.CreateAsync(user, request.Password);
