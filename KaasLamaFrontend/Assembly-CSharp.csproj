@@ -50,13 +50,30 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Assets\Code\TitleBar.cs" />
+    <Compile Include="Assets\Code\APIClient\WebRequestResponses\IWebRequestReponse.cs" />
+    <Compile Include="Assets\Code\APIClient\Models\Treatment and provider\TreatmentSteps.cs" />
+    <Compile Include="Assets\Code\APIClient\Models\Treatment and provider\CareProvider.cs" />
+    <Compile Include="Assets\Code\APIClient\Models\UserInfoDTO.cs" />
     <Compile Include="Assets\Code\AvatarCreator.cs" />
     <Compile Include="Assets\Code\AvatarSpriteManager.cs" />
+    <Compile Include="Assets\Code\APIClient\WebClient.cs" />
+    <Compile Include="Assets\Code\APIClient\Models\RegisterRequestDTO.cs" />
     <Compile Include="Assets\Progress\ProgressBar.cs" />
+    <Compile Include="Assets\Code\APIClient\Models\LoginRequestDTO.cs" />
+    <Compile Include="Assets\Code\APIClient\WebRequestResponses\WebRequestData.cs" />
+    <Compile Include="Assets\Code\APIClient\Models\TreatmentProgressDTO.cs" />
+    <Compile Include="Assets\Code\APIClient\Models\AuthResponseDTO.cs" />
+    <Compile Include="Assets\Code\APIClient\Models\Treatment and provider\ChildTreatment.cs" />
     <Compile Include="Assets\Progress\ParentControlProgress.cs" />
     <Compile Include="Assets\Code\Hover.cs" />
+    <Compile Include="Assets\Code\APIClient\WebRequestResponses\WebRequestError.cs" />
+    <Compile Include="Assets\Code\APIClient\JsonHelper.cs" />
     <Compile Include="Assets\Code\TriggerAnimation.cs" />
+    <Compile Include="Assets\Code\APIClient\UserData.cs" />
+    <Compile Include="Assets\Code\APIClient\ProviderAndTreatmentData.cs" />
     <Compile Include="Assets\Code\Display.cs" />
+    <Compile Include="Assets\Code\DateFieldFormatter.cs" />
+    <Compile Include="Assets\Code\APIClient\LoginRegister.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Assets\TextMesh Pro\Shaders\TMPro.cginc" />
@@ -558,6 +575,10 @@
     </Reference>
     <Reference Include="Unity.VisualScripting.Antlr3.Runtime">
       <HintPath>Library\PackageCache\com.unity.visualscripting@6279e2b7c485\Runtime\VisualScripting.Flow\Dependencies\NCalc\Unity.VisualScripting.Antlr3.Runtime.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>Library\PackageCache\com.unity.nuget.newtonsoft-json@4dfd81071c64\Runtime\Newtonsoft.Json.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="Mono.Cecil">
