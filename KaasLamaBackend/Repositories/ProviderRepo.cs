@@ -22,7 +22,9 @@ namespace KaasLamaBackend.Repositories
 
         public async Task<List<CareProvider>> GetCareProvidersAsync()
         {
-            return await _context.CareProviders.ToListAsync();
+            return await _context.CareProviders
+                .Include(cp => cp.ChildTreatments)
+                .ToListAsync();
         }
 
 
