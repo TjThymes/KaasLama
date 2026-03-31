@@ -1,11 +1,12 @@
 using System;
 using System.Text;
+using UnityEditor.Compilation;
 using UnityEngine;
 using UnityEngine.Networking;
 
 public class WebClient : MonoBehaviour
 {
-    public string baseUrl;
+     private string baseUrl = "https://kaaslama-a5bbereab4f5dzes.polandcentral-01.azurewebsites.net/";
     private string token;
     public void SetToken(string token)
     {
@@ -15,7 +16,7 @@ public class WebClient : MonoBehaviour
     {
         UnityWebRequest webRequest = CreateWebRequest(type, route, data);
         await webRequest.SendWebRequest();
-
+        Debug.Log($"Received response for {type} request to {route}: {webRequest.downloadHandler.text}");
         switch (webRequest.result)
         {
             case UnityWebRequest.Result.Success:
@@ -28,6 +29,7 @@ public class WebClient : MonoBehaviour
     private UnityWebRequest CreateWebRequest(string type, string route, string data)
     {
         string url = baseUrl + route;
+        Debug.Log($"Creating {type} request to {url} with data: {data}");
 
         data = RemoveIdFromJson(data); // Backend throws error if it receiving empty strings as a GUID value.
         var webRequest = new UnityWebRequest(url, type);

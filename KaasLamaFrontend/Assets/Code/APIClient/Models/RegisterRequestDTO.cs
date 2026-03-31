@@ -1,5 +1,5 @@
 ﻿using System;
-
+using System.ComponentModel.DataAnnotations;
 namespace APIClient.Models
 {
     public class RegisterRequestDto

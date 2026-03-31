@@ -62,7 +62,6 @@
     <Compile Include="Assets\Code\APIClient\Models\LoginRequestDTO.cs" />
     <Compile Include="Assets\Code\APIClient\WebRequestResponses\WebRequestData.cs" />
     <Compile Include="Assets\Code\APIClient\Models\TreatmentProgressDTO.cs" />
-    <Compile Include="Assets\Code\APIClient\Models\DateOnly.cs" />
     <Compile Include="Assets\Code\APIClient\Models\AuthResponseDTO.cs" />
     <Compile Include="Assets\Code\APIClient\Models\Treatment and provider\ChildTreatment.cs" />
     <Compile Include="Assets\Progress\ParentControlProgress.cs" />

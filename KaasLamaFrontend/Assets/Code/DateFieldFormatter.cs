@@ -115,7 +115,7 @@ public class DateFieldFormatter : MonoBehaviour
     }
 
     // Optional: safe parsing - returns a DateOnly instead of DateTime
-    public bool TryGetDate(out DateOnly date)
+    public bool TryGetDate(out DateTime date)
     {
         date = default;
 
@@ -127,16 +127,16 @@ public class DateFieldFormatter : MonoBehaviour
             out DateTime dt
         ))
         {
-            date = new DateOnly(dt);
+            date = dt;
             return true;
         }
 
         return false;
     }
-    public DateOnly GetDate()
+    public DateTime GetDate()
     {
         {
-            if (TryGetDate(out DateOnly date))
+            if (TryGetDate(out DateTime date))
                 return date;
 
             throw new FormatException($"Input '{inputField.text}' is not a valid date in dd/MM/yyyy format.");

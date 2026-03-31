@@ -2799,6 +2799,7 @@ GameObject:
   - component: {fileID: 488549076}
   - component: {fileID: 488549075}
   - component: {fileID: 488549077}
+  - component: {fileID: 488549078}
   m_Layer: 0
   m_Name: DataManager
   m_TagString: Untagged
@@ -2829,6 +2830,7 @@ MonoBehaviour:
   client: {fileID: 1560694525}
   display: {fileID: 810231463}
   UserData: {fileID: 488549077}
+  DateField: {fileID: 1391854203}
 --- !u!4 &488549076
 Transform:
   m_ObjectHideFlags: 0
@@ -2858,8 +2860,23 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   UserId: 
   UserName: 
-  client: {fileID: 0}
-  avatarSprite: {fileID: 0}
+  client: {fileID: 1560694525}
+  avatarSprite: {fileID: 616828570}
+--- !u!114 &488549078
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 488549074}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2677ddf42cae6284e813a42590471be2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  client: {fileID: 1560694525}
+  ProviderDD: {fileID: 1545337332}
+  TreatmentDD: {fileID: 3844087}
 --- !u!1 &516667602
 GameObject:
   m_ObjectHideFlags: 0
@@ -10269,7 +10286,19 @@ MonoBehaviour:
       m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_OnValueChanged:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 488549074}
+        m_TargetAssemblyTypeName: 
+        m_MethodName: 
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   m_AlphaFadeSpeed: 0.15
 --- !u!114 &1545337333
 MonoBehaviour:
@@ -10471,7 +10500,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 270f3d180f31f48439e32bf76671e5f4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  baseUrl: 
 --- !u!4 &1560694526
 Transform:
   m_ObjectHideFlags: 0
