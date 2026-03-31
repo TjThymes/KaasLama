@@ -6,8 +6,8 @@ public class AvatarCreator : MonoBehaviour
 {
     [SerializeField] TMP_Text HatText, BodyText;
     [SerializeField] AvatarSpriteManager SprManager;
-    [SerializeField] int currentHat = 0, currentBody = 0; //[Serialize field] is voor debug
-    private int totalHat = 5, totalBody = 5;
+    public int currentHat = 0, currentBody = 0; //[Serialize field] is voor debug
+    private const int totalHat = 5, totalBody = 5;
     
 
     public void Update()
