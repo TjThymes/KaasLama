@@ -10,5 +10,5 @@ public class TreatmentSteps
     public string Media_URL { get; set; } = string.Empty;
     public bool Has_Game { get; set; } 
     public Guid ChildTreatment_ID { get; set; }
-    public ChildTreatment? ChildTreatment { get; set; }
+    public ChildTreatment ChildTreatment { get; set; }
 }

@@ -2,7 +2,6 @@ using UnityEngine;
 
 public class ScrollingBackground : MonoBehaviour
 {
-    [SerializeField] private bool IsScrolling = false;
     [SerializeField] private float ScrollSpeed;
     [SerializeField] private GameObject Background_01;
     [SerializeField] private GameObject Background_02;

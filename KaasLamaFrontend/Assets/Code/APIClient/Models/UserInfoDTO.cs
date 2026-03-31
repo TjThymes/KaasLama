@@ -10,7 +10,7 @@ namespace APIClient.Models
         public int Age { get; set; }
         public int AvatarHead { get; set; }
         public int AvatarBody { get; set; }
-        public DateOnly TreatmentDate { get; set; }
+        public string TreatmentDate { get; set; }
         public Guid CareProviderId { get; set; }
     }
 }

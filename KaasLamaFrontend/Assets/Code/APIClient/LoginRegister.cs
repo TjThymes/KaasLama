@@ -57,7 +57,7 @@ public class LoginRegister : MonoBehaviour
             AvatarHead = avatarCreator.currentHat,
             AvatarBody = avatarCreator.currentBody,
             ChildTreatmentId = Guid.Empty,
-            StartDate = DateField.GetDate()
+            StartDate = DateField.ToString()
         };
         IWebRequestReponse response = await client.SendWebRequest("Post", "Auth/RegisterAccount", JsonConvert.SerializeObject(RR, JsonHelper.CamelCaseSettings));
         switch (response)
