@@ -69,9 +69,16 @@ namespace KaasLamaBackend.Repos
             var result = await _userManager.CreateAsync(user, request.Password);
 
             if (!result.Succeeded)
+            {
+                Console.WriteLine("User creation failed. Identity errors:");
+
+                foreach (var error in result.Errors)
+                {
+                    Console.WriteLine($"Code: {error.Code} | Description: {error.Description}");
+                }
+
                 return null;
-
-
+            }
             await _context.SaveChangesAsync();
 
             var token = _authenticationServices.GenerateJwtToken(user);
