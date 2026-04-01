@@ -84,6 +84,15 @@ namespace KaasLamaBackend.Controllers
             }
         }
 
+        [HttpDelete("DeleteAccount")]
+        public async Task<ActionResult> DeleteAccount(string email)
+        {
+            var deleteRequest = await _authRepo.DeleteUserAsync(email);
+            if (deleteRequest == null)
+                return BadRequest("User Deletion Failed");
+            return Ok(deleteRequest);
+        }
+
         [HttpPost("LoginAccount", Name = "AccountLogin")]
         public async Task<ActionResult<LoginRequestDto>>LoginAccount(LoginRequestDto request)
         {

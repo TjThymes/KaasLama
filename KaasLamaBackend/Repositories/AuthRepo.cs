@@ -24,6 +24,16 @@ namespace KaasLamaBackend.Repos
             _authenticationServices = authenticationServices;
             _context = context;
         }
+        #region Delete user Logic for system testing purposes\
+        public async Task<bool> DeleteUserAsync(string email)
+        {
+            var user = await _userManager.FindByEmailAsync(email);
+            if (user == null)
+                return false;
+            var result = await _userManager.DeleteAsync(user);
+            return result.Succeeded;
+        }
+        #endregion
         #region Login Logic
 
         public async Task<AuthResponseDto?> LoginAsync(LoginRequestDto request)
