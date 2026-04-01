@@ -10,5 +10,6 @@ namespace KaasLamaBackend.Data.Data_Transfer_Object
     {
         public bool Success { get; set; }
         public string Message { get; set; } = string.Empty;
+        public AuthResponseDto Data { get; set; }
     }
 }

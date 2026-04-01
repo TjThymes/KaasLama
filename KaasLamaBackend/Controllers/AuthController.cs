@@ -60,11 +60,11 @@ namespace KaasLamaBackend.Controllers
                 Console.WriteLine("Account registered successfully.");
                 Console.WriteLine("=== CONTROLLER REGISTER DEBUG END ===");
 
-                return Ok(new
+                return Ok(new ApiResponseRegisterDto
                 {
-                    success = true,
-                    message = "Account registered successfully.",
-                    data = registerRequest
+                    Success = true,
+                    Message = "Account registered successfully.",
+                    Data = registerRequest
                 });
             }
             catch (Exception ex)
@@ -87,7 +87,13 @@ namespace KaasLamaBackend.Controllers
         [HttpPost("LoginAccount", Name = "AccountLogin")]
         public async Task<ActionResult<LoginRequestDto>>LoginAccount(LoginRequestDto request)
         {
-            var logRequest = await _authRepo.LoginAsync(request);
+            if (request == null)
+            {
+                Console.WriteLine("Request is null.");
+
+                return BadRequest("Request is Null");
+            }
+        var logRequest = await _authRepo.LoginAsync(request);
             if (logRequest == null)
                 return BadRequest("User Login Failed");
 

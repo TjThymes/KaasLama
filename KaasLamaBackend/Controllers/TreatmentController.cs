@@ -19,7 +19,7 @@ namespace KaasLamaBackend.Controllers
             _treatmentRepository = treatmentRepository;
         }
 
-        [HttpGet("progress")]
+        [HttpGet("progress", Name = "GetUserTreatmentProgress")]
         [Authorize(AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme)]
         public async Task<IActionResult> GetUserTreatmentProgress()
         {
