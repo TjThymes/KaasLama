@@ -23,17 +23,26 @@ namespace KaasLamaBackend
         {
 
             var result = await _controller.RegisterAccount(null);
-            
+
             var badRequest = Assert.IsType<BadRequestObjectResult>(result);
             var body = Assert.IsType<ApiResponseRegisterDto>(badRequest.Value);
 
-            Assert.NotNull(badRequest.Value);  
+            Assert.NotNull(badRequest.Value);
 
-            
+
 
             Assert.False(body.Success);
             Assert.Equal("Request body is null", (string)body.Message);
 
+        }
+
+        [Fact]
+        public async Task RegisterAccount_Succes_WhenRequestIsValid()
+        {
+            var request = new RegisterRequestDto
+            {
+                Email = { }
+            };
         }
     }
 }
