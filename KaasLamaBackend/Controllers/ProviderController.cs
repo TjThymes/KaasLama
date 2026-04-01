@@ -1,5 +1,7 @@
 ﻿using KaasLamaBackend.Interfaces;
 using KaasLamaBackend.Models;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace KaasLamaBackend.Controllers
@@ -33,21 +35,12 @@ namespace KaasLamaBackend.Controllers
         }
 
         [HttpPost(Name = "AddProvider")]
+        [Authorize(AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme)]
         public async Task<ActionResult> AddProvider(CareProvider provider)
         {
             var request = await _providerRepo.CreateProviderAsync(provider);
             return Ok();
         }
 
-        [HttpGet("{careProviderId}/withtreatments", Name = "GetCareProviderWithTreatments")]
-        public async Task<ActionResult<CareProvider>> GetCareProviderWithChildTreatments(Guid careProviderId)
-        {
-            var provider = await _providerRepo.GetCareProviderWithChildTreatmentsAsync(careProviderId);
-
-            if (provider == null)
-                return NotFound();
-
-            return Ok(provider);
-        }
     }
 }

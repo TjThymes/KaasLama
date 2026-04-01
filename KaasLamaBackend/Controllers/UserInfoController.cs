@@ -1,5 +1,9 @@
 ﻿using KaasLamaBackend.Interfaces;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.IdentityModel.Tokens;
+using System.Security.Claims;
 
 namespace KaasLamaBackend.Controllers
 {
@@ -15,8 +19,14 @@ namespace KaasLamaBackend.Controllers
         }
 
         [HttpGet(Name = "GetUserInfo")]
-        public async Task<ActionResult> GetUserInfo(string userId)
+        [Authorize(AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme)]
+        public async Task<ActionResult> GetUserInfo()
         {
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            
+            if (string.IsNullOrEmpty(userId))
+                return Unauthorized();
+
             var userInfoRequest = await _userInfo.GetUserInfoAsync(userId);
             if (userInfoRequest == null)
                 return NotFound();

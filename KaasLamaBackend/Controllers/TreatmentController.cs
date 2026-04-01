@@ -20,22 +20,25 @@ namespace KaasLamaBackend.Controllers
         }
 
         [HttpGet("progress")]
+        [Authorize(AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme)]
         public async Task<IActionResult> GetUserTreatmentProgress()
         {
-            var userIdClaim = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
 
-            if (string.IsNullOrEmpty(userIdClaim))
+            if (string.IsNullOrEmpty(userId))
                 return Unauthorized("User ID not found in token.");
 
-            if (!Guid.TryParse(userIdClaim, out var userId))
+            if (!Guid.TryParse(userId, out var user))
                 return Unauthorized("Invalid User ID format.");
 
-            var progressList = await _treatmentRepository.GetUserTreatmentProgressAsync(userId);
+            var progressList = await _treatmentRepository.GetUserTreatmentProgressAsync(user);
 
             return Ok(progressList);
         }
 
+        // Authorized Get treatment step details
         [HttpGet("step/{treatmentStepId:guid}")]
+        [Authorize(AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme)]
         public async Task<IActionResult> GetTreatmentStep(Guid treatmentStepId)
         {
             var treatmentStep = await _treatmentRepository.GetTreatmentStepAsync(treatmentStepId);
@@ -47,6 +50,7 @@ namespace KaasLamaBackend.Controllers
         }
 
         [HttpPut("complete/{treatmentProgressId:guid}")]
+        [Authorize(AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme)]
         public async Task<IActionResult> SetTreatmentCompleted(Guid treatmentProgressId, [FromBody] bool state)
         {
             var updated = await _treatmentRepository.SetTreatmentCompletedAsync(treatmentProgressId, state);
@@ -57,6 +61,7 @@ namespace KaasLamaBackend.Controllers
             return Ok(new { message = "Treatment progress updated successfully." });
         }
         [HttpPost("CreateTreatment", Name = "CreateChildTreatment")]
+        [Authorize(AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme)]
         public async Task<ActionResult> CreateTreatment(ChildTreatment treatment)
         {
             await _treatmentRepository.CreateTreatmentAsync(treatment);
@@ -64,18 +69,21 @@ namespace KaasLamaBackend.Controllers
         }
 
         [HttpGet("childtreatment/{childTreatmentId}/steps", Name = "GetTreatmentStepsByChildTreatmentId")]
+        [Authorize(AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme)]
         public async Task<ActionResult<IEnumerable<TreatmentSteps>>> GetStepsByChildTreatmentId(Guid childTreatmentId)
         {
             var steps = await _treatmentRepository.GetAllStepsByChildTreatmentIdAsync(childTreatmentId);
             return Ok(steps);
         }
         [HttpPost("CreateTreatmentStep", Name = "CreateTreatmentStep")]
+        [Authorize(AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme)]
         public async Task<ActionResult<TreatmentSteps>> CreateTreatmentStep(TreatmentSteps treatmentSteps)
         {
             await _treatmentRepository.CreateTreatmentStepAsync(treatmentSteps);
             return Ok();
         }
         [HttpDelete("TreatmentStep", Name = "DeleteTreatmentStepById")]
+        [Authorize(AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme)]
         public async Task<ActionResult> DeleteTreatmentStep(Guid stepId)
         {
             var deleted = await _treatmentRepository.DeleteTreatmentStepAsync(stepId);
@@ -83,10 +91,19 @@ namespace KaasLamaBackend.Controllers
                 return NotFound($"{stepId} has matching ID's");
             return Ok();
         }
-        [HttpGet("GetLastTreatmentStepCompleted/{userId}")]
-        public async Task<ActionResult> GetLastCompletedStepByUserId(Guid userId)
+        [HttpGet("GetLastTreatmentStepCompleted")]
+        [Authorize(AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme)]
+        public async Task<ActionResult> GetLastCompletedStepByUserId()
         {
-            var lastStep = await _treatmentRepository.GetLastCompletedStepsByUserAsync(userId);
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+            if (string.IsNullOrEmpty(userId))
+                return Unauthorized();
+
+            if(!Guid.TryParse(userId, out var user))
+                return Unauthorized("Invalid User ID format.");
+
+            var lastStep = await _treatmentRepository.GetLastCompletedStepsByUserAsync(user);
             if (lastStep == null)
                 return NotFound();
             return Ok(lastStep);
