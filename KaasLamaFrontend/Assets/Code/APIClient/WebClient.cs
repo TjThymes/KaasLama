@@ -1,12 +1,14 @@
 using System;
 using System.Text;
+using Unity.VisualScripting;
 using UnityEditor.Compilation;
 using UnityEngine;
 using UnityEngine.Networking;
 
 public class WebClient : MonoBehaviour
-{
-     private string baseUrl = "https://kaaslama-a5bbereab4f5dzes.polandcentral-01.azurewebsites.net/";
+{    
+    //string baseUrl = "https://localhost:7007/";
+    string baseUrl = "https://kaaslama-a5bbereab4f5dzes.polandcentral-01.azurewebsites.net/";
     private string token;
     public void SetToken(string token)
     {

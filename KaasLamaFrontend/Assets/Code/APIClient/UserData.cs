@@ -26,7 +26,7 @@ public class UserData : MonoBehaviour
     }
     private async Awaitable<UserInfoDto> GetUserData(string UserId)
     {
-        IWebRequestReponse response = await client.SendWebRequest("Get", "UserInfo/GetUserInfo", JsonConvert.SerializeObject(UserId, JsonHelper.CamelCaseSettings));
+        IWebRequestReponse response = await client.SendWebRequest("GET", "UserInfo/GetUserInfo", JsonConvert.SerializeObject(UserId, JsonHelper.CamelCaseSettings));
         switch (response)
         {
             case WebRequestData<string> data:

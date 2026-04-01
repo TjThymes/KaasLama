@@ -2831,6 +2831,7 @@ MonoBehaviour:
   display: {fileID: 810231463}
   UserData: {fileID: 488549077}
   DateField: {fileID: 1391854203}
+  PnTData: {fileID: 488549078}
 --- !u!4 &488549076
 Transform:
   m_ObjectHideFlags: 0
@@ -7048,7 +7049,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &952528893
 RectTransform:
   m_ObjectHideFlags: 0
@@ -11039,7 +11040,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1660638252
 RectTransform:
   m_ObjectHideFlags: 0

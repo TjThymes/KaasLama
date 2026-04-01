@@ -1,69 +1,61 @@
 using Newtonsoft.Json;
-using System;
+using NUnit.Framework;
 using System.Collections.Generic;
 using System.Linq;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class ProviderAndTreatmentData : MonoBehaviour
 {
     [SerializeField] WebClient client;
-
     [SerializeField] TMP_Dropdown ProviderDD, TreatmentDD;
-    List<CareProvider> providers = new List<CareProvider>();
-    public void OnEnable()
+
+    List<CareProvider> providers = new();
+    List<ChildTreatment> treatments = new();
+    public CareProvider currentProvider;
+    public ChildTreatment currentTreatment;
+
+
+    void OnEnable() => LoadData();
+    public async void LoadData()
     {
-        LoadProvider();
-    }
-    public void OnDisable()
-    {
-        if (ProviderDD != null)
-            ProviderDD.onValueChanged.RemoveAllListeners();
-    }
-    public async void LoadProvider()
-    {
-        IWebRequestReponse response = await client.SendWebRequest("Get", "/Provider/ListProviders");
+        IWebRequestReponse response = await client.SendWebRequest("GET", "Provider/ListProviders");
         switch (response)
         {
-            case WebRequestData<string>data:
-                List<CareProvider> providerData = JsonConvert.DeserializeObject<List<CareProvider>>(data.Data, JsonHelper.CamelCaseSettings);
-                SetProvider(providerData);
+            case WebRequestData<string> data:
+                SetProviders(JsonConvert.DeserializeObject<List<CareProvider>>(data.Data));
                 break;
             case WebRequestError errorResponse:
-                string errorMessage = errorResponse.ErrorMessage;
-                Debug.Log("Provider error: " + errorMessage);
+                Debug.Log("Provider error: " + errorResponse.ErrorMessage);
                 break;
         }
     }
-    public void SetProvider(List<CareProvider> data)
+    public void SetProviders(List<CareProvider> data)
     {
-        providers = data ?? new List<CareProvider>();
-        ProviderDD.ClearOptions();
-        ProviderDD.AddOptions(providers.ConvertAll(p => p.Name));
-
-        // ensure we update treatments when the selected provider changes
         ProviderDD.onValueChanged.RemoveAllListeners();
-        ProviderDD.onValueChanged.AddListener(index =>
-        {
-            if (index >= 0 && index < providers.Count)
-                SetTreatment(providers[index]);
-            else
-                SetTreatment(null);
-        });
-
-        // set treatments for the currently selected provider (if any)
-        if (providers.Count > 0)
-            SetTreatment(providers[Mathf.Clamp(ProviderDD.value, 0, providers.Count - 1)]);
-        else
-            SetTreatment(null);
+        ProviderDD.ClearOptions();
+        ProviderDD.AddOptions(data.Select(p => p.Name).ToList());
+        ProviderDD.onValueChanged.AddListener(OnProviderDropdownChanged);
+        currentProvider = data[0];
+        SetTreatments(currentProvider);
     }
-    public void SetTreatment(CareProvider selectedProvider)
+    void SetTreatments(CareProvider selectedProvider)
     {
-        TreatmentDD.ClearOptions();
-        if (selectedProvider == null || selectedProvider.ChildTreatments == null)
-            return;
-
+        TreatmentDD.onValueChanged.RemoveAllListeners();
         List<ChildTreatment> data = selectedProvider.ChildTreatments.ToList();
-        TreatmentDD.AddOptions(data.ConvertAll(t => t.ChildTreatmentName));
+        TreatmentDD.ClearOptions();
+        TreatmentDD.AddOptions(data.Select(p => p.ChildTreatmentName).ToList());
+        TreatmentDD.onValueChanged.AddListener(OnProviderDropdownChanged);
+        currentTreatment = data[0];
     }
-}
+    public void OnProviderDropdownChanged(int index)
+    {
+        currentProvider = providers[index];
+        SetTreatments(currentProvider);
+    }
+    public void OnTreatmentDropdownChanged(int index)
+    {
+        currentTreatment = treatments[index];
+    }
+}   
