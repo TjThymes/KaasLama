@@ -16,19 +16,23 @@ namespace KaasLamaBackend
             _authRepoMock = new Mock<IAuthRepo>();
             _controller = new AuthController(_authRepoMock.Object);
         }
+
         [Fact]
 
         public async Task RegisterAccount_BadRequest_WhenRequestIsNull()
         {
-            bool succes;
+
             var result = await _controller.RegisterAccount(null);
-            if (result == "")
-            { return succes = true; }
             
             var badRequest = Assert.IsType<BadRequestObjectResult>(result);
-            dynamic body = badRequest.Value;
-            Assert.False(body.success);
-            Assert.Equal("Account not registered.", (string)body.message);
+            var body = Assert.IsType<ApiResponseRegisterDto>(badRequest.Value);
+
+            Assert.NotNull(badRequest.Value);  
+
+            
+
+            Assert.False(body.Success);
+            Assert.Equal("Request body is null", (string)body.Message);
 
         }
     }

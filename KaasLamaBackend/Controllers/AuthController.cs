@@ -30,10 +30,10 @@ namespace KaasLamaBackend.Controllers
                 if (request == null)
                 {
                     Console.WriteLine("Request is null.");
-                    return BadRequest(new
+                    return BadRequest(new ApiResponseRegisterDto
                     {
-                        success = false,
-                        message = "Request body is null."
+                        Success = false,
+                        Message = "Request body is null"
                     });
                 }
 
@@ -50,23 +50,10 @@ namespace KaasLamaBackend.Controllers
 
                 if (registerRequest == null)
                 {
-                    Console.WriteLine("RegisterAsync returned null.");
-
-                    return BadRequest(new
+                    return BadRequest(new ApiResponseRegisterDto
                     {
-                        success = false,
-                        message = "Account not registered.",
-                        debug = new
-                        {
-                            email = request.Email,
-                            childAge = request.ChildAge,
-                            childName = request.ChildName,
-                            startDate = request.StartDate,
-                            avatarHead = request.AvatarHead,
-                            avatarBody = request.AvatarBody,
-                            careProviderId = request.CareProviderId,
-                            childTreatmentId = request.ChildTreatmentId
-                        }
+                        Success = false,
+                        Message = "Account not registered"
                     });
                 }
 
