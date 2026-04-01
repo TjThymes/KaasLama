@@ -53,21 +53,18 @@ namespace KaasLamaBackend
                 Password = "JohnPork@7,"
             };
 
-            var fakeRepoReturn = new ApiResponseRegisterDto
+            var fakeRepoReturn = new AuthResponseDto
             {
-                Success = true,
-                Message = "Account registered successfully.",
-                Data = { UserId = "DitIsEenValidId",
+                UserId = "DitIsEenValidUserID",
                 Email = "JohnPork@gmail.com",
                 Token = "DitIsEenValidToken"
-                }
             };
 
             _authRepoMock.Setup(r => r.RegisterAsync(It.IsAny<RegisterRequestDto>())).ReturnsAsync(fakeRepoReturn);
             var result = await _controller.RegisterAccount(request);
 
             var okRequest = Assert.IsType<OkObjectResult>(result);
-            var body = Assert.IsType<ApiResponseRegisterDto>(okRequest);
+            var body = Assert.IsType<ApiResponseRegisterDto>(okRequest.Value);
 
             Assert.True(body.Success);
             Assert.Equal("Account registered successfully.", body.Message);
