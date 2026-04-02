@@ -24,7 +24,7 @@ public class TriggerAnimation : MonoBehaviour
 
     public UnityEvent<bool> OnFinishedCallback;
 
-    void Start()
+    public void Awake()
     {
         _transform = GetComponent<RectTransform>();
         _showPosition = _transform.anchoredPosition;
@@ -102,15 +102,19 @@ public class TriggerAnimation : MonoBehaviour
         _time = 0;
     }
 
-    public void Show()
+    public void Show(bool ignorestate = true)
     {
+        if (_shown == true && !ignorestate)
+            return;
         _shown = true;
         _finished = false;
         _time = 0;
     }
 
-    public void Hide()
+    public void Hide(bool ignorestate = true)
     {
+        if (_shown == false && !ignorestate)
+            return;
         _shown = false;
         _finished = false;
         _time = 0;
