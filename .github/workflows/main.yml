@@ -1,0 +1,35 @@
+name: Deploy Backend to Azure
+
+on:
+  push:
+    branches:
+      - backend
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Restore dependencies
+        run: dotnet restore ./KaasLamaBackend/KaasLamaBackend.csproj
+
+      - name: Build
+        run: dotnet build ./KaasLamaBackend/KaasLamaBackend.csproj --configuration Release --no-restore
+
+      - name: Publish
+        run: dotnet publish ./KaasLamaBackend/KaasLamaBackend.csproj -c Release -o ./publish_output --no-restore
+
+      - name: Deploy to Azure WebApp
+        uses: azure/webapps-deploy@v2
+        with:
+          app-name: KaasLama
+          publish-profile: ${{ secrets.AZURE_WEBAPP_PUBLISH_PROFILE }}
+          package: ./publish_output
