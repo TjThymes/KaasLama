@@ -1,0 +1,2405 @@
+fileFormatVersion: 2
+guid: b9d49ecf21648db40b71068da681c436
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -1572286086112232778
+    second: T_IconPack_0
+  - first:
+      213: -3058513987282122099
+    second: T_IconPack_1
+  - first:
+      213: -4018770338682029315
+    second: T_IconPack_2
+  - first:
+      213: 6745366880190729768
+    second: T_IconPack_3
+  - first:
+      213: -64820359342817854
+    second: T_IconPack_4
+  - first:
+      213: 3819789952127281265
+    second: T_IconPack_5
+  - first:
+      213: 4259659857683201891
+    second: T_IconPack_6
+  - first:
+      213: -6387628740953358272
+    second: T_IconPack_7
+  - first:
+      213: 3224309717932909166
+    second: T_IconPack_8
+  - first:
+      213: 8301301634542040297
+    second: T_IconPack_9
+  - first:
+      213: -5898477755302587665
+    second: T_IconPack_10
+  - first:
+      213: 1769025585646677400
+    second: T_IconPack_11
+  - first:
+      213: 2485096332085448239
+    second: T_IconPack_12
+  - first:
+      213: -6787307237000256397
+    second: T_IconPack_13
+  - first:
+      213: -3075224274248893992
+    second: T_IconPack_14
+  - first:
+      213: -6939757858963951644
+    second: T_IconPack_15
+  - first:
+      213: 6933830664968030907
+    second: T_IconPack_16
+  - first:
+      213: 1830892815508065484
+    second: T_IconPack_17
+  - first:
+      213: 8185644322115397496
+    second: T_IconPack_18
+  - first:
+      213: -5329111891419764893
+    second: T_IconPack_19
+  - first:
+      213: -8169089982935176789
+    second: T_IconPack_20
+  - first:
+      213: -4558518306783073805
+    second: T_IconPack_21
+  - first:
+      213: -6856734385169198473
+    second: T_IconPack_22
+  - first:
+      213: -5363361262248870980
+    second: T_IconPack_23
+  - first:
+      213: -547523538962275796
+    second: T_IconPack_24
+  - first:
+      213: -6274672514871116713
+    second: T_IconPack_25
+  - first:
+      213: 2602124657359515546
+    second: T_IconPack_26
+  - first:
+      213: -4970946864676372430
+    second: T_IconPack_27
+  - first:
+      213: 1981560245690122920
+    second: T_IconPack_28
+  - first:
+      213: -2483761990320967184
+    second: T_IconPack_29
+  - first:
+      213: -3854144719352741738
+    second: T_IconPack_30
+  - first:
+      213: 8065061337158308479
+    second: T_IconPack_31
+  - first:
+      213: 7600179217247281943
+    second: T_IconPack_32
+  - first:
+      213: -3867686783607096620
+    second: T_IconPack_33
+  - first:
+      213: -4754250707969899340
+    second: T_IconPack_34
+  - first:
+      213: 7361915170342237827
+    second: T_IconPack_35
+  - first:
+      213: -3003663682700852943
+    second: T_IconPack_36
+  - first:
+      213: 1643374100171524989
+    second: T_IconPack_37
+  - first:
+      213: -7112274499372974263
+    second: T_IconPack_38
+  - first:
+      213: 8775385982954942821
+    second: T_IconPack_39
+  - first:
+      213: 6112711445335023437
+    second: T_IconPack_40
+  - first:
+      213: -3820306400730170984
+    second: T_IconPack_41
+  - first:
+      213: 5842325357069211962
+    second: T_IconPack_42
+  - first:
+      213: -8725791284423563919
+    second: T_IconPack_43
+  - first:
+      213: -3819847242318286116
+    second: T_IconPack_44
+  - first:
+      213: 7896108225068791663
+    second: T_IconPack_45
+  - first:
+      213: 75489391546629100
+    second: T_IconPack_46
+  - first:
+      213: -5608732171917757811
+    second: T_IconPack_47
+  - first:
+      213: -3569064693875148285
+    second: T_IconPack_48
+  - first:
+      213: -6670072435442110593
+    second: T_IconPack_49
+  - first:
+      213: -7266199387829457204
+    second: T_IconPack_50
+  - first:
+      213: 8804388688393008292
+    second: T_IconPack_51
+  - first:
+      213: -3993407250124229624
+    second: T_IconPack_52
+  - first:
+      213: 5307867608679462608
+    second: T_IconPack_53
+  - first:
+      213: 6032652897224056741
+    second: T_IconPack_54
+  - first:
+      213: 2528456409996357828
+    second: T_IconPack_55
+  - first:
+      213: 9175217917811772599
+    second: T_IconPack_56
+  - first:
+      213: -2568060280683236852
+    second: T_IconPack_57
+  - first:
+      213: 2536578608258972969
+    second: T_IconPack_58
+  - first:
+      213: -1810607894552775791
+    second: T_IconPack_59
+  - first:
+      213: -1308957200800108184
+    second: T_IconPack_60
+  - first:
+      213: 103718103116237350
+    second: T_IconPack_61
+  - first:
+      213: -1043189531179160472
+    second: T_IconPack_62
+  - first:
+      213: 8419746216206544522
+    second: T_IconPack_63
+  - first:
+      213: 8021092594381534359
+    second: T_IconPack_64
+  - first:
+      213: 8912365427692999201
+    second: T_IconPack_65
+  - first:
+      213: 2976673121906666996
+    second: T_IconPack_66
+  - first:
+      213: 2859778966320179607
+    second: T_IconPack_67
+  - first:
+      213: 3707423902903540879
+    second: T_IconPack_68
+  - first:
+      213: -2068100918217139117
+    second: T_IconPack_69
+  - first:
+      213: -9067622428199742869
+    second: T_IconPack_70
+  - first:
+      213: 6804183684587345639
+    second: T_IconPack_71
+  - first:
+      213: -4292368859397436640
+    second: T_IconPack_72
+  - first:
+      213: -2470288594533585043
+    second: T_IconPack_73
+  - first:
+      213: -9008960141693425085
+    second: T_IconPack_74
+  - first:
+      213: 5234989802836054653
+    second: T_IconPack_75
+  - first:
+      213: -3866754577379552413
+    second: T_IconPack_76
+  - first:
+      213: -53434964460862129
+    second: T_IconPack_77
+  - first:
+      213: -1761348555194744281
+    second: T_IconPack_78
+  - first:
+      213: 2589839245127718449
+    second: T_IconPack_79
+  - first:
+      213: -8716052231239948209
+    second: T_IconPack_80
+  - first:
+      213: -3064948350368208670
+    second: T_IconPack_81
+  - first:
+      213: 6731732714100705191
+    second: T_IconPack_82
+  - first:
+      213: 470681220223158740
+    second: T_IconPack_83
+  - first:
+      213: -9207812459395523758
+    second: T_IconPack_84
+  - first:
+      213: -5593295682406543114
+    second: T_IconPack_85
+  - first:
+      213: -84644453653859311
+    second: T_IconPack_86
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: T_IconPack_0
+      rect:
+        serializedVersion: 2
+        x: 122
+        y: 1748
+        width: 124
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6babdff822e1e2ae0800000000000000
+      internalID: -1572286086112232778
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_IconPack_1
+      rect:
+        serializedVersion: 2
+        x: 326
+        y: 1748
+        width: 124
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8a4c77bbb9fd85d0800000000000000
+      internalID: -3058513987282122099
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_IconPack_2
+      rect:
+        serializedVersion: 2
+        x: 530
+        y: 1748
+        width: 124
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dfa3bf85ba57a38c0800000000000000
+      internalID: -4018770338682029315
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_IconPack_3
+      rect:
+        serializedVersion: 2
+        x: 734
+        y: 1748
+        width: 124
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82e0475607b5c9d50800000000000000
+      internalID: 6745366880190729768
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_IconPack_4
+      rect:
+        serializedVersion: 2
+        x: 938
+        y: 1748
+        width: 124
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2cd78230a36b91ff0800000000000000
+      internalID: -64820359342817854
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_IconPack_5
+      rect:
+        serializedVersion: 2
+        x: 1142
+        y: 1748
+        width: 124
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 178272d29be920530800000000000000
+      internalID: 3819789952127281265
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_IconPack_6
+      rect:
+        serializedVersion: 2
+        x: 1346
+        y: 1748
+        width: 124
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 36fb239621a5d1b30800000000000000
+      internalID: 4259659857683201891
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_IconPack_7
+      rect:
+        serializedVersion: 2
+        x: 1550
+        y: 1748
+        width: 124
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0404662d0859a57a0800000000000000
+      internalID: -6387628740953358272
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_IconPack_8
+      rect:
+        serializedVersion: 2
+        x: 1754
+        y: 1748
+        width: 124
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e622b37fa9c0fbc20800000000000000
+      internalID: 3224309717932909166
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_IconPack_9
+      rect:
+        serializedVersion: 2
+        x: 122
+        y: 1572
+        width: 124
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e47f3cbad5243370800000000000000
+      internalID: 8301301634542040297
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_IconPack_10
+      rect:
+        serializedVersion: 2
+        x: 326
+        y: 1572
+        width: 124
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe255a7abb5642ea0800000000000000
+      internalID: -5898477755302587665
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_IconPack_11
+      rect:
+        serializedVersion: 2
+        x: 530
+        y: 1572
+        width: 124
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89d2c0fb567dc8810800000000000000
+      internalID: 1769025585646677400
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_IconPack_12
+      rect:
+        serializedVersion: 2
+        x: 734
+        y: 1572
+        width: 124
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2e449a82f5dc7220800000000000000
+      internalID: 2485096332085448239
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_IconPack_13
+      rect:
+        serializedVersion: 2
+        x: 938
+        y: 1572
+        width: 124
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37469255704aec1a0800000000000000
+      internalID: -6787307237000256397
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_IconPack_14
+      rect:
+        serializedVersion: 2
+        x: 1142
+        y: 1572
+        width: 124
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d97cb8d0db9255d0800000000000000
+      internalID: -3075224274248893992
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_IconPack_15
+      rect:
+        serializedVersion: 2
+        x: 1346
+        y: 1572
+        width: 124
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ef6a35eef601bf90800000000000000
+      internalID: -6939757858963951644
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_IconPack_16
+      rect:
+        serializedVersion: 2
+        x: 1550
+        y: 1572
+        width: 124
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bba4126b04ae93060800000000000000
+      internalID: 6933830664968030907
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_IconPack_17
+      rect:
+        serializedVersion: 2
+        x: 1754
+        y: 1572
+        width: 124
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ccc4c22b053a86910800000000000000
+      internalID: 1830892815508065484
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_IconPack_18
+      rect:
+        serializedVersion: 2
+        x: 122
+        y: 1396
+        width: 124
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 877a16d3420499170800000000000000
+      internalID: 8185644322115397496
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_IconPack_19
+      rect:
+        serializedVersion: 2
+        x: 326
+        y: 1396
+        width: 124
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3676d9738f03b06b0800000000000000
+      internalID: -5329111891419764893
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_IconPack_20
+      rect:
+        serializedVersion: 2
+        x: 530
+        y: 1396
+        width: 124
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba962f431ff81ae80800000000000000
+      internalID: -8169089982935176789
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_IconPack_21
+      rect:
+        serializedVersion: 2
+        x: 734
+        y: 1396
+        width: 124
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f9641680c3ecb0c0800000000000000
+      internalID: -4558518306783073805
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_IconPack_22
+      rect:
+        serializedVersion: 2
+        x: 938
+        y: 1396
+        width: 124
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77298ccb76cf7d0a0800000000000000
+      internalID: -6856734385169198473
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_IconPack_23
+      rect:
+        serializedVersion: 2
+        x: 1142
+        y: 1396
+        width: 124
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cbbb09929538195b0800000000000000
+      internalID: -5363361262248870980
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_IconPack_24
+      rect:
+        serializedVersion: 2
+        x: 1346
+        y: 1396
+        width: 124
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c222df10e3ec668f0800000000000000
+      internalID: -547523538962275796
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_IconPack_25
+      rect:
+        serializedVersion: 2
+        x: 1550
+        y: 1396
+        width: 124
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75c3335a792ebe8a0800000000000000
+      internalID: -6274672514871116713
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_IconPack_26
+      rect:
+        serializedVersion: 2
+        x: 1754
+        y: 1396
+        width: 124
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9fe237d69a9c1420800000000000000
+      internalID: 2602124657359515546
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_IconPack_27
+      rect:
+        serializedVersion: 2
+        x: 122
+        y: 1220
+        width: 124
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2308f9de926a30bb0800000000000000
+      internalID: -4970946864676372430
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_IconPack_28
+      rect:
+        serializedVersion: 2
+        x: 326
+        y: 1220
+        width: 124
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a245617b8aef7b10800000000000000
+      internalID: 1981560245690122920
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_IconPack_29
+      rect:
+        serializedVersion: 2
+        x: 530
+        y: 1220
+        width: 124
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f13d4c11a7e78dd0800000000000000
+      internalID: -2483761990320967184
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_IconPack_30
+      rect:
+        serializedVersion: 2
+        x: 734
+        y: 1220
+        width: 124
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69048024cc3538ac0800000000000000
+      internalID: -3854144719352741738
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_IconPack_31
+      rect:
+        serializedVersion: 2
+        x: 938
+        y: 1220
+        width: 124
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f72de0d3e8adcef60800000000000000
+      internalID: 8065061337158308479
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_IconPack_32
+      rect:
+        serializedVersion: 2
+        x: 1142
+        y: 1220
+        width: 124
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 713a4590bb2497960800000000000000
+      internalID: 7600179217247281943
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_IconPack_33
+      rect:
+        serializedVersion: 2
+        x: 1346
+        y: 1220
+        width: 124
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4da30a8bc57335ac0800000000000000
+      internalID: -3867686783607096620
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_IconPack_34
+      rect:
+        serializedVersion: 2
+        x: 1550
+        y: 1220
+        width: 124
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b40e429b22850eb0800000000000000
+      internalID: -4754250707969899340
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_IconPack_35
+      rect:
+        serializedVersion: 2
+        x: 1754
+        y: 1220
+        width: 124
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 386fec2a7d6ca2660800000000000000
+      internalID: 7361915170342237827
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_IconPack_36
+      rect:
+        serializedVersion: 2
+        x: 122
+        y: 1044
+        width: 124
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 131cfdf6bc7d056d0800000000000000
+      internalID: -3003663682700852943
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_IconPack_37
+      rect:
+        serializedVersion: 2
+        x: 326
+        y: 1044
+        width: 124
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7b0dc189007ec610800000000000000
+      internalID: 1643374100171524989
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_IconPack_38
+      rect:
+        serializedVersion: 2
+        x: 530
+        y: 1044
+        width: 124
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94ffdc776002c4d90800000000000000
+      internalID: -7112274499372974263
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_IconPack_39
+      rect:
+        serializedVersion: 2
+        x: 734
+        y: 1044
+        width: 124
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 561b8f8be0f68c970800000000000000
+      internalID: 8775385982954942821
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_IconPack_40
+      rect:
+        serializedVersion: 2
+        x: 938
+        y: 1044
+        width: 124
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4f98a94ca6b4d450800000000000000
+      internalID: 6112711445335023437
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_IconPack_41
+      rect:
+        serializedVersion: 2
+        x: 1142
+        y: 1044
+        width: 124
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 899b353c19b8bfac0800000000000000
+      internalID: -3820306400730170984
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_IconPack_42
+      rect:
+        serializedVersion: 2
+        x: 1346
+        y: 1044
+        width: 124
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a391e5255fb141150800000000000000
+      internalID: 5842325357069211962
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_IconPack_43
+      rect:
+        serializedVersion: 2
+        x: 1550
+        y: 1044
+        width: 124
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 175ebbbde03c7e680800000000000000
+      internalID: -8725791284423563919
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_IconPack_44
+      rect:
+        serializedVersion: 2
+        x: 1754
+        y: 1044
+        width: 124
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd2fc59eb2d2dfac0800000000000000
+      internalID: -3819847242318286116
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_IconPack_45
+      rect:
+        serializedVersion: 2
+        x: 122
+        y: 868
+        width: 124
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f67f347689c949d60800000000000000
+      internalID: 7896108225068791663
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_IconPack_46
+      rect:
+        serializedVersion: 2
+        x: 326
+        y: 868
+        width: 124
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ceb727f93313c0100800000000000000
+      internalID: 75489391546629100
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_IconPack_47
+      rect:
+        serializedVersion: 2
+        x: 530
+        y: 868
+        width: 124
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8279845ec7c922b0800000000000000
+      internalID: -5608732171917757811
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_IconPack_48
+      rect:
+        serializedVersion: 2
+        x: 734
+        y: 868
+        width: 124
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30afe251292287ec0800000000000000
+      internalID: -3569064693875148285
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_IconPack_49
+      rect:
+        serializedVersion: 2
+        x: 938
+        y: 868
+        width: 124
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7f2953a5742f63a0800000000000000
+      internalID: -6670072435442110593
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_IconPack_50
+      rect:
+        serializedVersion: 2
+        x: 1142
+        y: 868
+        width: 124
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ccea34d9726492b90800000000000000
+      internalID: -7266199387829457204
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_IconPack_51
+      rect:
+        serializedVersion: 2
+        x: 1346
+        y: 868
+        width: 124
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a4f12c4dd87f2a70800000000000000
+      internalID: 8804388688393008292
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_IconPack_52
+      rect:
+        serializedVersion: 2
+        x: 1550
+        y: 868
+        width: 124
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80430e493419498c0800000000000000
+      internalID: -3993407250124229624
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_IconPack_53
+      rect:
+        serializedVersion: 2
+        x: 1754
+        y: 868
+        width: 124
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d63422c77559a940800000000000000
+      internalID: 5307867608679462608
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_IconPack_54
+      rect:
+        serializedVersion: 2
+        x: 122
+        y: 692
+        width: 124
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5af554009d948b350800000000000000
+      internalID: 6032652897224056741
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_IconPack_55
+      rect:
+        serializedVersion: 2
+        x: 326
+        y: 692
+        width: 124
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c074e365b1e61320800000000000000
+      internalID: 2528456409996357828
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_IconPack_56
+      rect:
+        serializedVersion: 2
+        x: 530
+        y: 692
+        width: 124
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7bc48f7751ce45f70800000000000000
+      internalID: 9175217917811772599
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_IconPack_57
+      rect:
+        serializedVersion: 2
+        x: 734
+        y: 692
+        width: 124
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c02f518e7ca6c5cd0800000000000000
+      internalID: -2568060280683236852
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_IconPack_58
+      rect:
+        serializedVersion: 2
+        x: 938
+        y: 692
+        width: 124
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92d712a0eccb33320800000000000000
+      internalID: 2536578608258972969
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_IconPack_59
+      rect:
+        serializedVersion: 2
+        x: 1142
+        y: 692
+        width: 124
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 193f9a186bd6fd6e0800000000000000
+      internalID: -1810607894552775791
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_IconPack_60
+      rect:
+        serializedVersion: 2
+        x: 1346
+        y: 692
+        width: 124
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 861be1c6c56a5dde0800000000000000
+      internalID: -1308957200800108184
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_IconPack_61
+      rect:
+        serializedVersion: 2
+        x: 1550
+        y: 692
+        width: 124
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 62a4505b01b707100800000000000000
+      internalID: 103718103116237350
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_IconPack_62
+      rect:
+        serializedVersion: 2
+        x: 1754
+        y: 692
+        width: 124
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86ce8a006a8d581f0800000000000000
+      internalID: -1043189531179160472
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_IconPack_63
+      rect:
+        serializedVersion: 2
+        x: 122
+        y: 516
+        width: 124
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8e2eebe292f8d470800000000000000
+      internalID: 8419746216206544522
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_IconPack_64
+      rect:
+        serializedVersion: 2
+        x: 326
+        y: 516
+        width: 124
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 794b0ae8735a05f60800000000000000
+      internalID: 8021092594381534359
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_IconPack_65
+      rect:
+        serializedVersion: 2
+        x: 530
+        y: 516
+        width: 124
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1221d1203251fab70800000000000000
+      internalID: 8912365427692999201
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_IconPack_66
+      rect:
+        serializedVersion: 2
+        x: 734
+        y: 516
+        width: 124
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4fd23bbee644f4920800000000000000
+      internalID: 2976673121906666996
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_IconPack_67
+      rect:
+        serializedVersion: 2
+        x: 938
+        y: 516
+        width: 124
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 799e5af61d9ffa720800000000000000
+      internalID: 2859778966320179607
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_IconPack_68
+      rect:
+        serializedVersion: 2
+        x: 1142
+        y: 516
+        width: 124
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8c9b5c956a637330800000000000000
+      internalID: 3707423902903540879
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_IconPack_69
+      rect:
+        serializedVersion: 2
+        x: 1346
+        y: 516
+        width: 124
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35c12021c21ac43e0800000000000000
+      internalID: -2068100918217139117
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_IconPack_70
+      rect:
+        serializedVersion: 2
+        x: 1550
+        y: 516
+        width: 124
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b621ac1a175592280800000000000000
+      internalID: -9067622428199742869
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_IconPack_71
+      rect:
+        serializedVersion: 2
+        x: 1754
+        y: 516
+        width: 124
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e65652d2015d6e50800000000000000
+      internalID: 6804183684587345639
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_IconPack_72
+      rect:
+        serializedVersion: 2
+        x: 122
+        y: 340
+        width: 124
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02bcaaaa3417e64c0800000000000000
+      internalID: -4292368859397436640
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_IconPack_73
+      rect:
+        serializedVersion: 2
+        x: 326
+        y: 340
+        width: 124
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6f60268c95c7bdd0800000000000000
+      internalID: -2470288594533585043
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_IconPack_74
+      rect:
+        serializedVersion: 2
+        x: 530
+        y: 340
+        width: 124
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34ae5be8b7eb9f280800000000000000
+      internalID: -9008960141693425085
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_IconPack_75
+      rect:
+        serializedVersion: 2
+        x: 734
+        y: 340
+        width: 124
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d72d5d05d7b66a840800000000000000
+      internalID: 5234989802836054653
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_IconPack_76
+      rect:
+        serializedVersion: 2
+        x: 938
+        y: 340
+        width: 124
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3631da5e237865ac0800000000000000
+      internalID: -3866754577379552413
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_IconPack_77
+      rect:
+        serializedVersion: 2
+        x: 1142
+        y: 340
+        width: 124
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4589b4de29224ff0800000000000000
+      internalID: -53434964460862129
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_IconPack_78
+      rect:
+        serializedVersion: 2
+        x: 1346
+        y: 340
+        width: 124
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72248f132de6e87e0800000000000000
+      internalID: -1761348555194744281
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_IconPack_79
+      rect:
+        serializedVersion: 2
+        x: 1550
+        y: 340
+        width: 124
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13614376215f0f320800000000000000
+      internalID: 2589839245127718449
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_IconPack_80
+      rect:
+        serializedVersion: 2
+        x: 1754
+        y: 340
+        width: 124
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f482131ecac5a0780800000000000000
+      internalID: -8716052231239948209
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_IconPack_81
+      rect:
+        serializedVersion: 2
+        x: 122
+        y: 164
+        width: 124
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e82261d6bd1775d0800000000000000
+      internalID: -3064948350368208670
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_IconPack_82
+      rect:
+        serializedVersion: 2
+        x: 326
+        y: 164
+        width: 124
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a749dabc3beb6d50800000000000000
+      internalID: 6731732714100705191
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_IconPack_83
+      rect:
+        serializedVersion: 2
+        x: 530
+        y: 164
+        width: 124
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d949d57312388600800000000000000
+      internalID: 470681220223158740
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_IconPack_84
+      rect:
+        serializedVersion: 2
+        x: 734
+        y: 164
+        width: 124
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25b505f6a57473080800000000000000
+      internalID: -9207812459395523758
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_IconPack_85
+      rect:
+        serializedVersion: 2
+        x: 938
+        y: 164
+        width: 124
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f09e6e163f9062b0800000000000000
+      internalID: -5593295682406543114
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_IconPack_86
+      rect:
+        serializedVersion: 2
+        x: 1142
+        y: 164
+        width: 124
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11431cf515843def0800000000000000
+      internalID: -84644453653859311
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      T_IconPack_0: -1572286086112232778
+      T_IconPack_1: -3058513987282122099
+      T_IconPack_10: -5898477755302587665
+      T_IconPack_11: 1769025585646677400
+      T_IconPack_12: 2485096332085448239
+      T_IconPack_13: -6787307237000256397
+      T_IconPack_14: -3075224274248893992
+      T_IconPack_15: -6939757858963951644
+      T_IconPack_16: 6933830664968030907
+      T_IconPack_17: 1830892815508065484
+      T_IconPack_18: 8185644322115397496
+      T_IconPack_19: -5329111891419764893
+      T_IconPack_2: -4018770338682029315
+      T_IconPack_20: -8169089982935176789
+      T_IconPack_21: -4558518306783073805
+      T_IconPack_22: -6856734385169198473
+      T_IconPack_23: -5363361262248870980
+      T_IconPack_24: -547523538962275796
+      T_IconPack_25: -6274672514871116713
+      T_IconPack_26: 2602124657359515546
+      T_IconPack_27: -4970946864676372430
+      T_IconPack_28: 1981560245690122920
+      T_IconPack_29: -2483761990320967184
+      T_IconPack_3: 6745366880190729768
+      T_IconPack_30: -3854144719352741738
+      T_IconPack_31: 8065061337158308479
+      T_IconPack_32: 7600179217247281943
+      T_IconPack_33: -3867686783607096620
+      T_IconPack_34: -4754250707969899340
+      T_IconPack_35: 7361915170342237827
+      T_IconPack_36: -3003663682700852943
+      T_IconPack_37: 1643374100171524989
+      T_IconPack_38: -7112274499372974263
+      T_IconPack_39: 8775385982954942821
+      T_IconPack_4: -64820359342817854
+      T_IconPack_40: 6112711445335023437
+      T_IconPack_41: -3820306400730170984
+      T_IconPack_42: 5842325357069211962
+      T_IconPack_43: -8725791284423563919
+      T_IconPack_44: -3819847242318286116
+      T_IconPack_45: 7896108225068791663
+      T_IconPack_46: 75489391546629100
+      T_IconPack_47: -5608732171917757811
+      T_IconPack_48: -3569064693875148285
+      T_IconPack_49: -6670072435442110593
+      T_IconPack_5: 3819789952127281265
+      T_IconPack_50: -7266199387829457204
+      T_IconPack_51: 8804388688393008292
+      T_IconPack_52: -3993407250124229624
+      T_IconPack_53: 5307867608679462608
+      T_IconPack_54: 6032652897224056741
+      T_IconPack_55: 2528456409996357828
+      T_IconPack_56: 9175217917811772599
+      T_IconPack_57: -2568060280683236852
+      T_IconPack_58: 2536578608258972969
+      T_IconPack_59: -1810607894552775791
+      T_IconPack_6: 4259659857683201891
+      T_IconPack_60: -1308957200800108184
+      T_IconPack_61: 103718103116237350
+      T_IconPack_62: -1043189531179160472
+      T_IconPack_63: 8419746216206544522
+      T_IconPack_64: 8021092594381534359
+      T_IconPack_65: 8912365427692999201
+      T_IconPack_66: 2976673121906666996
+      T_IconPack_67: 2859778966320179607
+      T_IconPack_68: 3707423902903540879
+      T_IconPack_69: -2068100918217139117
+      T_IconPack_7: -6387628740953358272
+      T_IconPack_70: -9067622428199742869
+      T_IconPack_71: 6804183684587345639
+      T_IconPack_72: -4292368859397436640
+      T_IconPack_73: -2470288594533585043
+      T_IconPack_74: -9008960141693425085
+      T_IconPack_75: 5234989802836054653
+      T_IconPack_76: -3866754577379552413
+      T_IconPack_77: -53434964460862129
+      T_IconPack_78: -1761348555194744281
+      T_IconPack_79: 2589839245127718449
+      T_IconPack_8: 3224309717932909166
+      T_IconPack_80: -8716052231239948209
+      T_IconPack_81: -3064948350368208670
+      T_IconPack_82: 6731732714100705191
+      T_IconPack_83: 470681220223158740
+      T_IconPack_84: -9207812459395523758
+      T_IconPack_85: -5593295682406543114
+      T_IconPack_86: -84644453653859311
+      T_IconPack_9: 8301301634542040297
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
