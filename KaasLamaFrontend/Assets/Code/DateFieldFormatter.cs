@@ -119,27 +119,20 @@ public class DateFieldFormatter : MonoBehaviour
     {
         date = default;
 
-        if (DateTime.TryParseExact(
+        return DateTime.TryParseExact(
             inputField.text,
             "dd/MM/yyyy",
             System.Globalization.CultureInfo.InvariantCulture,
             System.Globalization.DateTimeStyles.None,
-            out DateTime dt
-        ))
-        {
-            date = dt;
-            return true;
-        }
-
-        return false;
+            out date
+        );
     }
+
     public DateTime GetDate()
     {
-        {
-            if (TryGetDate(out DateTime date))
-                return date;
+        if (TryGetDate(out DateTime date))
+            return date;
 
-            throw new FormatException($"Input '{inputField.text}' is not a valid date in dd/MM/yyyy format.");
-        }
+        throw new FormatException($"Input '{inputField.text}' is not a valid date in dd/MM/yyyy format.");
     }
 }

@@ -21,6 +21,9 @@ public class LoginRegister : MonoBehaviour
     [SerializeField] UserData UserData;
     [SerializeField] DateFieldFormatter DateField;
 
+    // reference to the provider/treatment selector so we can read the current selections
+    [SerializeField] ProviderAndTreatmentData PnTData;
+
 
     public async void Login()
     {
@@ -29,7 +32,7 @@ public class LoginRegister : MonoBehaviour
             Email = LoginUsername.text,
             Password = LoginPassword.text
         };
-        IWebRequestReponse response = await client.SendWebRequest("Post", "Auth/LoginAccount", JsonConvert.SerializeObject(LR, JsonHelper.CamelCaseSettings));
+        IWebRequestReponse response = await client.SendWebRequest("POST", "Auth/LoginAccount", JsonConvert.SerializeObject(LR));
         switch (response)
         {
             case WebRequestData<string> data:
@@ -53,13 +56,13 @@ public class LoginRegister : MonoBehaviour
             Password = RegisterPasswordField.text,
             ChildName = ChildNameField.text,
             ChildAge = Convert.ToInt32(ChildAgeField.text),
-            CareProviderId = Guid.Empty,
+            CareProviderId = PnTData.currentProvider.CareProvider_ID,
             AvatarHead = avatarCreator.currentHat,
             AvatarBody = avatarCreator.currentBody,
-            ChildTreatmentId = Guid.Empty,
-            StartDate = DateField.ToString()
+            ChildTreatmentId = PnTData.currentTreatment.ChildTreatment_ID,
+            StartDate = DateField.GetDate().ToString("yyyy-MM-dd")
         };
-        IWebRequestReponse response = await client.SendWebRequest("Post", "Auth/RegisterAccount", JsonConvert.SerializeObject(RR, JsonHelper.CamelCaseSettings));
+        IWebRequestReponse response = await client.SendWebRequest("POST", "Auth/RegisterAccount", JsonConvert.SerializeObject(RR));
         switch (response)
         {
             case WebRequestData<string>:

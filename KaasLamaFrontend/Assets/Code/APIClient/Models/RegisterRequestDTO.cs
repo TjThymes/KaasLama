@@ -11,6 +11,6 @@ namespace APIClient.Models
         public int AvatarHead { get; set; }
         public int AvatarBody { get; set; }
         public Guid ChildTreatmentId { get; set; }
-        public string StartDate { get; set; }
+        public string StartDate { get; set; } = string.Empty;
     }
 }
