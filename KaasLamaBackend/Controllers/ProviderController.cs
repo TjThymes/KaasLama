@@ -19,6 +19,11 @@ namespace KaasLamaBackend.Controllers
         [HttpGet("{providerId}", Name = "ProviderRequestByID")]
         public async Task<ActionResult> GetProvider(Guid providerId)
         {
+            if (providerId == null)
+            {
+                Console.WriteLine("Request is null.");
+                return BadRequest("Request is Null");
+            }
             var request = await _providerRepo.RequestProviderAsync(providerId);
             if (request == null)
                 return NotFound();
@@ -38,8 +43,15 @@ namespace KaasLamaBackend.Controllers
         [Authorize(AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme)]
         public async Task<ActionResult> AddProvider(CareProvider provider)
         {
+            if (provider == null)
+            {
+                Console.WriteLine("Request is null.");
+                return BadRequest("Request is Null");
+            }
             var request = await _providerRepo.CreateProviderAsync(provider);
-            return Ok();
+            if (request == null)
+                return BadRequest(request);
+            return Ok("Provider Posted");
         }
 
     }
