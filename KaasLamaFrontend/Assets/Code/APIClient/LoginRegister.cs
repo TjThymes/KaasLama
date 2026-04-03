@@ -39,9 +39,8 @@ public class LoginRegister : MonoBehaviour
                 AuthResponseDto authResponse = JsonConvert.DeserializeObject<AuthResponseDto>(data.Data, JsonHelper.CamelCaseSettings);
                 client.SetToken(authResponse.Token);
                 UserData.UserId = authResponse.UserId;
-                UserData.UserName = authResponse.Username;
-                Debug.Log($"Logged in as {authResponse.Username}");
                 display.ToAccount();
+                UserData.SetUserData();
                 break;
             default:
                 Debug.Log(response);

@@ -1,5 +1,6 @@
 using Newtonsoft.Json;
 using NUnit.Framework;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using TMPro;
@@ -57,5 +58,11 @@ public class ProviderAndTreatmentData : MonoBehaviour
     public void OnTreatmentDropdownChanged(int index)
     {
         currentTreatment = treatments[index];
+    }
+    public void SetProviderAndTreatmentById(Guid ProviderId, Guid TreatmentId)
+    {
+        currentProvider = providers.FirstOrDefault(p => p.CareProvider_ID == ProviderId);
+        SetTreatments(currentProvider);
+        currentTreatment = currentProvider.ChildTreatments.FirstOrDefault(t => t.ChildTreatment_ID == TreatmentId);
     }
 }   
