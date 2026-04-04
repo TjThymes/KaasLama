@@ -1,4 +1,5 @@
-﻿using KaasLamaBackend.Interfaces;
+﻿using KaasLamaBackend.Data.Data_Transfer_Object;
+using KaasLamaBackend.Interfaces;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -29,8 +30,18 @@ namespace KaasLamaBackend.Controllers
 
             var userInfoRequest = await _userInfo.GetUserInfoAsync(userId);
             if (userInfoRequest == null)
-                return NotFound();
-            return Ok(userInfoRequest);
+                return NotFound(new ApiResponseRegisterDto
+                {
+                    Success = false,
+                    Message = "User id not found"
+                });
+            return Ok(new ApiResponseRegisterDto
+            {
+                Success = true,
+                Message = "User info returned",
+                UserInfoData = userInfoRequest
+            });
         }
     }
 }
+

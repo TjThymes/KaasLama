@@ -14,5 +14,6 @@ namespace KaasLamaBackend.Data.Data_Transfer_Object
         public AuthResponseDto Data { get; set; }
         public CareProvider DataProvider { get; set; }
         public List<CareProvider> ListDataProviders { get; set; }
+        public UserInfoDto UserInfoData {  get; set; } 
     }
 }
