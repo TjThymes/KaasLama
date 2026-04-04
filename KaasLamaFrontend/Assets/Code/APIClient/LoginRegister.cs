@@ -43,7 +43,7 @@ public class LoginRegister : MonoBehaviour
                 UserData.SetUserData();
                 break;
             default:
-                Debug.Log(response);
+                Debug.Log("Authresponse Error: " + response);
                 break;
         }
     }

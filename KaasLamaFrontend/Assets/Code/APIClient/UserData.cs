@@ -24,12 +24,12 @@ public class UserData : MonoBehaviour
         UserInfoDto info = await GetUserData(UserId);
         ReplaceNames(info.ChildName);
         avatarSprite.SetAvatar(info.AvatarHead, info.AvatarBody);
-        //providerAndTreatmentData.SetProviderAndTreatmentById(info.CareProviderId, info.);
+        providerAndTreatmentData.SetProviderAndTreatmentById(info.CareProviderId, info.ChildTreatmentId);
 
     }
     private async Awaitable<UserInfoDto> GetUserData(string UserId)
     {
-        IWebRequestReponse response = await client.SendWebRequest("GET", "UserInfo/GetUserInfo", JsonConvert.SerializeObject(UserId, JsonHelper.CamelCaseSettings));
+        IWebRequestReponse response = await client.SendWebRequest("GET", "UserInfo", JsonConvert.SerializeObject(UserId, JsonHelper.CamelCaseSettings));
         switch (response)
         {
             case WebRequestData<string> data:

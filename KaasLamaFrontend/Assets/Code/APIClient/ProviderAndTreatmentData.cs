@@ -25,7 +25,8 @@ public class ProviderAndTreatmentData : MonoBehaviour
         switch (response)
         {
             case WebRequestData<string> data:
-                SetProviders(JsonConvert.DeserializeObject<List<CareProvider>>(data.Data));
+                var result = JsonConvert.DeserializeObject<ProviderListResponse>(data.Data);
+                SetProviders(result.listDataProviders);
                 break;
             case WebRequestError errorResponse:
                 Debug.Log("Provider error: " + errorResponse.ErrorMessage);

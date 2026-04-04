@@ -16,6 +16,7 @@ public class Display : MonoBehaviour
         Account.SetActive(false);
         ParentControl.SetActive(false);
         AvatarCreation.SetActive(false);
+        Steps.SetActive(false);
         MiniGame.SetActive(false);
         MiniGame.GetComponent<MiniganeManager>().SetGameState(GameState.NotInGame);
 
@@ -66,6 +67,7 @@ public class Display : MonoBehaviour
     public void ToSteps()
     {
         Unload();
+        Steps.SetActive(true);
     }
     public void ToMiniGame()
     {

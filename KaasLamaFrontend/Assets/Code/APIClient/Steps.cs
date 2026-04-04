@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class Steps : MonoBehaviour
 {
@@ -14,6 +15,8 @@ public class Steps : MonoBehaviour
     [SerializeField] TMP_Text stepTitle;
     [SerializeField] TMP_Text stepDescription;
     [SerializeField] MediaObject mediaObject;
+    [SerializeField] GameObject gameButton;
+
 
     public void GetTreatmentSteps()
     {
@@ -39,7 +42,15 @@ public class Steps : MonoBehaviour
     {
         stepTitle.text = step.Title;
         stepDescription.text = step.Description;
-        mediaObject.SetMedia();
 
+        if (step.Has_Game)
+        {
+            gameButton.SetActive(true);
+        }
+        else
+        {
+            gameButton.SetActive(false);
+        }
+        mediaObject.SetMedia();
     }
 }
