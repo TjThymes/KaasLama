@@ -1,4 +1,5 @@
-﻿using KaasLamaBackend.Data.Data_Transfer_Object;
+﻿using Azure.Core;
+using KaasLamaBackend.Data.Data_Transfer_Object;
 using KaasLamaBackend.Interfaces;
 using KaasLamaBackend.Models;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
@@ -176,10 +177,21 @@ namespace KaasLamaBackend.Controllers
         }
         [HttpPost("CreateTreatmentStep", Name = "CreateTreatmentStep")]
         [Authorize(AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme)]
-        public async Task<ActionResult<TreatmentSteps>> CreateTreatmentStep(TreatmentSteps treatmentSteps)
+        public async Task<ActionResult> CreateTreatmentStep(TreatmentSteps treatmentSteps)
         {
-            await _treatmentRepository.CreateTreatmentStepAsync(treatmentSteps);
-            return Ok();
+            if (treatmentSteps == null)
+                return BadRequest(new ApiResponseDto
+                {
+                    Success = false,
+                    Message = "Request is null",
+                });
+            var request= await _treatmentRepository.CreateTreatmentStepAsync(treatmentSteps);
+            return Ok(new ApiResponseDto
+            {
+                Success = true,
+                Message = "Treatment created succesfully",
+                TreatmentStepsData = request
+            });
         }
         [HttpDelete("TreatmentStep", Name = "DeleteTreatmentStepById")]
         [Authorize(AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme)]
@@ -197,15 +209,32 @@ namespace KaasLamaBackend.Controllers
             var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
 
             if (string.IsNullOrEmpty(userId))
-                return Unauthorized();
+                return Unauthorized(new ApiResponseDto
+                {
+                    Success = false,
+                    Message = "UserID not found in token"
+                });
 
-            if(!Guid.TryParse(userId, out var user))
-                return Unauthorized("Invalid User ID format.");
+            if (!Guid.TryParse(userId, out var user))
+                return Unauthorized(new ApiResponseDto
+                {
+                    Success = false,
+                    Message = "Invalid UserID format"
+                });
 
             var lastStep = await _treatmentRepository.GetLastCompletedStepsByUserAsync(user);
             if (lastStep == null)
-                return NotFound();
-            return Ok(lastStep);
+                return NotFound(new ApiResponseDto
+                {
+                    Success = false,
+                    Message = "NoCompletedStepsFound"
+                });
+            return Ok(new ApiResponseDto
+            {
+                Success = false,
+                Message = "NoCompletedStepsFound",
+                TreatmentStepsData = lastStep
+            });
         }
         
 

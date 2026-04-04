@@ -18,5 +18,6 @@ namespace KaasLamaBackend.Data.Data_Transfer_Object
         public List<TreatmentProgressDto> TreatmentProgressData { get; set; }
         public TreatmentSteps TreatmentStepsData { get; set; }
         public IEnumerable<TreatmentSteps> ListTreatmentStepsData { get; set; } = new List<TreatmentSteps>();
+        public TreatmentProgress  { get; set; }
     }
 }

@@ -404,5 +404,54 @@ namespace KaasLama_unit_testing
             Assert.False(body.Success);
             Assert.Equal("No steps linked to ID", body.Message);
         }
+
+        // CreateTreatmentStep
+
+        [Fact]
+        public async Task CreateTreatmentStep_BadRequest_WhenRequestNull()
+        {
+            TreatmentSteps request = null;
+
+            var result = await _controller.CreateTreatmentStep(request);
+
+            var badRequest = Assert.IsType<BadRequestObjectResult>(result);
+            var body = Assert.IsType<ApiResponseDto>(badRequest.Value);
+            Assert.False(body.Success);
+            Assert.Equal("Request is null", body.Message);
+        }
+        [Fact]
+        public async Task CreateTreatmentStep_Ok_WhenValidRequest()
+        {
+            var request = new TreatmentSteps { StepNumber = 67, Title = "wow", ChildTreatment_ID = Guid.NewGuid() };
+
+            _treatmentRepoMock
+                .Setup(r => r.CreateTreatmentStepAsync(It.IsAny<TreatmentSteps>()))
+                .ReturnsAsync(request);
+
+            var result = await _controller.CreateTreatmentStep(request);
+
+            var okRequest = Assert.IsType<OkObjectResult>(result);
+            var body = Assert.IsType<ApiResponseDto>(okRequest.Value);
+            Assert.True(body.Success);
+            Assert.Equal("Treatment created succesfully", body.Message);
+            Assert.Equal(request, body.TreatmentStepsData);
+        }
+
+        // GetLastTreatmentStepCompleted
+
+        [Fact]
+        public async Task GetLastTreatmentStepCompleted_Ok_WhenValidUserId()
+        {
+            var userID = Guid.NewGuid();
+            var claims = new List<Claim>
+            {
+                new Claim(ClaimTypes.NameIdentifier, userID.ToString())
+            };
+
+            var identity = new ClaimsIdentity(claims, "TestAuth");
+            var claimsPrincipal = new ClaimsPrincipal(identity);
+
+
+        }
     }
 }
