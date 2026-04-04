@@ -45,7 +45,7 @@ public class ProviderAndTreatmentData : MonoBehaviour
     void SetTreatments(CareProvider selectedProvider)
     {
         TreatmentDD.onValueChanged.RemoveAllListeners();
-        List<ChildTreatment> data = selectedProvider.ChildTreatments.ToList();
+        List<ChildTreatment> data = selectedProvider.ChildTreatments.ToList();  
         TreatmentDD.ClearOptions();
         TreatmentDD.AddOptions(data.Select(p => p.ChildTreatmentName).ToList());
         TreatmentDD.onValueChanged.AddListener(OnProviderDropdownChanged);
@@ -62,8 +62,21 @@ public class ProviderAndTreatmentData : MonoBehaviour
     }
     public void SetProviderAndTreatmentById(Guid ProviderId, Guid TreatmentId)
     {
-        currentProvider = providers.FirstOrDefault(p => p.CareProvider_ID == ProviderId);
-        SetTreatments(currentProvider);
-        currentTreatment = currentProvider.ChildTreatments.FirstOrDefault(t => t.ChildTreatment_ID == TreatmentId);
+        foreach (CareProvider provider in providers)
+        {
+            if (provider.CareProvider_ID == ProviderId)
+            {
+                currentProvider = provider;
+                break;
+            }
+        }
+        foreach (ChildTreatment treatment in treatments)
+        {
+            if (treatment.ChildTreatment_ID == TreatmentId)
+            {
+                currentTreatment = treatment;
+                break;
+            }
+        }
     }
 }   

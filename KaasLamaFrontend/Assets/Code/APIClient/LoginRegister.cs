@@ -36,7 +36,7 @@ public class LoginRegister : MonoBehaviour
         switch (response)
         {
             case WebRequestData<string> data:
-                AuthResponseDto authResponse = JsonConvert.DeserializeObject<AuthResponseDto>(data.Data, JsonHelper.CamelCaseSettings);
+                AuthResponseDto authResponse = JsonConvert.DeserializeObject<ApiResponseRegisterDto>(data.Data, JsonHelper.CamelCaseSettings).Data;
                 client.SetToken(authResponse.Token);
                 UserData.UserId = authResponse.UserId;
                 display.ToAccount();

@@ -33,8 +33,7 @@ public class UserData : MonoBehaviour
         switch (response)
         {
             case WebRequestData<string> data:
-                Debug.Log("Response data raw: " + data.Data);
-                UserInfoDto userInfo = JsonConvert.DeserializeObject<UserInfoDto>(data.Data);
+                UserInfoDto userInfo = JsonConvert.DeserializeObject<ApiResponseRegisterDto>(data.Data).UserInfoData;
                 return userInfo;
             case WebRequestError error:
                 Debug.Log("Error: " + error.ErrorMessage);
