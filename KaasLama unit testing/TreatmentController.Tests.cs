@@ -296,5 +296,59 @@ namespace KaasLama_unit_testing
         }
 
         // CreateChildTreatment
+
+        [Fact]
+        public async Task CreateTreatment_Ok_WhenValidRequest()
+        {
+            var request = new ChildTreatment
+            {
+                CareProvider = new CareProvider(),
+                CareProvider_ID = Guid.NewGuid(),
+                ChildTreatmentName = "Jake Porkie",
+                ChildTreatment_ID = Guid.NewGuid(),
+                TreatmentSteps = new List<TreatmentSteps>()
+            };
+            
+            var result = await _controller.CreateTreatment(request);
+
+            var okRequest = Assert.IsType<OkObjectResult>(result);
+            var body = Assert.IsType<ApiResponseRegisterDto>(okRequest.Value);
+
+            Assert.True(body.Success);
+            Assert.Equal("Treatment created successfully.", body.Message);
+        }
+
+        [Fact]
+        public async Task CreateTreatment_BadRequest_WhenRequestIsNull()
+        {
+            ChildTreatment request = null;
+
+            var result = await _controller.CreateTreatment(request);
+
+            var badRequest = Assert.IsType<BadRequestObjectResult>(result);
+            var body = Assert.IsType<ApiResponseRegisterDto>(badRequest.Value);
+
+            Assert.True(body.Success);
+            Assert.Equal("Request is null", body.Message);
+        }
+
+        [Fact]
+        public async Task CreateTreatment_BadRequest_WhenRequestIsInvalid()
+        {
+            ChildTreatment request = new ChildTreatment
+            {
+                ChildTreatmentName = ""
+            };
+            
+
+            var result = await _controller.CreateTreatment(request);
+
+            var badRequest = Assert.IsType<BadRequestObjectResult>(result);
+            var body = Assert.IsType<ApiResponseRegisterDto>(badRequest.Value);
+
+            Assert.True(body.Success);
+            Assert.Equal("Request is bad", body.Message);
+
+        }
     }
 }

@@ -5,6 +5,7 @@ using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
+using System.Reflection;
 using System.Security.Claims;
 using static System.Net.Mime.MediaTypeNames;
 
@@ -128,8 +129,25 @@ namespace KaasLamaBackend.Controllers
         [Authorize(AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme)]
         public async Task<ActionResult> CreateTreatment(ChildTreatment treatment)
         {
+            if (treatment == null)
+                return BadRequest(new ApiResponseRegisterDto
+                {
+                    Success = false,
+                    Message = "Request is null",
+                });
+            
+            if (string.IsNullOrEmpty(treatment.ChildTreatmentName.Trim()))
+                return BadRequest(new ApiResponseRegisterDto
+                {
+                    Success = false,
+                    Message = "Request is bad",
+                });
             await _treatmentRepository.CreateTreatmentAsync(treatment);
-            return Ok();
+            return Ok(new ApiResponseRegisterDto
+            {
+                Success = true,
+                Message = "Treatment created successfully.",
+            });
         }
 
         [HttpGet("childtreatment/{childTreatmentId}/steps", Name = "GetTreatmentStepsByChildTreatmentId")]
