@@ -49,7 +49,7 @@ namespace KaasLamaBackend.Controllers
             {
                 Success = true,
                 Message = "Succesfully returned progress",
-                TreatmentProgressData = progressList
+                ListTreatmentProgressData = progressList
             });
         }
 
