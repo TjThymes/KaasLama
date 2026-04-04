@@ -65,12 +65,7 @@ namespace KaasLamaBackend.Controllers
                     Message = "Request is Null" });
             }
             var request = await _providerRepo.CreateProviderAsync(provider);
-            if (request == null)
-                return BadRequest(new ApiResponseRegisterDto
-                {
-                    Success = false,
-                    Message = "Provider not added"
-                });
+            
             return Ok(new ApiResponseRegisterDto
             {
                 Success = true,
