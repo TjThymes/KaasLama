@@ -56,6 +56,12 @@ namespace KaasLamaBackend.Controllers
         [Authorize(AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme)]
         public async Task<IActionResult> GetTreatmentStep(Guid treatmentStepId)
         {
+            if (treatmentStepId == Guid.Empty)
+                return BadRequest(new ApiResponseRegisterDto
+                {
+                    Success = false,
+                    Message = "Treatment stepID is empty."
+                });
             var treatmentStep = await _treatmentRepository.GetTreatmentStepAsync(treatmentStepId);
 
             if (treatmentStep == null)
@@ -78,9 +84,17 @@ namespace KaasLamaBackend.Controllers
         [HttpPut("SetTreatmentCompleted")]
         public async Task<ActionResult> SetTreatmentCompleted([FromBody] UpdateTreatmentProgressDto request)
         {
+            if (request == null)
+                return BadRequest(new ApiResponseRegisterDto
+                {
+                    Success = false,
+                    Message = "Request is null."
+                });
+
+
             var userIdClaim = User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier);
 
-            if (userIdClaim == null)
+            if (userIdClaim == null || string.IsNullOrEmpty(userIdClaim.Value))
             {
                 return Unauthorized(new ApiResponseRegisterDto
                 {

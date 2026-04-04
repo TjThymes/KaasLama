@@ -96,8 +96,8 @@ namespace KaasLama_unit_testing
 
             var result = await _controller.GetUserTreatmentProgress();
 
-            var okRequest = Assert.IsType<UnauthorizedObjectResult>(result);
-            var body = Assert.IsType<ApiResponseRegisterDto>(okRequest.Value);
+            var unauthorizedRequest = Assert.IsType<UnauthorizedObjectResult>(result);
+            var body = Assert.IsType<ApiResponseRegisterDto>(unauthorizedRequest.Value);
 
             Assert.False(body.Success);
             Assert.Equal("Invalid User ID format.", body.Message);
@@ -125,8 +125,8 @@ namespace KaasLama_unit_testing
 
             var result = await _controller.GetUserTreatmentProgress();
 
-            var okRequest = Assert.IsType<UnauthorizedObjectResult>(result);
-            var body = Assert.IsType<ApiResponseRegisterDto>(okRequest.Value);
+            var unauthorizedRequest = Assert.IsType<UnauthorizedObjectResult>(result);
+            var body = Assert.IsType<ApiResponseRegisterDto>(unauthorizedRequest.Value);
 
             Assert.False(body.Success);
             Assert.Equal("User ID not found in token.", body.Message);
@@ -164,7 +164,7 @@ namespace KaasLama_unit_testing
         [Fact]
         public async Task GetTreatmentStepsByID_BadRequest_WhenIDNonExistant()
         {
-            var stepId = Guid.NewGuid();
+            Guid stepId = Guid.NewGuid();
 
             TreatmentSteps fakeRepoReturn = null;
 
@@ -172,15 +172,129 @@ namespace KaasLama_unit_testing
 
             var result = await _controller.GetTreatmentStep(stepId);
 
-            var okRequest = Assert.IsType<NotFoundObjectResult>(result);
-            var body = Assert.IsType<ApiResponseRegisterDto>(okRequest.Value);
+            var notFoundRequest = Assert.IsType<NotFoundObjectResult>(result);
+            var body = Assert.IsType<ApiResponseRegisterDto>(notFoundRequest.Value);
 
             Assert.False(body.Success);
             Assert.Equal("Treatment step not found.", body.Message);
         }
 
+        [Fact]
+        public async Task GetTreatmentStepsByID_BadRequest_WhenIDEmpty()
+        {
+            Guid stepId = Guid.Empty;
+
+            var result = await _controller.GetTreatmentStep(stepId);
+
+            var badRequest = Assert.IsType<BadRequestObjectResult>(result);
+            var body = Assert.IsType<ApiResponseRegisterDto>(badRequest.Value);
+
+            Assert.False(body.Success);
+            Assert.Equal("Treatment stepID is empty.", body.Message);
+        }
+
         // PutCompletedStepByID
 
+        [Fact]
+        public async Task PutCompletedStepByID_BadRequest_WhenRequestIsNull()
+        {
+            var userId = Guid.NewGuid();
 
+            var claims = new List<Claim>
+            {
+                new Claim(ClaimTypes.NameIdentifier, userId.ToString())
+            };
+
+            var identity = new ClaimsIdentity(claims, "TestAuth");
+            var claimsPrincipal = new ClaimsPrincipal(identity);
+
+            _controller.ControllerContext = new ControllerContext
+            {
+                HttpContext = new DefaultHttpContext
+                {
+                    User = claimsPrincipal
+                }
+            };
+
+            _treatmentRepoMock.Setup(r => r.SetTreatmentCompletedAsync(It.IsAny<Guid>(),It.IsAny<Guid>(),It.IsAny<bool>()))
+                .ReturnsAsync(false);
+
+            UpdateTreatmentProgressDto request = null;
+            var result = await _controller.SetTreatmentCompleted(request);
+
+            var badRequest = Assert.IsType<BadRequestObjectResult>(result);
+            var body = Assert.IsType<ApiResponseRegisterDto>(badRequest.Value);
+
+            Assert.False(body.Success);
+            Assert.Equal("Request is null.", body.Message);
+        }
+
+        [Fact]
+        public async Task PutCompletedStepByID_BadRequest_WhenRequestUserIDIsInvalid()
+        {
+            var claims = new List<Claim>
+            {
+                new Claim(ClaimTypes.NameIdentifier, "Heelvalid")
+            };
+
+            var identity = new ClaimsIdentity(claims, "TestAuth");
+            var claimsPrincipal = new ClaimsPrincipal(identity);
+
+            _controller.ControllerContext = new ControllerContext
+            {
+                HttpContext = new DefaultHttpContext
+                {
+                    User = claimsPrincipal
+                }
+            };
+
+            UpdateTreatmentProgressDto request = new UpdateTreatmentProgressDto
+            {
+                State = true,
+                TreatmentStepId = Guid.NewGuid()
+            };
+            var result = await _controller.SetTreatmentCompleted(request);
+
+            var badRequest = Assert.IsType<BadRequestObjectResult>(result);
+            var body = Assert.IsType<ApiResponseRegisterDto>(badRequest.Value);
+
+            Assert.False(body.Success);
+            Assert.Equal("Invalid user ID format.", body.Message);
+        }
+
+        [Fact]
+        public async Task PutCompletedStepByID_Unauthorized_WhenRequestUserIDInTokenNotFound()
+        {
+            var claims = new List<Claim>
+            {
+                new Claim(ClaimTypes.NameIdentifier, "")
+            };
+
+            var identity = new ClaimsIdentity(claims, "TestAuth");
+            var claimsPrincipal = new ClaimsPrincipal(identity);
+
+            _controller.ControllerContext = new ControllerContext
+            {
+                HttpContext = new DefaultHttpContext
+                {
+                    User = claimsPrincipal
+                }
+            };
+
+            UpdateTreatmentProgressDto request = new UpdateTreatmentProgressDto
+            {
+                State = true,
+                TreatmentStepId = Guid.NewGuid()
+            };
+            var result = await _controller.SetTreatmentCompleted(request);
+
+            var unauthorizedRequest = Assert.IsType<UnauthorizedObjectResult>(result);
+            var body = Assert.IsType<ApiResponseRegisterDto>(unauthorizedRequest.Value);
+
+            Assert.False(body.Success);
+            Assert.Equal("User ID not found in token.", body.Message);
+        }
+
+        // CreateChildTreatment
     }
 }
