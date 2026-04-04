@@ -147,36 +147,7 @@ namespace KaasLamaBackend.Controllers
                 return NotFound();
             return Ok(lastStep);
         }
-        [Authorize]
-        [HttpGet("FirstStepComplete/{treatmentId}")]
-        public async Task<ActionResult> FirstStepComplete(Guid treatmentId)
-        {
-            var user = User.FindFirst(ClaimTypes.NameIdentifier);
-            if (user == null)
-            {
-                return Unauthorized(new ApiResponseRegisterDto
-                {
-                    Success = false,
-                    Message = "User ID not found in token."
-                });
-            }
-            if (!Guid.TryParse(user.Value, out Guid userId))
-            {
-                return BadRequest(new ApiResponseRegisterDto
-                {
-                    Success = false,
-                    Message = "UserId invalid format"
-                });
-            }
-            var iscompleted = await _treatmentRepository.FirstStepCompleteAsync(userId, treatmentId);
-            return Ok(new ApiResponseRegisterDto
-            {
-                Success = true,
-                Message = "First Step Is Complete, New Treatment Progress made",
-
-            });
-            }
-
+        
 
 
 
