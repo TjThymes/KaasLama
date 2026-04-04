@@ -44,7 +44,7 @@ namespace KaasLama_unit_testing
             var result = await _controller.GetProvider(request);
 
             var okRequest = Assert.IsType<OkObjectResult>(result);
-            var body = Assert.IsType<ApiResponseRegisterDto>(okRequest.Value);
+            var body = Assert.IsType<ApiResponseDto>(okRequest.Value);
 
             Assert.True(body.Success);
             Assert.Equal("Provider found", body.Message);
@@ -61,7 +61,7 @@ namespace KaasLama_unit_testing
             var result = await _controller.GetProvider(request);
 
             var okRequest = Assert.IsType<NotFoundObjectResult>(result);
-            var body = Assert.IsType<ApiResponseRegisterDto>(okRequest.Value);
+            var body = Assert.IsType<ApiResponseDto>(okRequest.Value);
 
             Assert.False(body.Success);
             Assert.Equal("Provider not found", body.Message);
@@ -82,7 +82,7 @@ namespace KaasLama_unit_testing
             var result = await _controller.GetProvidersList();
 
             var okRequest = Assert.IsType<OkObjectResult>(result);
-            var body = Assert.IsType<ApiResponseRegisterDto>(okRequest.Value);
+            var body = Assert.IsType<ApiResponseDto>(okRequest.Value);
 
             Assert.True(body.Success);
             Assert.Equal("Providers found", body.Message);
@@ -98,7 +98,7 @@ namespace KaasLama_unit_testing
             var result = await _controller.GetProvidersList();
 
             var okRequest = Assert.IsType<NotFoundObjectResult>(result);
-            var body = Assert.IsType<ApiResponseRegisterDto>(okRequest.Value);
+            var body = Assert.IsType<ApiResponseDto>(okRequest.Value);
 
             Assert.False(body.Success);
             Assert.Equal("Providers not found", body.Message);
@@ -114,7 +114,7 @@ namespace KaasLama_unit_testing
             var result = await _controller.AddProvider(request);
 
             var badRequest = Assert.IsType<BadRequestObjectResult>(result);
-            dynamic body = Assert.IsType<ApiResponseRegisterDto>(badRequest.Value);
+            dynamic body = Assert.IsType<ApiResponseDto>(badRequest.Value);
 
             Assert.False(body.Success);
             Assert.Equal("Request is Null", body.Message);
@@ -133,7 +133,7 @@ namespace KaasLama_unit_testing
             var result = await _controller.AddProvider(request);
 
             var okRequest = Assert.IsType<OkObjectResult>(result);
-            var body = Assert.IsType<ApiResponseRegisterDto>(okRequest.Value);
+            var body = Assert.IsType<ApiResponseDto>(okRequest.Value);
 
             Assert.True(body.Success);
             Assert.Equal("Provider added", body.Message);
@@ -152,7 +152,7 @@ namespace KaasLama_unit_testing
             var result = await _controller.AddProvider(request);
 
             var okRequest = Assert.IsType<BadRequestObjectResult>(result);
-            var body = Assert.IsType<ApiResponseRegisterDto>(okRequest.Value);
+            var body = Assert.IsType<ApiResponseDto>(okRequest.Value);
 
             Assert.False(body.Success);
             Assert.Equal("Name is empty, request invalid", body.Message);

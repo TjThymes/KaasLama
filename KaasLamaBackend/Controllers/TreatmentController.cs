@@ -29,22 +29,22 @@ namespace KaasLamaBackend.Controllers
             var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
 
             if (string.IsNullOrEmpty(userId))
-                return Unauthorized(new ApiResponseRegisterDto
+                return Unauthorized(new ApiResponseDto
                 {
                     Success = false,
                     Message = "User ID not found in token."
-                }); 
+                });
 
             if (!Guid.TryParse(userId, out var user))
-                return Unauthorized(new ApiResponseRegisterDto
+                return Unauthorized(new ApiResponseDto
                 {
                     Success = false,
                     Message = "Invalid User ID format."
-                }); 
+                });
 
             var progressList = await _treatmentRepository.GetUserTreatmentProgressAsync(user);
 
-            return Ok(new ApiResponseRegisterDto
+            return Ok(new ApiResponseDto
             {
                 Success = true,
                 Message = "Succesfully returned progress",
@@ -58,7 +58,7 @@ namespace KaasLamaBackend.Controllers
         public async Task<IActionResult> GetTreatmentStep(Guid treatmentStepId)
         {
             if (treatmentStepId == Guid.Empty)
-                return BadRequest(new ApiResponseRegisterDto
+                return BadRequest(new ApiResponseDto
                 {
                     Success = false,
                     Message = "Treatment stepID is empty."
@@ -66,14 +66,14 @@ namespace KaasLamaBackend.Controllers
             var treatmentStep = await _treatmentRepository.GetTreatmentStepAsync(treatmentStepId);
 
             if (treatmentStep == null)
-                return NotFound(new ApiResponseRegisterDto
+                return NotFound(new ApiResponseDto
                 {
                     Success = false,
                     Message = "Treatment step not found."
                 });
 
 
-            return Ok(new ApiResponseRegisterDto
+            return Ok(new ApiResponseDto
             {
                 Success = true,
                 Message = "Succesfully returned steps",
@@ -86,7 +86,7 @@ namespace KaasLamaBackend.Controllers
         public async Task<ActionResult> SetTreatmentCompleted([FromBody] UpdateTreatmentProgressDto request)
         {
             if (request == null)
-                return BadRequest(new ApiResponseRegisterDto
+                return BadRequest(new ApiResponseDto
                 {
                     Success = false,
                     Message = "Request is null."
@@ -97,7 +97,7 @@ namespace KaasLamaBackend.Controllers
 
             if (userIdClaim == null || string.IsNullOrEmpty(userIdClaim.Value))
             {
-                return Unauthorized(new ApiResponseRegisterDto
+                return Unauthorized(new ApiResponseDto
                 {
                     Success = false,
                     Message = "User ID not found in token."
@@ -106,7 +106,7 @@ namespace KaasLamaBackend.Controllers
 
             if (!Guid.TryParse(userIdClaim.Value, out Guid userId))
             {
-                return BadRequest(new ApiResponseRegisterDto                {
+                return BadRequest(new ApiResponseDto {
                     Success = false,
                     Message = "Invalid user ID format."
                 });
@@ -118,7 +118,7 @@ namespace KaasLamaBackend.Controllers
                 request.State
             );
 
-            return Ok(new ApiResponseRegisterDto
+            return Ok(new ApiResponseDto
             {
                 Success = true,
                 Message = "Treatment progress updated successfully.",
@@ -130,20 +130,20 @@ namespace KaasLamaBackend.Controllers
         public async Task<ActionResult> CreateTreatment(ChildTreatment treatment)
         {
             if (treatment == null)
-                return BadRequest(new ApiResponseRegisterDto
+                return BadRequest(new ApiResponseDto
                 {
                     Success = false,
                     Message = "Request is null",
                 });
-            
+
             if (string.IsNullOrEmpty(treatment.ChildTreatmentName.Trim()))
-                return BadRequest(new ApiResponseRegisterDto
+                return BadRequest(new ApiResponseDto
                 {
                     Success = false,
                     Message = "Request is bad",
                 });
             await _treatmentRepository.CreateTreatmentAsync(treatment);
-            return Ok(new ApiResponseRegisterDto
+            return Ok(new ApiResponseDto
             {
                 Success = true,
                 Message = "Treatment created successfully.",
@@ -152,10 +152,27 @@ namespace KaasLamaBackend.Controllers
 
         [HttpGet("childtreatment/{childTreatmentId}/steps", Name = "GetTreatmentStepsByChildTreatmentId")]
         [Authorize(AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme)]
-        public async Task<ActionResult<IEnumerable<TreatmentSteps>>> GetStepsByChildTreatmentId(Guid childTreatmentId)
+        public async Task<ActionResult> GetStepsByChildTreatmentId(Guid childTreatmentId)
         {
+            if (string.IsNullOrEmpty(childTreatmentId.ToString()) || childTreatmentId == Guid.Empty)
+                return BadRequest(new ApiResponseDto
+                {
+                    Success = false,
+                    Message = "TreatmentID is null",
+                });
             var steps = await _treatmentRepository.GetAllStepsByChildTreatmentIdAsync(childTreatmentId);
-            return Ok(steps);
+            if (steps == null)
+                return NotFound(new ApiResponseDto
+                {
+                    Success = false,
+                    Message = "No steps linked to ID"
+                });
+            return Ok(new ApiResponseDto
+            {
+                Success = true,
+                Message = "Returned steps succesfully",
+                ListTreatmentStepsData = steps.ToList()
+            });
         }
         [HttpPost("CreateTreatmentStep", Name = "CreateTreatmentStep")]
         [Authorize(AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme)]

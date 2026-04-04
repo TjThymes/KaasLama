@@ -29,7 +29,7 @@ namespace KaasLamaBackend
             var result = await _controller.RegisterAccount(null);
 
             var badRequest = Assert.IsType<BadRequestObjectResult>(result);
-            var body = Assert.IsType<ApiResponseRegisterDto>(badRequest.Value);
+            var body = Assert.IsType<ApiResponseDto>(badRequest.Value);
 
             Assert.NotNull(badRequest.Value);
 
@@ -67,7 +67,7 @@ namespace KaasLamaBackend
             var result = await _controller.RegisterAccount(request);
 
             var okRequest = Assert.IsType<OkObjectResult>(result);
-            var body = Assert.IsType<ApiResponseRegisterDto>(okRequest.Value);
+            var body = Assert.IsType<ApiResponseDto>(okRequest.Value);
 
             Assert.True(body.Success);
             Assert.Equal("Account registered successfully.", body.Message);
@@ -93,7 +93,7 @@ namespace KaasLamaBackend
             var result = await _controller.RegisterAccount(request);
 
             var badRequest = Assert.IsType<BadRequestObjectResult>(result);
-            var body = Assert.IsType<ApiResponseRegisterDto>(badRequest.Value);
+            var body = Assert.IsType<ApiResponseDto>(badRequest.Value);
 
             Assert.False(body.Success);
             Assert.Equal("Account not registered", body.Message);
@@ -108,7 +108,7 @@ namespace KaasLamaBackend
             var result = await _controller.LoginAccount(null);
 
             var badRequest = Assert.IsType<BadRequestObjectResult>(result);
-            var body = Assert.IsType<ApiResponseRegisterDto>(badRequest.Value);
+            var body = Assert.IsType<ApiResponseDto>(badRequest.Value);
 
             Assert.NotNull(badRequest.Value);
 
@@ -138,7 +138,7 @@ namespace KaasLamaBackend
             var result = await _controller.LoginAccount(request);
 
             var okRequest = Assert.IsType<OkObjectResult>(result);
-            var body = Assert.IsType<ApiResponseRegisterDto>(okRequest.Value);
+            var body = Assert.IsType<ApiResponseDto>(okRequest.Value);
 
             Assert.True(body.Success);
             Assert.Equal("Account logged in successfully.", body.Message);
@@ -158,7 +158,7 @@ namespace KaasLamaBackend
             var result = await _controller.LoginAccount(request);
 
             var badRequest = Assert.IsType<BadRequestObjectResult>(result);
-            var body = Assert.IsType<ApiResponseRegisterDto>(badRequest.Value);
+            var body = Assert.IsType<ApiResponseDto>(badRequest.Value);
 
             Assert.False(body.Success);
             Assert.Equal("User Login Failed", body.Message);

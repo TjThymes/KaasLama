@@ -31,7 +31,7 @@ namespace KaasLamaBackend.Controllers
                 if (request == null)
                 {
                     Console.WriteLine("Request is null.");
-                    return BadRequest(new ApiResponseRegisterDto
+                    return BadRequest(new ApiResponseDto
                     {
                         Success = false,
                         Message = "Request body is null"
@@ -51,7 +51,7 @@ namespace KaasLamaBackend.Controllers
 
                 if (registerRequest == null)
                 {
-                    return BadRequest(new ApiResponseRegisterDto
+                    return BadRequest(new ApiResponseDto
                     {
                         Success = false,
                         Message = "Account not registered"
@@ -61,7 +61,7 @@ namespace KaasLamaBackend.Controllers
                 Console.WriteLine("Account registered successfully.");
                 Console.WriteLine("=== CONTROLLER REGISTER DEBUG END ===");
 
-                return Ok(new ApiResponseRegisterDto
+                return Ok(new ApiResponseDto
                 {
                     Success = true,
                     Message = "Account registered successfully.",
@@ -100,7 +100,7 @@ namespace KaasLamaBackend.Controllers
             if (request == null)
             {
                 Console.WriteLine("Request is null.");
-                return BadRequest(new ApiResponseRegisterDto
+                return BadRequest(new ApiResponseDto
                 {
                     Success = false,
                     Message = "Request body is null"
@@ -108,13 +108,13 @@ namespace KaasLamaBackend.Controllers
             }
             var logRequest = await _authRepo.LoginAsync(request);
             if (logRequest == null)
-                return BadRequest(new ApiResponseRegisterDto
+                return BadRequest(new ApiResponseDto
                 {
                     Success = false,
                     Message = "User Login Failed"
                 });
 
-            return Ok(new ApiResponseRegisterDto
+            return Ok(new ApiResponseDto
             {
                 Success = true,
                 Message = "Account logged in successfully.",

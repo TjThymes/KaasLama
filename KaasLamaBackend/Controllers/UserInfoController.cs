@@ -30,12 +30,12 @@ namespace KaasLamaBackend.Controllers
 
             var userInfoRequest = await _userInfo.GetUserInfoAsync(userId);
             if (userInfoRequest == null)
-                return NotFound(new ApiResponseRegisterDto
+                return NotFound(new ApiResponseDto
                 {
                     Success = false,
                     Message = "User id not found"
                 });
-            return Ok(new ApiResponseRegisterDto
+            return Ok(new ApiResponseDto
             {
                 Success = true,
                 Message = "User info returned",

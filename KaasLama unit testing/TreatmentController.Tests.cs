@@ -68,7 +68,7 @@ namespace KaasLama_unit_testing
             var result = await _controller.GetUserTreatmentProgress();
 
             var okRequest = Assert.IsType<OkObjectResult>(result);
-            var body = Assert.IsType<ApiResponseRegisterDto>(okRequest.Value);
+            var body = Assert.IsType<ApiResponseDto>(okRequest.Value);
 
             Assert.True(body.Success);
             Assert.Equal("Succesfully returned progress", body.Message);
@@ -97,7 +97,7 @@ namespace KaasLama_unit_testing
             var result = await _controller.GetUserTreatmentProgress();
 
             var unauthorizedRequest = Assert.IsType<UnauthorizedObjectResult>(result);
-            var body = Assert.IsType<ApiResponseRegisterDto>(unauthorizedRequest.Value);
+            var body = Assert.IsType<ApiResponseDto>(unauthorizedRequest.Value);
 
             Assert.False(body.Success);
             Assert.Equal("Invalid User ID format.", body.Message);
@@ -126,7 +126,7 @@ namespace KaasLama_unit_testing
             var result = await _controller.GetUserTreatmentProgress();
 
             var unauthorizedRequest = Assert.IsType<UnauthorizedObjectResult>(result);
-            var body = Assert.IsType<ApiResponseRegisterDto>(unauthorizedRequest.Value);
+            var body = Assert.IsType<ApiResponseDto>(unauthorizedRequest.Value);
 
             Assert.False(body.Success);
             Assert.Equal("User ID not found in token.", body.Message);
@@ -154,7 +154,7 @@ namespace KaasLama_unit_testing
             var result = await _controller.GetTreatmentStep(stepId);
 
             var okRequest = Assert.IsType<OkObjectResult>(result);
-            var body = Assert.IsType<ApiResponseRegisterDto>(okRequest.Value);
+            var body = Assert.IsType<ApiResponseDto>(okRequest.Value);
 
             Assert.True(body.Success);
             Assert.Equal("Succesfully returned steps", body.Message);
@@ -173,7 +173,7 @@ namespace KaasLama_unit_testing
             var result = await _controller.GetTreatmentStep(stepId);
 
             var notFoundRequest = Assert.IsType<NotFoundObjectResult>(result);
-            var body = Assert.IsType<ApiResponseRegisterDto>(notFoundRequest.Value);
+            var body = Assert.IsType<ApiResponseDto>(notFoundRequest.Value);
 
             Assert.False(body.Success);
             Assert.Equal("Treatment step not found.", body.Message);
@@ -187,7 +187,7 @@ namespace KaasLama_unit_testing
             var result = await _controller.GetTreatmentStep(stepId);
 
             var badRequest = Assert.IsType<BadRequestObjectResult>(result);
-            var body = Assert.IsType<ApiResponseRegisterDto>(badRequest.Value);
+            var body = Assert.IsType<ApiResponseDto>(badRequest.Value);
 
             Assert.False(body.Success);
             Assert.Equal("Treatment stepID is empty.", body.Message);
@@ -223,7 +223,7 @@ namespace KaasLama_unit_testing
             var result = await _controller.SetTreatmentCompleted(request);
 
             var badRequest = Assert.IsType<BadRequestObjectResult>(result);
-            var body = Assert.IsType<ApiResponseRegisterDto>(badRequest.Value);
+            var body = Assert.IsType<ApiResponseDto>(badRequest.Value);
 
             Assert.False(body.Success);
             Assert.Equal("Request is null.", body.Message);
@@ -256,7 +256,7 @@ namespace KaasLama_unit_testing
             var result = await _controller.SetTreatmentCompleted(request);
 
             var badRequest = Assert.IsType<BadRequestObjectResult>(result);
-            var body = Assert.IsType<ApiResponseRegisterDto>(badRequest.Value);
+            var body = Assert.IsType<ApiResponseDto>(badRequest.Value);
 
             Assert.False(body.Success);
             Assert.Equal("Invalid user ID format.", body.Message);
@@ -289,7 +289,7 @@ namespace KaasLama_unit_testing
             var result = await _controller.SetTreatmentCompleted(request);
 
             var unauthorizedRequest = Assert.IsType<UnauthorizedObjectResult>(result);
-            var body = Assert.IsType<ApiResponseRegisterDto>(unauthorizedRequest.Value);
+            var body = Assert.IsType<ApiResponseDto>(unauthorizedRequest.Value);
 
             Assert.False(body.Success);
             Assert.Equal("User ID not found in token.", body.Message);
@@ -312,7 +312,7 @@ namespace KaasLama_unit_testing
             var result = await _controller.CreateTreatment(request);
 
             var okRequest = Assert.IsType<OkObjectResult>(result);
-            var body = Assert.IsType<ApiResponseRegisterDto>(okRequest.Value);
+            var body = Assert.IsType<ApiResponseDto>(okRequest.Value);
 
             Assert.True(body.Success);
             Assert.Equal("Treatment created successfully.", body.Message);
@@ -326,7 +326,7 @@ namespace KaasLama_unit_testing
             var result = await _controller.CreateTreatment(request);
 
             var badRequest = Assert.IsType<BadRequestObjectResult>(result);
-            var body = Assert.IsType<ApiResponseRegisterDto>(badRequest.Value);
+            var body = Assert.IsType<ApiResponseDto>(badRequest.Value);
 
             Assert.False(body.Success);
             Assert.Equal("Request is null", body.Message);
@@ -344,7 +344,7 @@ namespace KaasLama_unit_testing
             var result = await _controller.CreateTreatment(request);
 
             var badRequest = Assert.IsType<BadRequestObjectResult>(result);
-            var body = Assert.IsType<ApiResponseRegisterDto>(badRequest.Value);
+            var body = Assert.IsType<ApiResponseDto>(badRequest.Value);
 
             Assert.False(body.Success);
             Assert.Equal("Request is bad", body.Message);
@@ -354,9 +354,55 @@ namespace KaasLama_unit_testing
         // GetAllStepsByChildTreatmentID
 
         [Fact]
-        public async Task GetAllStepsByChildTreatmentID()
+        public async Task GetAllStepsByChildTreatmentID_BadRequest_RequestIsEmpty()
         {
+            Guid treatmentID = Guid.Empty;
+            
+            var result = await _controller.GetStepsByChildTreatmentId(treatmentID);
 
+            var badRequest = Assert.IsType<BadRequestObjectResult>(result);
+            var body = Assert.IsType<ApiResponseDto>(badRequest.Value);
+            Assert.False(body.Success);
+            Assert.Equal("TreatmentID is null", body.Message);
+        }
+
+
+        [Fact]
+        public async Task GetAllStepsByChildTreatmentID_Ok_ValidRequest()
+        {
+            Guid treatmentID = Guid.NewGuid();
+
+            var fakeRepoResponse = new List<TreatmentSteps>
+                {
+                    new TreatmentSteps { StepNumber = 67, Title = "wow", ChildTreatment_ID = Guid.NewGuid() }
+                };
+
+            _treatmentRepoMock.Setup(r => r.GetAllStepsByChildTreatmentIdAsync(It.IsAny<Guid>())).ReturnsAsync(fakeRepoResponse);
+
+            var result = await _controller.GetStepsByChildTreatmentId(treatmentID);
+
+            var okRequest = Assert.IsType<OkObjectResult>(result);
+            var body = Assert.IsType<ApiResponseDto>(okRequest.Value);
+            Assert.True(body.Success);
+            Assert.Equal("Returned steps succesfully", body.Message);
+            Assert.Equal(fakeRepoResponse, body.ListTreatmentStepsData);
+        }
+
+        [Fact]
+        public async Task GetAllStepsByChildTreatmentID_NotFound_NonExistingID()
+        {
+            Guid treatmentID = Guid.NewGuid();
+
+            List<TreatmentSteps> fakeRepoResponse = null;
+
+            _treatmentRepoMock.Setup(r => r.GetAllStepsByChildTreatmentIdAsync(It.IsAny<Guid>())).ReturnsAsync(fakeRepoResponse);
+
+            var result = await _controller.GetStepsByChildTreatmentId(treatmentID);
+
+            var notFoundRequest = Assert.IsType<NotFoundObjectResult>(result);
+            var body = Assert.IsType<ApiResponseDto>(notFoundRequest.Value);
+            Assert.False(body.Success);
+            Assert.Equal("No steps linked to ID", body.Message);
         }
     }
 }

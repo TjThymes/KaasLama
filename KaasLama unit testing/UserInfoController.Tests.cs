@@ -60,7 +60,7 @@ namespace KaasLama_unit_testing
             var result = await _controller.GetUserInfo();
 
             var okResult = Assert.IsType<OkObjectResult>(result);
-            var response = Assert.IsType<ApiResponseRegisterDto>(okResult.Value);
+            var response = Assert.IsType<ApiResponseDto>(okResult.Value);
 
             Assert.True(response.Success);
             Assert.Equal("User info returned", response.Message);
@@ -92,7 +92,7 @@ namespace KaasLama_unit_testing
             var result = await _controller.GetUserInfo();
 
             var okResult = Assert.IsType<NotFoundObjectResult>(result);
-            var response = Assert.IsType<ApiResponseRegisterDto>(okResult.Value);
+            var response = Assert.IsType<ApiResponseDto>(okResult.Value);
 
             Assert.False(response.Success);
             Assert.Equal("User id not found", response.Message);

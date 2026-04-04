@@ -22,12 +22,12 @@ namespace KaasLamaBackend.Controllers
         {
             var request = await _providerRepo.RequestProviderAsync(providerId);
             if (request == null)
-                return NotFound(new ApiResponseRegisterDto
+                return NotFound(new ApiResponseDto
                 {
                     Success = false,
                     Message = "Provider not found"
                 });
-            return Ok(new ApiResponseRegisterDto
+            return Ok(new ApiResponseDto
             {
                 Success = true,
                 Message = "Provider found",
@@ -40,12 +40,12 @@ namespace KaasLamaBackend.Controllers
         {
             var request = await _providerRepo.GetCareProvidersAsync();
             if (request == null || request.Count < 1)
-                return NotFound(new ApiResponseRegisterDto
+                return NotFound(new ApiResponseDto
                 { 
                     Success = false,
                     Message = "Providers not found"
                 });
-            return Ok(new ApiResponseRegisterDto
+            return Ok(new ApiResponseDto
             {
                 Success = true,
                 Message = "Providers found",
@@ -60,14 +60,14 @@ namespace KaasLamaBackend.Controllers
             if (provider == null)
             {
                 Console.WriteLine("Request is null.");
-                return BadRequest(new ApiResponseRegisterDto{
+                return BadRequest(new ApiResponseDto{
                     Success = false,
                     Message = "Request is Null" });
             }
             else if (provider.Name == string.Empty)
             {
                 Console.WriteLine("Name is empty.");
-                return BadRequest(new ApiResponseRegisterDto
+                return BadRequest(new ApiResponseDto
                 {
                     Success = false,
                     Message = "Name is empty, request invalid"
@@ -76,7 +76,7 @@ namespace KaasLamaBackend.Controllers
 
             var request = await _providerRepo.CreateProviderAsync(provider);
             
-            return Ok(new ApiResponseRegisterDto
+            return Ok(new ApiResponseDto
             {
                 Success = true,
                 Message = "Provider added",

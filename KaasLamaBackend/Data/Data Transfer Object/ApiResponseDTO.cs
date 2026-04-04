@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace KaasLamaBackend.Data.Data_Transfer_Object
 {
-    public class ApiResponseRegisterDto
+    public class ApiResponseDto
     {
         public bool Success { get; set; }
         public string Message { get; set; } = string.Empty;
@@ -17,5 +17,6 @@ namespace KaasLamaBackend.Data.Data_Transfer_Object
         public UserInfoDto UserInfoData {  get; set; } 
         public List<TreatmentProgressDto> TreatmentProgressData { get; set; }
         public TreatmentSteps TreatmentStepsData { get; set; }
+        public IEnumerable<TreatmentSteps> ListTreatmentStepsData { get; set; } = new List<TreatmentSteps>();
     }
 }
