@@ -9,5 +9,6 @@
         public int AvatarBody { get; set; }
         public DateOnly TreatmentDate { get; set; }
         public Guid CareProviderId { get; set; }
+        public Guid ChildTreatmentId { get; set; }
     }
 }
