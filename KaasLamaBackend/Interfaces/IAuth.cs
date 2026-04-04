@@ -6,7 +6,7 @@ namespace KaasLamaBackend.Interfaces
     {
         public Task<AuthResponseDto> LoginAsync(LoginRequestDto request);
         public Task<AuthResponseDto> RegisterAsync(RegisterRequestDto request);
-        public Task<AuthResponseDto> DeleteUserAsync(string email);
+        public Task<bool> DeleteUserAsync(string email);
     }
     
 }
