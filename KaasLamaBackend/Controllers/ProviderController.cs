@@ -64,6 +64,16 @@ namespace KaasLamaBackend.Controllers
                     Success = false,
                     Message = "Request is Null" });
             }
+            else if (provider.Name == string.Empty)
+            {
+                Console.WriteLine("Name is empty.");
+                return BadRequest(new ApiResponseRegisterDto
+                {
+                    Success = false,
+                    Message = "Name is empty, request invalid"
+                });
+            }
+
             var request = await _providerRepo.CreateProviderAsync(provider);
             
             return Ok(new ApiResponseRegisterDto

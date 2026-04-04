@@ -155,7 +155,7 @@ namespace KaasLama_unit_testing
             var body = Assert.IsType<ApiResponseRegisterDto>(okRequest.Value);
 
             Assert.False(body.Success);
-            Assert.Equal("Provider not added", body.Message);
+            Assert.Equal("Name is empty, request invalid", body.Message);
         }
 
     }
