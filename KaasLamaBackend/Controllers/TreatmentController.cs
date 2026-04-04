@@ -49,7 +49,7 @@ namespace KaasLamaBackend.Controllers
             {
                 Success = true,
                 Message = "Succesfully returned progress",
-                ListTreatmentProgressData = progressList
+                ListTreatmentProgressDtoData = progressList
             });
         }
 
@@ -233,7 +233,7 @@ namespace KaasLamaBackend.Controllers
             {
                 Success = false,
                 Message = "NoCompletedStepsFound",
-                TreatmentStepsData = lastStep
+                List = lastStep
             });
         }
         

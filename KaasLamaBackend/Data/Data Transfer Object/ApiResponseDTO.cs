@@ -15,9 +15,9 @@ namespace KaasLamaBackend.Data.Data_Transfer_Object
         public CareProvider DataProvider { get; set; }
         public List<CareProvider> ListDataProviders { get; set; }
         public UserInfoDto UserInfoData {  get; set; } 
-        public List<TreatmentProgressDto> ListTreatmentProgressData { get; set; }
+        public List<TreatmentProgressDto> ListTreatmentProgressDtoData { get; set; }
         public TreatmentSteps TreatmentStepsData { get; set; }
         public IEnumerable<TreatmentSteps> ListTreatmentStepsData { get; set; } = new List<TreatmentSteps>();
-        public TreatmentProgress  TreatmentProgressData { get; set; }
+        public ICollection<TreatmentProgress>  LtTreatmentProgressData { get; set; }
     }
 }

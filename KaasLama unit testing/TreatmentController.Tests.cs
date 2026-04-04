@@ -72,7 +72,7 @@ namespace KaasLama_unit_testing
 
             Assert.True(body.Success);
             Assert.Equal("Succesfully returned progress", body.Message);
-            Assert.Equal(fakeRepoReturn, body.ListTreatmentProgressData);
+            Assert.Equal(fakeRepoReturn, body.ListTreatmentProgressDtoData);
         }
 
         [Fact]
