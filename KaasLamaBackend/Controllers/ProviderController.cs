@@ -19,11 +19,6 @@ namespace KaasLamaBackend.Controllers
         [HttpGet("{providerId}", Name = "ProviderRequestByID")]
         public async Task<ActionResult> GetProvider(Guid providerId)
         {
-            if (providerId == null)
-            {
-                Console.WriteLine("Request is null.");
-                return BadRequest("Request is Null");
-            }
             var request = await _providerRepo.RequestProviderAsync(providerId);
             if (request == null)
                 return NotFound();
