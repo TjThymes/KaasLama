@@ -22468,7 +22468,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 10.3}
   m_AnchorMin: {x: 1, y: 0}
   m_AnchorMax: {x: 1, y: 0}
-  m_AnchoredPosition: {x: 605.1797, y: -11.2109375}
+  m_AnchoredPosition: {x: 605.1796, y: -11.2109375}
   m_SizeDelta: {x: 1135, y: 1635}
   m_Pivot: {x: 1, y: 0}
 --- !u!222 &811914190
@@ -28268,9 +28268,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 810231463}
+      - m_Target: {fileID: 810231460}
         m_TargetAssemblyTypeName: Display, Assembly-CSharp
-        m_MethodName: ToMiniGame
+        m_MethodName: 
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}

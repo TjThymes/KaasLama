@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("KaasLama unit testing")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+9bd4b7c352a0d4a1a108d56cb685101fd9ea7007")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+f3e939c47cefaa3eab35b482579a9e1bdf61c436")]
 [assembly: System.Reflection.AssemblyProductAttribute("KaasLama unit testing")]
 [assembly: System.Reflection.AssemblyTitleAttribute("KaasLama unit testing")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

@@ -1,6 +1,7 @@
-using NUnit.Framework;
+    using NUnit.Framework;
 using System;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 
 public class Steps : MonoBehaviour
@@ -8,10 +9,15 @@ public class Steps : MonoBehaviour
     [SerializeField] ProviderAndTreatmentData providerAndTreatmentData;
     List<TreatmentSteps> steps;
     TreatmentSteps currentStep;
-    
+
+    //step screen elements
+    [SerializeField] TMP_Text stepTitle;
+    [SerializeField] TMP_Text stepDescription;
+    [SerializeField] MediaObject mediaObject;
+
     public void GetTreatmentSteps()
     {
-         steps = (List<TreatmentSteps>)providerAndTreatmentData.currentTreatment.TreatmentSteps;
+        steps = (List<TreatmentSteps>)providerAndTreatmentData.currentTreatment.TreatmentSteps;
     }
     public void GoTostep(int index = 0, string NextOrPrevious = "")
     {
@@ -31,6 +37,9 @@ public class Steps : MonoBehaviour
     }
     void Loadstep(TreatmentSteps step)
     {
-        //Load the step's media, title, and description into the UI TODO
+        stepTitle.text = step.Title;
+        stepDescription.text = step.Description;
+        mediaObject.SetMedia();
+
     }
 }

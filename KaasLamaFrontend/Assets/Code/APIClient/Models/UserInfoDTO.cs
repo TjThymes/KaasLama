@@ -12,5 +12,6 @@ namespace APIClient.Models
         public int AvatarBody { get; set; }
         public DateTime TreatmentDate { get; set; }
         public Guid CareProviderId { get; set; }
+        public Guid ChildTreatmentId { get; set; }
     }
 }

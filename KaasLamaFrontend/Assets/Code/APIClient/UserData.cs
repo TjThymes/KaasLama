@@ -24,7 +24,7 @@ public class UserData : MonoBehaviour
         UserInfoDto info = await GetUserData(UserId);
         ReplaceNames(info.ChildName);
         avatarSprite.SetAvatar(info.AvatarHead, info.AvatarBody);
-        providerAndTreatmentData.SetProviderAndTreatmentById(info.CareProviderId, info.);
+        //providerAndTreatmentData.SetProviderAndTreatmentById(info.CareProviderId, info.);
 
     }
     private async Awaitable<UserInfoDto> GetUserData(string UserId)
