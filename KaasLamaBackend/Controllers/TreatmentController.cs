@@ -6,6 +6,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
 using System.Security.Claims;
+using static System.Net.Mime.MediaTypeNames;
 
 namespace KaasLamaBackend.Controllers
 {
@@ -58,9 +59,19 @@ namespace KaasLamaBackend.Controllers
             var treatmentStep = await _treatmentRepository.GetTreatmentStepAsync(treatmentStepId);
 
             if (treatmentStep == null)
-                return NotFound("Treatment step not found.");
+                return NotFound(new ApiResponseRegisterDto
+                {
+                    Success = false,
+                    Message = "Treatment step not found."
+                });
 
-            return Ok(treatmentStep);
+
+            return Ok(new ApiResponseRegisterDto
+            {
+                Success = true,
+                Message = "Succesfully returned steps",
+                TreatmentStepsData = treatmentStep
+            });
         }
 
         [HttpPut("complete/{treatmentProgressId:guid}")]

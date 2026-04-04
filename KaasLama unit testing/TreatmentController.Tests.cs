@@ -1,6 +1,7 @@
 ﻿using KaasLamaBackend.Controllers;
 using KaasLamaBackend.Data.Data_Transfer_Object;
 using KaasLamaBackend.Interfaces;
+using KaasLamaBackend.Models;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Identity.Client;
@@ -13,6 +14,7 @@ using System.Security.Claims;
 using System.Text;
 using System.Threading.Tasks;
 using Xunit;
+using static System.Net.Mime.MediaTypeNames;
 
 namespace KaasLama_unit_testing
 {
@@ -132,6 +134,53 @@ namespace KaasLama_unit_testing
 
         // GetTreatmentStepsByID
 
-        
+        [Fact]
+        public async Task GetTreatmentStepsByID_Ok_WhenRequestIsValid()
+        {
+            var stepId = Guid.NewGuid();
+
+            TreatmentSteps fakeRepoReturn = new TreatmentSteps
+            {
+                TreatmentSteps_ID = Guid.NewGuid(),
+                StepNumber = 67,
+                Title = "Test",
+                Description = "Test",
+                ChildTreatment_ID = Guid.NewGuid()
+            };
+            
+
+            _treatmentRepoMock.Setup(r => r.GetTreatmentStepAsync(It.IsAny<Guid>())).ReturnsAsync(fakeRepoReturn);
+
+            var result = await _controller.GetTreatmentStep(stepId);
+
+            var okRequest = Assert.IsType<OkObjectResult>(result);
+            var body = Assert.IsType<ApiResponseRegisterDto>(okRequest.Value);
+
+            Assert.True(body.Success);
+            Assert.Equal("Succesfully returned steps", body.Message);
+            Assert.Equal(fakeRepoReturn, body.TreatmentStepsData);
+        }
+
+        [Fact]
+        public async Task GetTreatmentStepsByID_BadRequest_WhenIDNonExistant()
+        {
+            var stepId = Guid.NewGuid();
+
+            TreatmentSteps fakeRepoReturn = null;
+
+            _treatmentRepoMock.Setup(r => r.GetTreatmentStepAsync(It.IsAny<Guid>())).ReturnsAsync(fakeRepoReturn);
+
+            var result = await _controller.GetTreatmentStep(stepId);
+
+            var okRequest = Assert.IsType<NotFoundObjectResult>(result);
+            var body = Assert.IsType<ApiResponseRegisterDto>(okRequest.Value);
+
+            Assert.False(body.Success);
+            Assert.Equal("Treatment step not found.", body.Message);
+        }
+
+        // PutCompletedStepByID
+
+
     }
 }
