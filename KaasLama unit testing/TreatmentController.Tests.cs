@@ -328,7 +328,7 @@ namespace KaasLama_unit_testing
             var badRequest = Assert.IsType<BadRequestObjectResult>(result);
             var body = Assert.IsType<ApiResponseRegisterDto>(badRequest.Value);
 
-            Assert.True(body.Success);
+            Assert.False(body.Success);
             Assert.Equal("Request is null", body.Message);
         }
 
@@ -346,8 +346,16 @@ namespace KaasLama_unit_testing
             var badRequest = Assert.IsType<BadRequestObjectResult>(result);
             var body = Assert.IsType<ApiResponseRegisterDto>(badRequest.Value);
 
-            Assert.True(body.Success);
+            Assert.False(body.Success);
             Assert.Equal("Request is bad", body.Message);
+
+        }
+
+        // GetAllStepsByChildTreatmentID
+
+        [Fact]
+        public async Task GetAllStepsByChildTreatmentID()
+        {
 
         }
     }
