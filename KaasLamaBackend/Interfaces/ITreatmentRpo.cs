@@ -6,11 +6,12 @@ namespace KaasLamaBackend.Interfaces
     {
         Task<List<TreatmentProgressDto>> GetUserTreatmentProgressAsync(Guid userid);
         Task<TreatmentSteps> GetTreatmentStepAsync(Guid treatmentStepId);
-        Task<bool> SetTreatmentCompletedAsync(Guid treatmentProgressId, bool state);
+        Task<bool> SetTreatmentCompletedAsync(Guid userId, Guid treatmentStepId, bool state);
         Task<ChildTreatment> CreateTreatmentAsync(ChildTreatment treatment);
         Task<IEnumerable<TreatmentSteps>> GetAllStepsByChildTreatmentIdAsync(Guid childTreatmentId);
         Task<TreatmentSteps> CreateTreatmentStepAsync(TreatmentSteps treatmentStep);
         Task<TreatmentSteps?> DeleteTreatmentStepAsync(Guid id);
         Task<List<TreatmentProgress>> GetLastCompletedStepsByUserAsync(Guid userId);
+
     }
 }

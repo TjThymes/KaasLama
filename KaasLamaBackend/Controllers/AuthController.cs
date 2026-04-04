@@ -2,6 +2,7 @@
 using KaasLamaBackend.Interfaces;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity.Data;
 using Microsoft.AspNetCore.Mvc;
 using System.IdentityModel.Tokens.Jwt;
 using System.Runtime.CompilerServices;
@@ -30,7 +31,7 @@ namespace KaasLamaBackend.Controllers
                 if (request == null)
                 {
                     Console.WriteLine("Request is null.");
-                    return BadRequest(new ApiResponseRegisterDto
+                    return BadRequest(new ApiResponseDto
                     {
                         Success = false,
                         Message = "Request body is null"
@@ -50,7 +51,7 @@ namespace KaasLamaBackend.Controllers
 
                 if (registerRequest == null)
                 {
-                    return BadRequest(new ApiResponseRegisterDto
+                    return BadRequest(new ApiResponseDto
                     {
                         Success = false,
                         Message = "Account not registered"
@@ -60,7 +61,7 @@ namespace KaasLamaBackend.Controllers
                 Console.WriteLine("Account registered successfully.");
                 Console.WriteLine("=== CONTROLLER REGISTER DEBUG END ===");
 
-                return Ok(new ApiResponseRegisterDto
+                return Ok(new ApiResponseDto
                 {
                     Success = true,
                     Message = "Account registered successfully.",
@@ -94,19 +95,31 @@ namespace KaasLamaBackend.Controllers
         }
 
         [HttpPost("LoginAccount", Name = "AccountLogin")]
-        public async Task<ActionResult<LoginRequestDto>>LoginAccount(LoginRequestDto request)
+        public async Task<ActionResult>LoginAccount(LoginRequestDto request)
         {
             if (request == null)
             {
                 Console.WriteLine("Request is null.");
-
-                return BadRequest("Request is Null");
+                return BadRequest(new ApiResponseDto
+                {
+                    Success = false,
+                    Message = "Request body is null"
+                });
             }
-        var logRequest = await _authRepo.LoginAsync(request);
+            var logRequest = await _authRepo.LoginAsync(request);
             if (logRequest == null)
-                return BadRequest("User Login Failed");
+                return BadRequest(new ApiResponseDto
+                {
+                    Success = false,
+                    Message = "User Login Failed"
+                });
 
-            return Ok(logRequest);
+            return Ok(new ApiResponseDto
+            {
+                Success = true,
+                Message = "Account logged in successfully.",
+                Data = logRequest
+            });
         }
 
     }
