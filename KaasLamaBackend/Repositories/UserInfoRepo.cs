@@ -29,7 +29,8 @@ namespace KaasLamaBackend.Repos
                 AvatarHead = user.AvatarHead,
                 AvatarBody = user.AvatarBody,
                 TreatmentDate = user.TreatmentDate,
-                CareProviderId = user.CareProvider_ID
+                CareProviderId = user.CareProvider_ID,
+                ChildTreatmentId = user.ChildTreatmentId
             };
         }
     }
