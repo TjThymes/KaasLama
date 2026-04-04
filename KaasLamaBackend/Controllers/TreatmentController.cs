@@ -1,11 +1,11 @@
-﻿using System.Security.Claims;
+﻿using KaasLamaBackend.Data.Data_Transfer_Object;
 using KaasLamaBackend.Interfaces;
 using KaasLamaBackend.Models;
-using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http.HttpResults;
-using KaasLamaBackend.Data.Data_Transfer_Object;
+using Microsoft.AspNetCore.Mvc;
+using System.Security.Claims;
 
 namespace KaasLamaBackend.Controllers
 {
@@ -27,14 +27,27 @@ namespace KaasLamaBackend.Controllers
             var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
 
             if (string.IsNullOrEmpty(userId))
-                return Unauthorized("User ID not found in token.");
+                return Unauthorized(new ApiResponseRegisterDto
+                {
+                    Success = false,
+                    Message = "User ID not found in token."
+                }); 
 
             if (!Guid.TryParse(userId, out var user))
-                return Unauthorized("Invalid User ID format.");
+                return Unauthorized(new ApiResponseRegisterDto
+                {
+                    Success = false,
+                    Message = "Invalid User ID format."
+                }); 
 
             var progressList = await _treatmentRepository.GetUserTreatmentProgressAsync(user);
 
-            return Ok(progressList);
+            return Ok(new ApiResponseRegisterDto
+            {
+                Success = true,
+                Message = "Succesfully returned progress",
+                TreatmentProgressData = progressList
+            });
         }
 
         // Authorized Get treatment step details
