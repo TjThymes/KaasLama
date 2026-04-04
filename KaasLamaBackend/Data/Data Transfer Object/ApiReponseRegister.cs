@@ -1,4 +1,5 @@
-﻿using System;
+﻿using KaasLamaBackend.Models;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -11,5 +12,7 @@ namespace KaasLamaBackend.Data.Data_Transfer_Object
         public bool Success { get; set; }
         public string Message { get; set; } = string.Empty;
         public AuthResponseDto Data { get; set; }
+        public CareProvider DataProvider { get; set; }
+        public List<CareProvider> ListDataProviders { get; set; }
     }
 }
