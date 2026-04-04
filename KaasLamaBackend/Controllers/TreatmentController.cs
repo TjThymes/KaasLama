@@ -74,17 +74,42 @@ namespace KaasLamaBackend.Controllers
             });
         }
 
-        [HttpPut("complete/{treatmentProgressId:guid}")]
-        [Authorize(AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme)]
-        public async Task<IActionResult> SetTreatmentCompleted(Guid treatmentProgressId, [FromBody] bool state)
+        [Authorize]
+        [HttpPut("SetTreatmentCompleted")]
+        public async Task<ActionResult> SetTreatmentCompleted([FromBody] UpdateTreatmentProgressDto request)
         {
-            var updated = await _treatmentRepository.SetTreatmentCompletedAsync(treatmentProgressId, state);
+            var userIdClaim = User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier);
 
-            if (!updated)
-                return NotFound("Treatment progress not found.");
+            if (userIdClaim == null)
+            {
+                return Unauthorized(new ApiResponseRegisterDto
+                {
+                    Success = false,
+                    Message = "User ID not found in token."
+                });
+            }
 
-            return Ok(new { message = "Treatment progress updated successfully." });
+            if (!Guid.TryParse(userIdClaim.Value, out Guid userId))
+            {
+                return BadRequest(new ApiResponseRegisterDto                {
+                    Success = false,
+                    Message = "Invalid user ID format."
+                });
+            }
+
+            var result = await _treatmentRepository.SetTreatmentCompletedAsync(
+                userId,
+                request.TreatmentStepId,
+                request.State
+            );
+
+            return Ok(new ApiResponseRegisterDto
+            {
+                Success = true,
+                Message = "Treatment progress updated successfully.",
+            });
         }
+
         [HttpPost("CreateTreatment", Name = "CreateChildTreatment")]
         [Authorize(AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme)]
         public async Task<ActionResult> CreateTreatment(ChildTreatment treatment)
@@ -133,5 +158,11 @@ namespace KaasLamaBackend.Controllers
                 return NotFound();
             return Ok(lastStep);
         }
+        
+
+
+
+
+
+        }
     }
-}

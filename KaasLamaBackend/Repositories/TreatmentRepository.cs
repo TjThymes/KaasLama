@@ -44,17 +44,29 @@ namespace KaasLamaBackend.Repos
         #endregion
 
         #region Update UserTreatment Progress
-        public async Task<bool> SetTreatmentCompletedAsync(Guid treatmentProgressId, bool state)
+        public async Task<bool> SetTreatmentCompletedAsync(Guid userId, Guid treatmentStepId, bool state)
         {
             var progress = await _context.treatmentProgresses
-                .FirstOrDefaultAsync(tp => tp.TreatmentProgress_ID == treatmentProgressId);
+                .FirstOrDefaultAsync(tp => tp.User_ID == userId && tp.TreatmentSteps_ID == treatmentStepId);
 
             if (progress == null)
-                return false;
+            {
+                progress = new TreatmentProgress
+                {
+                    TreatmentProgress_ID = Guid.NewGuid(),
+                    User_ID = userId,
+                    TreatmentSteps_ID = treatmentStepId,
+                    IsCompleted = state
+                };
 
-            progress.IsCompleted = state;
+                await _context.treatmentProgresses.AddAsync(progress);
+            }
+            else
+            {
+                progress.IsCompleted = state;
+            }
+
             await _context.SaveChangesAsync();
-
             return true;
         }
         #endregion
@@ -143,6 +155,9 @@ namespace KaasLamaBackend.Repos
             return lastCompletedSteps;
         }
         #endregion
+
+
+
 
     }
 }
