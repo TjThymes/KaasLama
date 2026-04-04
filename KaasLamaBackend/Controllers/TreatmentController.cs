@@ -227,13 +227,13 @@ namespace KaasLamaBackend.Controllers
                 return NotFound(new ApiResponseDto
                 {
                     Success = false,
-                    Message = "NoCompletedStepsFound"
+                    Message = "No completed steps found"
                 });
             return Ok(new ApiResponseDto
             {
-                Success = false,
-                Message = "NoCompletedStepsFound",
-                List = lastStep
+                Success = true,
+                Message = "Returned steps",
+                ListTreatmentProgressData = lastStep
             });
         }
         

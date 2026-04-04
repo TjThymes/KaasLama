@@ -448,10 +448,91 @@ namespace KaasLama_unit_testing
                 new Claim(ClaimTypes.NameIdentifier, userID.ToString())
             };
 
+
+
             var identity = new ClaimsIdentity(claims, "TestAuth");
             var claimsPrincipal = new ClaimsPrincipal(identity);
 
+            _controller.ControllerContext = new ControllerContext
+            {
+                HttpContext = new DefaultHttpContext
+                {
+                    User = claimsPrincipal
+                }
+            };
 
+            var fakeRepoResponse = new List<TreatmentProgress>
+            {
+                new TreatmentProgress { IsCompleted = true, TreatmentProgress_ID = Guid.NewGuid() }
+            };
+
+
+            _treatmentRepoMock.Setup(r => r.GetLastCompletedStepsByUserAsync(It.IsAny<Guid>())).ReturnsAsync(fakeRepoResponse);
+
+            var result = await _controller.GetLastCompletedStepByUserId();
+
+            var okReq = Assert.IsType<OkObjectResult>(result);
+            var body = Assert.IsType<ApiResponseDto>(okReq.Value);
+
+            Assert.True(body.Success);
+            Assert.Equal("Returned steps", body.Message);
+            Assert.Equal(fakeRepoResponse, body.ListTreatmentProgressData);
+        }
+
+        [Fact]
+        public async Task GetLastTreatmentStepCompleted_Unauthorized_WhenNonExistingUserId()
+        {
+            var claims = new List<Claim>
+            {
+                new Claim(ClaimTypes.NameIdentifier, "")
+            };
+
+            var identity = new ClaimsIdentity(claims, "TestAuth");
+            var claimsPrincipal = new ClaimsPrincipal(identity);
+
+            _controller.ControllerContext = new ControllerContext
+            {
+                HttpContext = new DefaultHttpContext
+                {
+                    User = claimsPrincipal
+                }
+            };
+
+            var result = await _controller.GetLastCompletedStepByUserId();
+
+            var unAuthedReq = Assert.IsType<UnauthorizedObjectResult>(result);
+            var body = Assert.IsType<ApiResponseDto>(unAuthedReq.Value);
+
+            Assert.False(body.Success);
+            Assert.Equal("UserID not found in token", body.Message);
+        }
+
+        [Fact]
+        public async Task GetLastTreatmentStepCompleted_Unauthorized_WhenInvalidUserId()
+        {
+            var claims = new List<Claim>
+            {
+                new Claim(ClaimTypes.NameIdentifier, "uhh dit is geen guid id????")
+            };
+
+            var identity = new ClaimsIdentity(claims, "TestAuth");
+            var claimsPrincipal = new ClaimsPrincipal(identity);
+
+            _controller.ControllerContext = new ControllerContext
+            {
+                HttpContext = new DefaultHttpContext
+                {
+                    User = claimsPrincipal
+                }
+            };
+
+            var result = await _controller.GetLastCompletedStepByUserId();
+
+            var unAuthedReq = Assert.IsType<UnauthorizedObjectResult>(result);
+            var body = Assert.IsType<ApiResponseDto>(unAuthedReq.Value);
+
+            Assert.False(body.Success);
+            Assert.Equal("Invalid UserID format", body.Message);
         }
     }
 }
