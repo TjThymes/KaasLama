@@ -13,6 +13,5 @@ namespace KaasLamaBackend.Interfaces
         Task<TreatmentSteps?> DeleteTreatmentStepAsync(Guid id);
         Task<List<TreatmentProgress>> GetLastCompletedStepsByUserAsync(Guid userId);
 
-        Task<bool> FirstStepCompleteAsync(Guid userId, Guid treatmentId);
     }
 }
