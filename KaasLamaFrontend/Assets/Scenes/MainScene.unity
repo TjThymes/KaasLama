@@ -14052,7 +14052,7 @@ GameObject:
   - component: {fileID: 334174167}
   - component: {fileID: 334174166}
   m_Layer: 5
-  m_Name: UsernameField
+  m_Name: EmailField
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -16313,9 +16313,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ffa4d05ca5b44d24c87ba2c75f64853d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  LoginUsername: {fileID: 334174166}
-  LoginPassword: {fileID: 863180750}
-  RegisterUsernameField: {fileID: 1247487305}
+  LoginEmailField: {fileID: 334174166}
+  LoginPasswordField: {fileID: 863180750}
+  RegisterEmailField: {fileID: 1247487305}
   RegisterPasswordField: {fileID: 841656760}
   ChildNameField: {fileID: 516667604}
   ChildAgeField: {fileID: 1352482400}
@@ -31028,7 +31028,7 @@ GameObject:
   - component: {fileID: 1247487306}
   - component: {fileID: 1247487305}
   m_Layer: 5
-  m_Name: UsernameField
+  m_Name: EmailField
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -39192,7 +39192,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Gebruikersnaam...
+  m_text: Email...
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 5b78166cd9c69984c8b03aad978d96a5, type: 2}
   m_sharedMaterial: {fileID: -554498341245568315, guid: 5b78166cd9c69984c8b03aad978d96a5, type: 2}
@@ -39967,7 +39967,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Gebruikersnaam...
+  m_text: Email...
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 5b78166cd9c69984c8b03aad978d96a5, type: 2}
   m_sharedMaterial: {fileID: -554498341245568315, guid: 5b78166cd9c69984c8b03aad978d96a5, type: 2}

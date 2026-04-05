@@ -10,9 +10,9 @@ using System;
 public class LoginRegister : MonoBehaviour
 {
 
-    [SerializeField] TMP_InputField LoginUsername, LoginPassword;
+    [SerializeField] TMP_InputField LoginEmailField, LoginPasswordField;
 
-    [SerializeField] TMP_InputField RegisterUsernameField, RegisterPasswordField, ChildNameField, ChildAgeField, StartDateField;
+    [SerializeField] TMP_InputField RegisterEmailField, RegisterPasswordField, ChildNameField, ChildAgeField, StartDateField;
     [SerializeField] AvatarCreator avatarCreator;
 
     [SerializeField] WebClient client;
@@ -28,8 +28,8 @@ public class LoginRegister : MonoBehaviour
     {
         LoginRequestDto LR = new()
         {
-            Email = LoginUsername.text,
-            Password = LoginPassword.text
+            Email = LoginEmailField.text,
+            Password = LoginPasswordField.text
         };
         IWebRequestReponse response = await client.SendWebRequest("POST", "Auth/LoginAccount", JsonConvert.SerializeObject(LR));
         switch (response)
@@ -50,7 +50,7 @@ public class LoginRegister : MonoBehaviour
     {
         RegisterRequestDto RR = new()
         {
-            Email = RegisterUsernameField.text,
+            Email = RegisterEmailField.text,
             Password = RegisterPasswordField.text,
             ChildName = ChildNameField.text,
             ChildAge = Convert.ToInt32(ChildAgeField.text),
