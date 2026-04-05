@@ -7,12 +7,12 @@ using UnityEngine.Networking;
 
 public class WebClient : MonoBehaviour
 {    
-    //string baseUrl = "https://localhost:7007/";
     string baseUrl = "https://kaaslama-a5bbereab4f5dzes.polandcentral-01.azurewebsites.net/";
     private string token;
-    public void SetToken(string token)
+    public void SetToken(string token = null)
     {
         this.token = token;
+        Debug.Log("Token set in WebClient: " + token);
     }
     public async Awaitable<IWebRequestReponse> SendWebRequest(string type, string route, string data = "")
     {
@@ -54,16 +54,11 @@ public class WebClient : MonoBehaviour
     private void AddToken(UnityWebRequest webRequest)
     {
         webRequest.SetRequestHeader("Authorization", "Bearer " + token);
+        Debug.Log("Added Authorization header with token: " + token);
     }
 
     private string RemoveIdFromJson(string json)
     {
         return json.Replace("\"id\":\"\",", "").Replace("\"Id\":\"\",", "");
     }
-}
-[Serializable]
-public class Token
-{
-    public string tokenType;
-    public string accessToken;
 }

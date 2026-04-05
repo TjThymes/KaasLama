@@ -1,16 +1,23 @@
 ﻿using System;
-namespace APIClient.Models
-{
+
+
     public class RegisterRequestDto
     {
-        public string Email { get; set; }
-        public string Password { get; set; }
-        public string ChildName { get; set; }
+        public string Email { get; set; } = string.Empty;
+       
+        public string Password { get; set; } = string.Empty;
+
+        public string ChildName { get; set; } = string.Empty;
+
         public int ChildAge { get; set; }
+
         public Guid CareProviderId { get; set; }
+
         public int AvatarHead { get; set; }
+
         public int AvatarBody { get; set; }
-        public Guid ChildTreatmentId { get; set; }
-        public string StartDate { get; set; } = string.Empty;
+
+        public Guid ChildTreatmentId { get; set; }  
+
+        public string StartDate { get; set; }
     }
-}

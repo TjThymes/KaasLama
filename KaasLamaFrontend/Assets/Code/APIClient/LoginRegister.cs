@@ -1,6 +1,5 @@
 using JetBrains.Annotations;
 using Newtonsoft.Json;
-using APIClient.Models;
 using System.Net;
 using TMPro;
 using UnityEngine;
@@ -11,9 +10,9 @@ using System;
 public class LoginRegister : MonoBehaviour
 {
 
-    [SerializeField] TMP_InputField LoginUsername, LoginPassword;
+    [SerializeField] TMP_InputField LoginEmailField, LoginPasswordField;
 
-    [SerializeField] TMP_InputField RegisterUsernameField, RegisterPasswordField, ChildNameField, ChildAgeField, StartDateField;
+    [SerializeField] TMP_InputField RegisterEmailField, RegisterPasswordField, ChildNameField, ChildAgeField, StartDateField;
     [SerializeField] AvatarCreator avatarCreator;
 
     [SerializeField] WebClient client;
@@ -29,22 +28,21 @@ public class LoginRegister : MonoBehaviour
     {
         LoginRequestDto LR = new()
         {
-            Email = LoginUsername.text,
-            Password = LoginPassword.text
+            Email = LoginEmailField.text,
+            Password = LoginPasswordField.text
         };
         IWebRequestReponse response = await client.SendWebRequest("POST", "Auth/LoginAccount", JsonConvert.SerializeObject(LR));
         switch (response)
         {
             case WebRequestData<string> data:
-                AuthResponseDto authResponse = JsonConvert.DeserializeObject<AuthResponseDto>(data.Data, JsonHelper.CamelCaseSettings);
+                AuthResponseDto authResponse = JsonConvert.DeserializeObject<ApiResponseRegisterDto>(data.Data, JsonHelper.CamelCaseSettings).Data;
                 client.SetToken(authResponse.Token);
                 UserData.UserId = authResponse.UserId;
-                UserData.UserName = authResponse.Username;
-                Debug.Log($"Logged in as {authResponse.Username}");
                 display.ToAccount();
+                UserData.SetUserData();
                 break;
             default:
-                Debug.Log(response);
+                Debug.Log("Authresponse Error: " + response);
                 break;
         }
     }
@@ -52,7 +50,7 @@ public class LoginRegister : MonoBehaviour
     {
         RegisterRequestDto RR = new()
         {
-            Email = RegisterUsernameField.text,
+            Email = RegisterEmailField.text,
             Password = RegisterPasswordField.text,
             ChildName = ChildNameField.text,
             ChildAge = Convert.ToInt32(ChildAgeField.text),

@@ -5,20 +5,21 @@ public class Display : MonoBehaviour
 {
     [SerializeField] TMP_Text Title;
 
-    [SerializeField] GameObject MainMenu, AppInfo, Login, Register, RegisterChild, Account, ParentControl, AvatarCreation, MiniGame;
+    [SerializeField] GameObject MainMenu, Login, Register, RegisterChild, Account, ParentControl, AvatarCreation, Steps, MiniGame;
 
     public void Unload()
     {
         MainMenu.SetActive(false);
-        //AppInfo.SetActive(false);
         Login.SetActive(false);
         Register.SetActive(false);
         RegisterChild.SetActive(false);
         Account.SetActive(false);
         ParentControl.SetActive(false);
         AvatarCreation.SetActive(false);
+        Steps.SetActive(false);
         MiniGame.SetActive(false);
         MiniGame.GetComponent<MiniganeManager>().SetGameState(GameState.NotInGame);
+
 
     }
     public void ToMainMenu()
@@ -27,14 +28,6 @@ public class Display : MonoBehaviour
         Unload();
         MainMenu.SetActive(true);
     }
-    //public void ShowAppInfo()
-    //{
-    //    AppInfo.SetActive(true);
-    //}
-    //public void HideAppInfo()
-    //{
-    //    AppInfo.SetActive(false);
-    //}
     public void ToLogin()
     {
         Title.text = "Inloggen";
@@ -71,7 +64,11 @@ public class Display : MonoBehaviour
         Unload();
         AvatarCreation.SetActive(true);
     }
-
+    public void ToSteps()
+    {
+        Unload();
+        Steps.SetActive(true);
+    }
     public void ToMiniGame()
     {
         Title.text = "Minigame";
