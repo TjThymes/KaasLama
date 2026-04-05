@@ -59,6 +59,16 @@ KaasLamaBackend/Temp/
 KaasLamaBackend/Logs/
 KaasLamaBackend/obj/
 KaasLamaBackend/UserSettings/
+KaasLamaBackend/bin/Debug/net8.0
+#unit testing\bin
+
+KaasLama unit testing/bin
+KaasLama unit testing/obj
+KaasLama unit testing/Library/
+KaasLama unit testing/Temp/
+KaasLama unit testing/Logs/
+KaasLama unit testing/obj/
+KaasLama unit testing/UserSettings/
 
 # Visual Studio
 .vs/
@@ -74,3 +84,5 @@ Builds/
 Thumbs.db
 KaasLamaFrontend/Assets/Fonts/HorizonLightExpandedRegular-ARDo7 SDF.asset
 KaasLamaFrontend/Assembly-CSharp.csproj
+/KaasLamaBackend/bin/Debug/net8.0/Microsoft.IdentityModel.JsonWebTokens.dll
+/KaasLamaBackend/bin/Release/net8.0/cs/Microsoft.CodeAnalysis.resources.dll
