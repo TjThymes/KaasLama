@@ -1,4 +1,3 @@
-using Assets.Code.APIClient.Models;
 using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
@@ -29,7 +28,7 @@ public class StepsAndProgress : MonoBehaviour
         }
         currentStepIndex++;
         LoadStep(steps[currentStepIndex]);
-        UpdateProgress(steps[currentStepIndex].TreatmentStep_Id);
+        UpdateProgress(steps[currentStepIndex].TreatmentStep_Id, true);
     }
     public void Previous()
     {
@@ -39,28 +38,40 @@ public class StepsAndProgress : MonoBehaviour
         }
         currentStepIndex--;
         LoadStep(steps[currentStepIndex]);
+        UpdateProgress(steps[currentStepIndex].TreatmentStep_Id, false);
     }
     public async void GoToRightStep()
     {
-//      IWebRequestReponse response = await client.SendWebRequest("Get", "Treatment/GetLastTreatmentStepCompleted");
-//    switch (response)
-//    {
-//        case WebRequestData<string> data:
-//            Guid ID = data.Data == 
-//            foreach (ProgressStep step in steps)
-//            {
-//                if (step.TreatmentStep_Id == ID)
-//                {
-//                    LoadStep(step);
-//                    break;
-//                }
-//            }
-//            break;
-//        case WebRequestError errorResponse:
-//            Debug.Log("Provider error: " + errorResponse.ErrorMessage);
-//            break;
-//        default: break;
-//      }   
+        Guid ID;
+        IWebRequestReponse response = await client.SendWebRequest("Get", "Treatment/GetLastTreatmentStepCompleted");
+        switch (response)
+        {
+            case WebRequestData<string> data:
+                List<TreatmentProgress> temp = JsonConvert.DeserializeObject<ApiResponseRegisterDto>(data.Data).ListTreatmentProgressData.ToList();
+                if (temp.Count != 0)
+                {
+                    ID = temp.FirstOrDefault().TreatmentSteps_ID;
+                }
+                else
+                {
+                    ID = steps[0].TreatmentStep_Id;
+                }
+
+                //.FirstOrDefault().TreatmentSteps_ID
+                foreach (ProgressStep step in steps)
+                {
+                    if (step.TreatmentStep_Id == ID)
+                    {
+                        LoadStep(step);
+                        break;
+                    }
+                }
+                break;
+            case WebRequestError errorResponse:
+                Debug.Log("Provider error: " + errorResponse.ErrorMessage);
+                break;
+            default: break;
+        }
     }
     public async void GetSteps()
     {
@@ -68,8 +79,8 @@ public class StepsAndProgress : MonoBehaviour
         switch (response)
         {
             case WebRequestData<string> data:
-                GetProgress(JsonConvert.DeserializeObject<List<TreatmentSteps>>(data.Data));
-                break;
+                GetProgress(JsonConvert.DeserializeObject<ApiResponseRegisterDto>(data.Data).ListTreatmentStepsData); 
+                break;  
             case WebRequestError errorResponse:
                 Debug.Log("Provider error: " + errorResponse.ErrorMessage);
                 break;
@@ -97,16 +108,16 @@ public class StepsAndProgress : MonoBehaviour
         switch (response)
         {
             case WebRequestData<string> data:
-                SetProgress(JsonConvert.DeserializeObject<ApiResponseRegisterDto>(data.Data).TreatmentProgressData, steps);
+                SetProgress(JsonConvert.DeserializeObject<ApiResponseRegisterDto>(data.Data).ListTreatmentProgressDtoData, steps);
                 break;
             case WebRequestError errorResponse:
                 Debug.Log("Provider error: " + errorResponse.ErrorMessage);
                 break;
         }
     }
-    public async void UpdateProgress(Guid treatmentStepId)
+    public async void UpdateProgress(Guid treatmentStepId, bool trueOrFalse)
     {
-        await client.SendWebRequest("PUT", "Treatment/SetTreatmentCompleted", JsonConvert.SerializeObject(new StepUpdate { treatmentStepId = treatmentStepId, state = true }));
+        await client.SendWebRequest("PUT", "Treatment/SetTreatmentCompleted", JsonConvert.SerializeObject(new StepUpdate { TreatmentStepId = treatmentStepId, State = trueOrFalse }));
     }
     public void SetProgress(List<TreatmentProgressDto> progress, List<TreatmentSteps> treatmentsteps)
     {
@@ -132,11 +143,12 @@ public class StepsAndProgress : MonoBehaviour
                 steps.Add(progressStep);
             }
         }
+        GoToRightStep();
     }
 }
 
 class StepUpdate
 {
-    public Guid treatmentStepId { get; set; }
-    public bool state { get; set; }
+    public Guid TreatmentStepId { get; set; }
+    public bool State { get; set; }
 }
