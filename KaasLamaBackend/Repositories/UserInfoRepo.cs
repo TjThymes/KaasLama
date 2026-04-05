@@ -26,6 +26,7 @@ namespace KaasLamaBackend.Repos
                 UserId = user.Id,
                 Email = user.Email ?? string.Empty,
                 Age = user.Age,
+                ChildName = user.ChildName ?? string.Empty,
                 AvatarHead = user.AvatarHead,
                 AvatarBody = user.AvatarBody,
                 TreatmentDate = user.TreatmentDate,

@@ -60,6 +60,8 @@ KaasLamaBackend/Logs/
 KaasLamaBackend/obj/
 KaasLamaBackend/UserSettings/
 KaasLamaBackend/bin/Debug/net8.0
+KaasLamaBackend/bin/Release/
+KaasLamaBackend/Migrations
 #unit testing\bin
 
 KaasLama unit testing/bin
