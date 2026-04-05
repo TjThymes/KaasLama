@@ -22,7 +22,7 @@ public class StepsAndProgress : MonoBehaviour
     [SerializeField] GameObject gameButton;
     public void Next()
     {
-        if (currentStepIndex == steps.Count)
+        if (currentStepIndex == steps.Count - 1)
         {
             return;
         }
