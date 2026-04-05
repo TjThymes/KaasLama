@@ -40,7 +40,7 @@ public class StepsAndProgress : MonoBehaviour
         LoadStep(steps[currentStepIndex]);
         UpdateProgress(steps[currentStepIndex].TreatmentStep_Id, false);
     }
-    public async void GoToRightStep()
+    public async void GoToRightStep(List<ProgressStep> steps)
     {
         Guid ID;
         IWebRequestReponse response = await client.SendWebRequest("Get", "Treatment/GetLastTreatmentStepCompleted");
@@ -51,13 +51,14 @@ public class StepsAndProgress : MonoBehaviour
                 if (temp.Count != 0)
                 {
                     ID = temp.FirstOrDefault().TreatmentSteps_ID;
+                    Debug.Log(ID);
                 }
                 else
                 {
-                    ID = steps[0].TreatmentStep_Id;
+                    ID = steps.FirstOrDefault().TreatmentStep_Id;
+                    Debug.Log(ID);
                 }
 
-                //.FirstOrDefault().TreatmentSteps_ID
                 foreach (ProgressStep step in steps)
                 {
                     if (step.TreatmentStep_Id == ID)
@@ -143,7 +144,7 @@ public class StepsAndProgress : MonoBehaviour
                 steps.Add(progressStep);
             }
         }
-        GoToRightStep();
+        GoToRightStep(steps);
     }
 }
 

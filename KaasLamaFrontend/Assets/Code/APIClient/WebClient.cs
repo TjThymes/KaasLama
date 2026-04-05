@@ -9,7 +9,7 @@ public class WebClient : MonoBehaviour
 {    
     string baseUrl = "https://kaaslama-a5bbereab4f5dzes.polandcentral-01.azurewebsites.net/";
     private string token;
-    public void SetToken(string token)
+    public void SetToken(string token = null)
     {
         this.token = token;
         Debug.Log("Token set in WebClient: " + token);
