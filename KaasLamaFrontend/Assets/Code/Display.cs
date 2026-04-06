@@ -10,9 +10,7 @@ public class Display : MonoBehaviour
 
     public void Start()
     {
-        //ToMainMenu();
-        //ToAccount();
-        ToLogin();
+        ToMainMenu();
     }
 
     public void Unload()
