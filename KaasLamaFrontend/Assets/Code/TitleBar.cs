@@ -22,7 +22,7 @@ public class TitleBar : MonoBehaviour
     public void OnFinishedCallback(bool hidden)
     {
         Debug.Log("Callback triggered: " + hidden);
-        if (hidden)
+        if (hidden && _title != "")
         {
             _text.text = _title;
             _triggerAnimation.Show();

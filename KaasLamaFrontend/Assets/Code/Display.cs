@@ -4,8 +4,14 @@ using System.Text.RegularExpressions;
 public class Display : MonoBehaviour
 {
     [SerializeField] TMP_Text Title;
+    [SerializeField] TitleBar TitleBar;
 
     [SerializeField] GameObject MainMenu, Login, Register, RegisterChild, Account, ParentControl, AvatarCreation, Steps, MiniGame;
+
+    public void Start()
+    {
+        ToMainMenu();
+    }
 
     public void Unload()
     {
@@ -24,43 +30,43 @@ public class Display : MonoBehaviour
     }
     public void ToMainMenu()
     {
-        Title.text = "Ademina";
+        TitleBar.SwitchTitleText("Hoofdmenu");
         Unload();
         MainMenu.SetActive(true);
     }
     public void ToLogin()
     {
-        Title.text = "Inloggen";
+        TitleBar.SwitchTitleText("Inloggen");
         Unload();
         Login.SetActive(true);
     }
     public void ToRegister()
     {
-        Title.text = "Nieuw account";
+        TitleBar.SwitchTitleText("Account maken");
         Unload();
         Register.SetActive(true);
     }
     public void ToRegisterChild()
     {
-        Title.text = "Kind gegevens";
+        TitleBar.SwitchTitleText("Kind gegevens");
         Unload();
         RegisterChild.SetActive(true);
     }
     public void ToAccount()
     {
-        Title.text = "Account";
+        TitleBar.SwitchTitleText("Gebruikers profiel");
         Unload();
         Account.SetActive(true);
     }
     public void ToParentControl()
     {
-        Title.text = "Ouderlijk toezicht";
+        TitleBar.SwitchTitleText("Ouderlijk toezicht");
         Unload();
         ParentControl.SetActive(true);
     }
     public void ToAvatarCreation()
     {
-        Title.text = "Avatar aanmaken";
+        TitleBar.SwitchTitleText("Avatar maken");
         Unload();
         AvatarCreation.SetActive(true);
     }
@@ -71,9 +77,14 @@ public class Display : MonoBehaviour
     }
     public void ToMiniGame()
     {
-        Title.text = "Minigame";
+        TitleBar.SwitchTitleText("Minigame");
         Unload();
         MiniGame.SetActive(true);
         MiniGame.GetComponent<MiniganeManager>().SetGameState(GameState.InBlowingGame);
+    }
+
+    public void ExitGame()
+    {
+        Application.Quit();
     }
 }
