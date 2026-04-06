@@ -11,6 +11,11 @@ public class ParentControlProgress : MonoBehaviour
     public int totalStages = 6;
     public int currentStage = 3;
 
+    public Sprite ButtonSprite;
+    public Color CompletedColor;
+    public Color SelectedColor;
+    public Color NotCompletedColor;
+
     private List<Button> buttons = new List<Button>();
 
     void Start()
@@ -34,7 +39,10 @@ public class ParentControlProgress : MonoBehaviour
             int index = i;
 
             GameObject obj = Instantiate(buttonPrefab, container);
+            obj.name = "TabButton_" + i + 1;
+            obj.GetComponent<Image>().sprite = ButtonSprite;
             Button btn = obj.GetComponent<Button>();
+           
 
             TMP_Text txt = obj.GetComponentInChildren<TMP_Text>();
             txt.text = (i + 1).ToString();
@@ -59,12 +67,18 @@ public class ParentControlProgress : MonoBehaviour
 
             if (i > currentStage)
             {
-                colors.normalColor = Color.gray;
+                colors.normalColor = NotCompletedColor;
             }
             else if (i < currentStage)
             {
-                colors.normalColor = Color.green;
+                colors.normalColor = CompletedColor;
             }
+            else if (i == currentStage)
+            {
+                colors.normalColor = SelectedColor;
+                colors.selectedColor = SelectedColor;
+            }
+
             buttons[i].colors = colors;
         }
     }

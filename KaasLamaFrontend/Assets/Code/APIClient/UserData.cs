@@ -14,7 +14,7 @@ public class UserData : MonoBehaviour
     [SerializeField] WebClient client;
     [SerializeField] AvatarSpriteManager avatarSprite;
     [SerializeField] ProviderAndTreatmentData providerAndTreatmentData;
-    string childName;
+    public string childName { get; private set; }
 
     private void Start()
     {

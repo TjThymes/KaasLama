@@ -10,7 +10,9 @@ public class Display : MonoBehaviour
 
     public void Start()
     {
-        ToMainMenu();
+        //ToMainMenu();
+        //ToAccount();
+        ToLogin();
     }
 
     public void Unload()
@@ -75,12 +77,13 @@ public class Display : MonoBehaviour
         Unload();
         Steps.SetActive(true);
     }
-    public void ToMiniGame()
+    public void ToMiniGame(bool inBehandelstap = false)
     {
         TitleBar.SwitchTitleText("Minigame");
         Unload();
         MiniGame.SetActive(true);
         MiniGame.GetComponent<MiniganeManager>().SetGameState(GameState.InBlowingGame);
+        MiniGame.GetComponent<MiniganeManager>().SetInBehandelStapMode(inBehandelstap);
     }
 
     public void ExitGame()

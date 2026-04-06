@@ -5,25 +5,26 @@ using UnityEngine.Video;
 
 public class MediaObject : MonoBehaviour
 {
-    [SerializeField] GameObject mediaObject;
     [SerializeField] Image imageComponent;
     [SerializeField] VideoPlayer videoPlayerComponent;
+    [SerializeField] GameObject parentContainer;
     public void SetMedia(Sprite sprite = null, VideoClip video = null)
     {
+
         if (sprite != null)
         {
-            mediaObject.SetActive(true);
+            parentContainer.SetActive(true);
             imageComponent.sprite = sprite;
         }
         else if (video != null)
         {
-            mediaObject.SetActive(true);
+            parentContainer.SetActive(true);
             videoPlayerComponent.clip = video;
             videoPlayerComponent.Play();
         }
         else
         {
-            mediaObject.SetActive(false);
+            parentContainer.SetActive(false);
         }
     }
 }

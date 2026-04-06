@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.UI;
 public class AvatarSpriteManager : MonoBehaviour
 {
     [SerializeField] Sprite H0B0, H0B1, H0B2, H0B3, H0B4, H0B5; //no hat
@@ -12,13 +13,34 @@ public class AvatarSpriteManager : MonoBehaviour
     [SerializeField] Sprite H3B0, H3B1, H3B2, H3B3, H3B4, H3B5; //hardhat
     [SerializeField] Sprite H4B0, H4B1, H4B2, H4B3, H4B4, H4B5; //Beanie
     [SerializeField] Sprite H5B0, H5B1, H5B2, H5B3, H5B4, H5B5; //fedora
+    private int hatId = 0;
+    private int bodyId = 0;
     public void SetAvatar(int hat, int body)
     {
         GameObject[] gameObjects = GameObject.FindGameObjectsWithTag("Avatar");
+        Sprite sprite = FindSprite(hat, body);
+        hatId = hat;
+        bodyId = body;
         foreach (var gameObject in gameObjects)
         {
-            gameObject.GetComponent<SpriteRenderer>().sprite = FindSprite(hat, body);
+            SpriteRenderer? spriteRenderer;
+            if(gameObject.TryGetComponent<SpriteRenderer>(out spriteRenderer))
+            {
+                spriteRenderer.sprite = sprite;
+                continue;
+            }
+
+            Image? image;
+            if(gameObject.TryGetComponent<Image>(out image))
+            {
+                image.sprite = sprite;
+            }
         }
+    }
+
+    public Sprite GetAvatarSprite()
+    {
+        return FindSprite(hatId, bodyId);
     }
     public Sprite FindSprite(int hat, int body)
     {

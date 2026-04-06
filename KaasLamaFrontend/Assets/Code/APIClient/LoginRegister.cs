@@ -65,6 +65,7 @@ public class LoginRegister : MonoBehaviour
         {
             case WebRequestData<string>:
                 Debug.Log("Register succes!");
+                LoginEmailField.text = RR.Email;
                 display.ToLogin();
                 break;
             case WebRequestError errorResponse:

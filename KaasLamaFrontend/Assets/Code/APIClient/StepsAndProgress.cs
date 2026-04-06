@@ -6,6 +6,7 @@ using System.Reflection;
 using TMPro;
 using UnityEditor;
 using UnityEngine;
+using UnityEngine.UIElements;
 
 public class StepsAndProgress : MonoBehaviour
 {
@@ -16,10 +17,13 @@ public class StepsAndProgress : MonoBehaviour
     int currentStepIndex;
 
     //step screen element
-    [SerializeField] TMP_Text stepTitle;
+    [SerializeField] TitleBar titleBar;
+    [SerializeField] ProgressBar progressBar;
     [SerializeField] TMP_Text stepDescription;
     [SerializeField] MediaObject mediaObject;
     [SerializeField] GameObject gameButton;
+    [SerializeField] GameObject NextButton;
+    [SerializeField] GameObject PreviousButton;
     public void Next()
     {
         if (currentStepIndex == steps.Count - 1)
@@ -59,14 +63,16 @@ public class StepsAndProgress : MonoBehaviour
                     Debug.Log(ID);
                 }
 
-                foreach (ProgressStep step in steps)
+                for (int i = 0; i < steps.Count; i++)
                 {
-                    if (step.TreatmentStep_Id == ID)
+                    if (steps[i].TreatmentStep_Id == ID)
                     {
-                        LoadStep(step);
+                        currentStepIndex = i;
+                        LoadStep(steps[i]);
                         break;
                     }
                 }
+
                 break;
             case WebRequestError errorResponse:
                 Debug.Log("Provider error: " + errorResponse.ErrorMessage);
@@ -90,7 +96,16 @@ public class StepsAndProgress : MonoBehaviour
     }
     void LoadStep(ProgressStep step)
     {
-        stepTitle.text = step.Title;
+        Debug.Log("Loading step");
+        NextButton.SetActive(currentStepIndex < steps.Count - 1);
+        PreviousButton.SetActive(currentStepIndex > 0);
+
+        // todo find where to init the progress bar
+        // set progress bar value here
+
+        progressBar.SetValue(currentStepIndex);
+
+        titleBar.SwitchTitleText(step.Title);
         stepDescription.text = step.Description;
 
         if (step.Has_Game)
@@ -101,6 +116,7 @@ public class StepsAndProgress : MonoBehaviour
         {
             gameButton.SetActive(false);
         }
+
         mediaObject.SetMedia();
     }
     public async void GetProgress(List<TreatmentSteps> steps)

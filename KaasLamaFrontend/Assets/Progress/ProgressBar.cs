@@ -5,7 +5,6 @@ using UnityEngine.UI;
 public class ProgressBar : MonoBehaviour
 {
     [Header("Settings")]
-    [SerializeField] private List<string> _stages = new List<string>();
     [SerializeField] private int maxValue;
     [SerializeField] private int currentValue;
     [SerializeField] private int unlockedValue;
@@ -29,7 +28,6 @@ public class ProgressBar : MonoBehaviour
     {
         _rectTransform = GetComponent<RectTransform>();
 
-        maxValue = _stages.Count - 1;
         GenerateProgressBar();
         _valueChanged = true;
         UpdateProgressBarVisuals(true);
@@ -37,16 +35,6 @@ public class ProgressBar : MonoBehaviour
 
     private void Update()
     {
-        if (Input.GetKeyDown(KeyCode.Space))
-        {
-            currentValue++;
-
-            if (currentValue > maxValue)
-                currentValue = 0;
-
-            SetValue(currentValue);
-        }
-
         UpdateProgressBarVisuals();
     }
 
@@ -65,7 +53,7 @@ public class ProgressBar : MonoBehaviour
             notch.GetComponent<Image>().sprite = _notchSprites[Random.Range(0, _notchSprites.Count)];
             notch.rotation = Quaternion.Euler(0, 0, Random.Range(0.0f, 360.0f));
 
-            float size = Random.Range(2.5f, 3.5f);
+            float size = Random.Range(3.0f, 4.0f);
             notch.localScale = new Vector3(size, size, size);
 
             RectTransform barRect = Instantiate(_barPrefab).GetComponent<RectTransform>();
@@ -111,7 +99,6 @@ public class ProgressBar : MonoBehaviour
         currentValue = Mathf.Clamp(value, 0, maxValue);
         _valueChanged = true;
         UpdateProgressBarVisuals();
-        _titleBar.SwitchTitleText(_stages[currentValue]);
     }
 
     public void AddValue(int amount)

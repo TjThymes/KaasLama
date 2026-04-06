@@ -18,6 +18,7 @@ public class MiniganeManager : MonoBehaviour, IDragHandler
 {
     [SerializeField] private Player Player;
     [SerializeField] private GameObject ControlsInfoGraphic;
+    [SerializeField] private UserData userData;
     private bool _showInfoGraphic = true;
     private GameState _gameState;
 
@@ -34,6 +35,8 @@ public class MiniganeManager : MonoBehaviour, IDragHandler
     [SerializeField] private Image MascotGraphic;
     [SerializeField] private GameObject MascotTextBox;
     [SerializeField] private TMP_Text MascotText;
+    [SerializeField] private GameObject BlowingGameHomeButton;
+    [SerializeField] private GameObject BlowingGameBackButton;
 
     [Header("BlowingGame GameSettings")]
     [SerializeField] private float BlowingDuration = 6;
@@ -56,6 +59,8 @@ public class MiniganeManager : MonoBehaviour, IDragHandler
     [Header("Gameover GUI references")]
     [SerializeField] GameObject GameOverPanel;
     [SerializeField] TMP_Text GameOverText;
+    [SerializeField] GameObject GameOverHomeButton;
+    [SerializeField] GameObject GameOverContinueButton;
     private List<GameObject> m_obstacles = new List<GameObject>();
     private float m_spawnTimer = 0;
     private float m_scrollSpeed;
@@ -275,7 +280,11 @@ public class MiniganeManager : MonoBehaviour, IDragHandler
         GameoverSFX.Play();
 
         // Show gameover panel
-        GameOverText.text = "Goed gedaan [naam] je bent " + Mathf.FloorToInt(m_score) + " meter ver gekomen!";
+        string gameoverText = "Goed gedaan ";
+        if (userData.UserName != null)
+            gameoverText += $"{userData.childName} ";
+        gameoverText += $"je bent {Mathf.FloorToInt(m_score)} meter ver gekomen!";
+        GameOverText.text = gameoverText;
         GameOverPanel.GetComponent<TriggerAnimation>().Show();
 
         // Hide ingame score text
@@ -298,5 +307,13 @@ public class MiniganeManager : MonoBehaviour, IDragHandler
     {
         GameOverPanel.GetComponent<TriggerAnimation>().Hide();
         SetGameState(GameState.InBlowingGame);
+    }
+
+    public void SetInBehandelStapMode(bool inBehandelStap)
+    {
+        GameOverHomeButton.SetActive(!inBehandelStap);
+        GameOverContinueButton.SetActive(inBehandelStap);
+        BlowingGameHomeButton.SetActive(!inBehandelStap);
+        BlowingGameBackButton.SetActive(inBehandelStap);
     }
 }
